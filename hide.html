@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>躲猫猫</title>
+<style>
+  :root{--ink:#f6f5ff;--muted:#a9a4cc;--line:rgba(255,255,255,.12);--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:radial-gradient(90% 45% at 22% 0%,#2a2058,transparent 62%),
+               radial-gradient(75% 42% at 96% 100%,#123a4d,transparent 58%),#08071a;
+    display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 14px;
+    flex:1;min-height:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:15.5px;font-weight:600}
+  .coin{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+    font-size:12.5px;font-weight:700;color:#2a2000;background:linear-gradient(135deg,#ffe9a8,#ffd166)}
+  .hud{flex:none;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .hud b{color:var(--ink)}
+
+  #scene{
+    position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;
+    background:
+      radial-gradient(50% 40% at 20% 20%,rgba(255,155,200,.18),transparent 60%),
+      radial-gradient(45% 40% at 85% 75%,rgba(111,242,255,.16),transparent 60%),
+      linear-gradient(170deg,rgba(40,30,74,.95),rgba(12,9,28,.98));
+    border:1px solid rgba(255,255,255,.1);
+    touch-action:manipulation;
+  }
+  #layer{position:absolute;inset:0}
+
+  .hide{
+    position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;
+    object-fit:contain;opacity:.94;filter:drop-shadow(0 6px 12px rgba(0,0,0,.5));
+    animation:sway 4s ease-in-out infinite;
+    transition:opacity .32s ease,transform .32s cubic-bezier(.2,1.5,.4,1);
+    pointer-events:none;
+  }
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+  .hide.vanished{opacity:0;transform:scale(.55)}
+  .hide.found{
+    opacity:1;transform:scale(1.45);animation:none;z-index:4;
+    filter:drop-shadow(0 0 16px rgba(255,209,102,.9));
+  }
+
+  /* 记忆倒计时条：不用文字，宽度就是剩余时间 */
+  .membar{
+    position:absolute;left:9%;right:9%;top:14px;height:7px;border-radius:99px;
+    background:rgba(255,255,255,.16);overflow:hidden;pointer-events:none;
+    opacity:0;transition:opacity .2s ease;z-index:5;
+  }
+  .membar.show{opacity:1}
+  .membar i{
+    display:block;height:100%;width:100%;border-radius:99px;
+    background:linear-gradient(90deg,#ffd166,#ff9bc8);
+    transform-origin:left center;
+  }
+
+  .ripple{
+    position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;
+    border:3px solid rgba(255,255,255,.75);pointer-events:none;z-index:3;
+    animation:rip .5s ease-out forwards;
+  }
+  @keyframes rip{from{transform:scale(.4);opacity:.9}to{transform:scale(2.3);opacity:0}}
+
+  .bottom{
+    flex:none;display:flex;align-items:center;gap:10px;
+    padding:8px 0 calc(env(safe-area-inset-bottom,0px) + 10px);
+  }
+  #hint{flex:1;font-size:12px;color:var(--muted);line-height:1.4}
+  .peek{
+    flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    display:grid;place-items:center;cursor:pointer;font-family:inherit;
+    color:#0b0720;background:linear-gradient(135deg,#e9deff,#9be9ff);
+    box-shadow:0 6px 16px rgba(0,0,0,.32);
+  }
+  .peek:active{transform:scale(.94)}
+  .peek:disabled{opacity:.4;pointer-events:none}
+  .peek svg{width:22px;height:22px;stroke:#0b0720;fill:none;stroke-width:2;stroke-linecap:round}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 70px);
+    transform:translate(-50%,10px);z-index:80;padding:11px 20px;border-radius:14px;
+    font-size:13px;background:rgba(26,22,54,.96);border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 14px 36px rgba(0,0,0,.5);opacity:0;visibility:hidden;
+    transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-hide">
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <h1>躲猫猫</h1>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="hud">
+    <div>找到 <b id="n">0</b> / <b id="all">3</b></div>
+    <div>第 <b id="round">1</b> 局</div>
+  </div>
+
+  <div id="scene">
+    <div class="membar" id="membar"><i id="memfill"></i></div>
+    <div id="layer"></div>
+  </div>
+
+  <div class="bottom">
+    <div id="hint">看清楚，它们要躲起来啦</div>
+    <button class="peek" id="peekBtn" aria-label="再看一眼" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var REWARD = 2;          // 每找到一只
+  var CLEAR = 8;           // 全找齐
+
+  /* 三档难度：只看得见 5 秒 → 4 秒 → 3.2 秒，判定圈同步收小 */
+  var CFG = [
+    { count: 3, showMs: 5000, radius: 52 },
+    { count: 4, showMs: 4000, radius: 45 },
+    { count: 5, showMs: 3200, radius: 39 }
+  ];
+
+  var scene = document.getElementById('scene');
+  var layer = document.getElementById('layer');
+  var membar = document.getElementById('membar');
+  var memfill = document.getElementById('memfill');
+  var nEl = document.getElementById('n');
+  var allEl = document.getElementById('all');
+  var roundEl = document.getElementById('round');
+  var hint = document.getElementById('hint');
+  var peekBtn = document.getElementById('peekBtn');
+  var toastEl = document.getElementById('toast');
+
+  var pool = [];
+  var spots = [];
+  var found = 0;
+  var round = 1;
+  var phase = 'show';
+  var peekLeft = 1;
+  var timers = [];
+  var toastTimer = 0;
+
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function clearTimers() {
+    for (var i = 0; i < timers.length; i++) { clearTimeout(timers[i]); }
+    timers = [];
+  }
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1500);
+  }
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var list = (d && d.list) || [];
+      for (var i = 0; i < list.length; i++) { pool.push(list[i].id); }
+      newRound();
+    })
+    .catch(function () {
+      pool = ['mk001', 'mk002', 'mk003', 'mk004', 'mk005'];
+      newRound();
+    });
+
+  /* 随机位置：不再固定 5 个槽位，且彼此至少隔开 22% 画布 */
+  function makeSpots(n) {
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var x = 0, y = 0, ok = false, tries = 0;
+      while (!ok && tries < 40) {
+        x = 0.12 + Math.random() * 0.76;
+        y = 0.14 + Math.random() * 0.72;
+        ok = true;
+        for (var j = 0; j < out.length; j++) {
+          var dx = x - out[j].x, dy = y - out[j].y;
+          if (Math.sqrt(dx * dx + dy * dy) < 0.22) { ok = false; break; }
+        }
+        tries++;
+      }
+      out.push({ x: x, y: y });
+    }
+    return out;
+  }
+
+  function pickIds(n) {
+    var out = [], copy = pool.slice();
+    for (var i = 0; i < n && copy.length; i++) {
+      var k = Math.floor(Math.random() * copy.length);
+      out.push(copy[k]);
+      copy.splice(k, 1);
+    }
+    return out;
+  }
+
+  function newRound() {
+    clearTimers();
+    var cfg = CFG[MK.tier('hide')];
+
+    layer.innerHTML = '';
+    spots = makeSpots(cfg.count);
+    found = 0;
+    phase = 'show';
+    peekLeft = 1;
+    nEl.textContent = '0';
+    allEl.textContent = String(cfg.count);
+    roundEl.textContent = String(round);
+    hint.textContent = '看清楚，它们要躲起来啦';
+    peekBtn.hidden = true;
+    peekBtn.disabled = false;
+
+    var ids = pickIds(cfg.count);
+    for (var i = 0; i < ids.length; i++) {
+      var img = new Image();
+      img.className = 'hide';
+      img.alt = '';
+      img.dataset.id = ids[i];
+      img.style.left = (spots[i].x * 100) + '%';
+      img.style.top = (spots[i].y * 100) + '%';
+      img.style.animationDelay = (i * 0.25) + 's';
+      img.dataset.spot = String(i);
+      img.onerror = function () { this.style.display = 'none'; };
+      img.src = 'assets/mengke/' + ids[i] + '.png';
+      layer.appendChild(img);
+    }
+
+    // 倒计时条：宽度从 100% 收到 0，孩子不用读字
+    membar.classList.add('show');
+    memfill.style.transition = 'none';
+    memfill.style.width = '100%';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        memfill.style.transition = 'width ' + cfg.showMs + 'ms linear';
+        memfill.style.width = '0%';
+      });
+    });
+
+    later(hideAll, cfg.showMs);
+  }
+
+  function hideAll() {
+    phase = 'seek';
+    membar.classList.remove('show');
+    var imgs = layer.querySelectorAll('.hide');
+    for (var i = 0; i < imgs.length; i++) { imgs[i].classList.add('vanished'); }
+    hint.textContent = '点刚才它们站的地方！';
+    peekBtn.hidden = false;
+    beep(420, 0.12);
+  }
+
+  scene.addEventListener('click', function (e) {
+    if (phase !== 'seek' || !spots.length) { return; }
+
+    var r = scene.getBoundingClientRect();
+    var px = e.clientX - r.left;
+    var py = e.clientY - r.top;
+    var cfg = CFG[MK.tier('hide')];
+
+    var best = -1, bestD = 1e9;
+    for (var i = 0; i < spots.length; i++) {
+      var img = layer.querySelector('.hide[data-spot="' + i + '"]');
+      if (!img || img.classList.contains('found')) { continue; }
+      var dx = px - spots[i].x * r.width;
+      var dy = py - spots[i].y * r.height;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+
+    if (best >= 0 && bestD <= cfg.radius) {
+      var hit = layer.querySelector('.hide[data-spot="' + best + '"]');
+      hit.classList.remove('vanished');
+      hit.classList.add('found');
+      found++;
+      nEl.textContent = String(found);
+      beep(760 + found * 60, 0.12);
+      MK.addStars(REWARD);
+      MK.progress('star30', REWARD);
+
+      if (found >= spots.length) { later(clearRound, 520); }
+    } else {
+      // 点错不扣分，只给一圈涟漪，提示「再想想」
+      var rip = document.createElement('div');
+      rip.className = 'ripple';
+      rip.style.left = px + 'px';
+      rip.style.top = py + 'px';
+      layer.appendChild(rip);
+      later(function () { if (rip.parentNode) { rip.parentNode.removeChild(rip); } }, 520);
+      beep(240, 0.09);
+    }
+  });
+
+  /* 每局一次「再看一眼」，避免 6 岁孩子卡住 */
+  peekBtn.addEventListener('click', function () {
+    if (phase !== 'seek' || peekLeft <= 0) { return; }
+    peekLeft--;
+    peekBtn.disabled = true;
+
+    var imgs = layer.querySelectorAll('.hide:not(.found)');
+    for (var i = 0; i < imgs.length; i++) { imgs[i].classList.remove('vanished'); }
+    hint.textContent = '快记住！';
+    beep(620, 0.1);
+
+    later(function () {
+      for (var j = 0; j < imgs.length; j++) { imgs[j].classList.add('vanished'); }
+      hint.textContent = '点刚才它们站的地方！';
+    }, 1200);
+  });
+
+  function clearRound() {
+    clearTimers();
+    MK.bump('hide');                 // 累计局数 → 下一档难度
+    MK.addStars(CLEAR);
+    MK.progress('star30', CLEAR);
+    MK.reward('friend');
+    toast('全部找到！');
+    hint.textContent = '下一局会藏得更久一点';
+    round++;
+    later(newRound, 1400);
+  }
+
+  function beep(freq, dur) { MK.sfx('blip', freq, dur); }
+
+  MK.syncStars();
+})();
+</script>
+</body>
+</html>
