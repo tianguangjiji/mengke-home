@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>接星星</title>
+<style>
+  :root{--ink:#f6f5ff;--muted:#a9a4cc;--line:rgba(255,255,255,.12);--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:radial-gradient(90% 45% at 22% 0%,#2a2058,transparent 62%),
+               radial-gradient(75% 42% at 96% 100%,#123a4d,transparent 58%),#08071a;
+    display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom,0px) + 8px);
+    flex:1;min-height:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:15.5px;font-weight:600}
+  .coin{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+    font-size:12.5px;font-weight:700;color:#2a2000;background:linear-gradient(135deg,#ffe9a8,#ffd166)}
+  .hud{flex:none;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+  .hud b{color:var(--ink)}
+
+  #game{
+    position:relative;flex:1;min-height:0;border-radius:22px;overflow:hidden;
+    background:linear-gradient(180deg,rgba(30,24,64,.9),rgba(10,8,26,.95));
+    border:1px solid rgba(255,255,255,.1);
+  }
+  .star{
+    position:absolute;width:34px;height:34px;margin-left:-17px;margin-top:-17px;pointer-events:none;
+    filter:drop-shadow(0 0 10px rgba(255,209,102,.8));
+  }
+  #basket{
+    position:absolute;bottom:8px;width:64px;height:52px;margin-left:-32px;
+    border-radius:10px 10px 16px 16px;
+    background:linear-gradient(180deg,#a98cff,#6b52c9);
+    box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.35);
+    transition:transform .06s linear;
+  }
+  #basket::after{
+    content:"";position:absolute;left:6px;right:6px;top:6px;height:5px;border-radius:99px;
+    background:rgba(255,255,255,.4);
+  }
+
+  .overlay{
+    position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:22px;
+    background:rgba(6,5,18,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;text-align:center;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+  .overlay h2{font-size:19px;margin-bottom:8px}
+  .overlay p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+  .btn{display:inline-block;border:0;border-radius:14px;padding:12px 26px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:600;color:#0b0720;
+    background:linear-gradient(135deg,#c0afff,#6ff2ff);text-decoration:none}
+  .btn:active{transform:scale(.97)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-catch">
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <h1>接星星</h1>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="hud">
+    <div>接到 <b id="n">0</b> 个</div>
+    <div>剩余 <b id="t">30</b> 秒</div>
+  </div>
+
+  <div id="game">
+    <div id="basket"></div>
+    <div class="overlay show" id="ov">
+      <div>
+        <h2 id="ovT">接住掉下来的星星</h2>
+        <p id="ovP">左右移动篮子，接得越多星光越多</p>
+        <button class="btn" id="startBtn">开始</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var game = document.getElementById('game');
+  var basket = document.getElementById('basket');
+  var ov = document.getElementById('ov');
+  var ovT = document.getElementById('ovT');
+  var ovP = document.getElementById('ovP');
+  var startBtn = document.getElementById('startBtn');
+  var nEl = document.getElementById('n');
+  var tEl = document.getElementById('t');
+
+  var STARS = '<svg class="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17l-5.9 3 1.2-6.5L2.5 8.9 9.1 8z" fill="#ffd166" stroke="#fff2b8" stroke-width="1"/></svg>';
+
+  var running = false;
+  var T = MK.tier('catch');
+  var VY = [130, 155, 180][T];
+  var GAP = [0.62, 0.58, 0.54][T];
+  var HIT = [44, 40, 36][T];
+  var caught = 0;
+  var left = 30;
+  var bx = 0;
+  var items = [];
+  var spawnT = 0;
+  var lastT = 0;
+  var tickT = 0;
+
+  function start() {
+    T = MK.tier('catch');
+    VY = [130, 155, 180][T];
+    GAP = [0.62, 0.58, 0.54][T];
+    HIT = [44, 40, 36][T];
+    ov.classList.remove('show');
+    caught = 0; left = 30; items = []; spawnT = 0; tickT = 0;
+    nEl.textContent = '0';
+    tEl.textContent = '30';
+    bx = game.clientWidth / 2;
+    placeBasket();
+    var old = game.querySelectorAll('.star');
+    for (var i = 0; i < old.length; i++) { old[i].parentNode.removeChild(old[i]); }
+    running = true;
+    lastT = 0;
+    requestAnimationFrame(loop);
+  }
+
+  function placeBasket() {
+    basket.style.left = bx + 'px';
+  }
+
+  function spawn() {
+    var el = document.createElement('div');
+    el.innerHTML = STARS;
+    var node = el.firstChild;
+    var x = 24 + Math.random() * (game.clientWidth - 48);
+    node.style.left = x + 'px';
+    node.style.top = '-40px';
+    game.appendChild(node);
+    items.push({ el: node, x: x, y: -40, vy: VY + Math.random() * 90 });
+  }
+
+  function loop(t) {
+    if (!running) { return; }
+    if (!lastT) { lastT = t; }
+
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+    tickT += dt;
+
+    if (tickT >= 1) {
+      tickT -= 1;
+      left -= 1;
+      tEl.textContent = String(Math.max(0, left));
+      if (left <= 0) { finish(); return; }
+    }
+
+    spawnT += dt;
+    var gap = GAP - Math.min(0.25, caught * 0.012);
+    if (spawnT >= gap) { spawnT = 0; spawn(); }
+
+    var bh = game.clientHeight;
+    for (var i = items.length - 1; i >= 0; i--) {
+      var it = items[i];
+      it.y += it.vy * dt;
+      it.el.style.top = it.y + 'px';
+
+      // 接住：星星落到篮子高度、水平距离够近
+      if (it.y > bh - 78 && it.y < bh - 18 && Math.abs(it.x - bx) < HIT) {
+        caught++;
+        nEl.textContent = String(caught);
+        beep(720 + Math.min(500, caught * 18), 0.1);
+        drop(it.el);
+        items.splice(i, 1);
+        continue;
+      }
+      if (it.y > bh + 40) {
+        drop(it.el);
+        items.splice(i, 1);
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  function drop(el) {
+    if (el.parentNode) { el.parentNode.removeChild(el); }
+  }
+
+  function finish() {
+    running = false;
+    MK.bump('catch');
+    var stars = Math.floor(caught / 3);
+    var bonus = caught >= 16 ? 6 : 0;
+    if (stars + bonus > 0) { MK.addStars(stars + bonus); }
+    MK.progress('star30', stars + bonus);
+
+    ovT.textContent = '接到 ' + caught + ' 个！';
+    ovP.innerHTML = '获得 <b style="color:#ffd166">+' + (stars + bonus) + '</b> 星光' +
+                    (bonus ? '（含满 16 个奖励 +6）' : '') + '<br>再来一局？';
+    startBtn.textContent = '再来一局';
+    ov.classList.add('show');
+
+    var rest = game.querySelectorAll('.star');
+    for (var i = 0; i < rest.length; i++) { drop(rest[i]); }
+    items = [];
+  }
+
+  /* 篮子跟随 */
+  function moveTo(clientX) {
+    var r = game.getBoundingClientRect();
+    bx = Math.max(32, Math.min(r.width - 32, clientX - r.left));
+    placeBasket();
+  }
+
+  game.addEventListener('pointermove', function (e) {
+    if (!running) { return; }
+    moveTo(e.clientX);
+  });
+  game.addEventListener('pointerdown', function (e) {
+    if (!running) { return; }
+    moveTo(e.clientX);
+  });
+
+  startBtn.addEventListener('click', function () {
+    MK.syncStars();
+    start();
+  });
+
+  function beep(freq, dur) { MK.sfx('blip', freq, dur); }
+
+  MK.syncStars();
+})();
+</script>
+</body>
+</html>
