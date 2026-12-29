@@ -1,0 +1,6827 @@
+{
+ "meta": {
+  "doc": "素材需求总表.md",
+  "version": "v3",
+  "updated": "2026-11-10",
+  "rule": "id 全小写下划线；尺寸严格按文档；PNG-24 透明底（场景可 JPG）",
+  "limits": {
+   "deco": 80,
+   "food": 80,
+   "stage": 400,
+   "ui9": 120,
+   "audio": 120
+  }
+ },
+ "stats": {
+  "bySub": {
+   "ui/九宫格": {
+    "total": 12,
+    "done": 0
+   },
+   "ui/按钮": {
+    "total": 9,
+    "done": 0
+   },
+   "ui/图标·导航": {
+    "total": 8,
+    "done": 0
+   },
+   "ui/图标·玩法": {
+    "total": 12,
+    "done": 0
+   },
+   "ui/图标·状态": {
+    "total": 13,
+    "done": 0
+   },
+   "ui/图标·操作": {
+    "total": 18,
+    "done": 0
+   },
+   "ui/数值徽章": {
+    "total": 13,
+    "done": 0
+   },
+   "ui/空状态": {
+    "total": 4,
+    "done": 0
+   },
+   "ui/加载": {
+    "total": 3,
+    "done": 0
+   },
+   "ui/引导": {
+    "total": 6,
+    "done": 0
+   },
+   "food/食物": {
+    "total": 40,
+    "done": 10
+   },
+   "deco/头饰": {
+    "total": 16,
+    "done": 6
+   },
+   "deco/眼镜": {
+    "total": 10,
+    "done": 5
+   },
+   "deco/颈饰": {
+    "total": 12,
+    "done": 5
+   },
+   "deco/手持": {
+    "total": 8,
+    "done": 0
+   },
+   "deco/立绘背景": {
+    "total": 12,
+    "done": 0
+   },
+   "stage/房间场景": {
+    "total": 12,
+    "done": 0
+   },
+   "deco/摆件": {
+    "total": 12,
+    "done": 0
+   },
+   "fx/序列帧": {
+    "total": 14,
+    "done": 0
+   },
+   "fx/环境循环": {
+    "total": 5,
+    "done": 0
+   },
+   "audio/音频·bgm": {
+    "total": 4,
+    "done": 0
+   },
+   "audio/音频·ui": {
+    "total": 10,
+    "done": 0
+   },
+   "audio/音频·play": {
+    "total": 12,
+    "done": 0
+   },
+   "audio/音频·emo": {
+    "total": 10,
+    "done": 0
+   },
+   "char/角色": {
+    "total": 128,
+    "done": 128
+   }
+  },
+  "total": 403,
+  "done": 154
+ },
+ "items": [
+  {
+   "id": "panel_main",
+   "name": "弹窗主面板",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/panel_main.png",
+   "size": [
+    1024,
+    1024
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "panel_soft",
+   "name": "信息条/次级面板",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/panel_soft.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "card_base",
+   "name": "卡片底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/card_base.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "card_select",
+   "name": "卡片选中态",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/card_select.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "card_locked",
+   "name": "卡片未解锁态",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/card_locked.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "btn_primary",
+   "name": "主按钮底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/btn_primary.png",
+   "size": [
+    512,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "btn_secondary",
+   "name": "次按钮底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/btn_secondary.png",
+   "size": [
+    512,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "btn_danger",
+   "name": "警示按钮底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/btn_danger.png",
+   "size": [
+    512,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "tip_bubble",
+   "name": "对话气泡",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/tip_bubble.png",
+   "size": [
+    512,
+    384
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "topbar",
+   "name": "顶部栏底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/topbar.png",
+   "size": [
+    1024,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "tabbar",
+   "name": "底部分类栏底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/tabbar.png",
+   "size": [
+    1024,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "toast",
+   "name": "轻提示底",
+   "group": "ui",
+   "sub": "九宫格",
+   "path": "assets/ui/toast.png",
+   "size": [
+    512,
+    160
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态",
+   "status": "todo"
+  },
+  {
+   "id": "btn_primary_l",
+   "name": "主行动按钮 L",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_primary_l.png",
+   "size": [
+    480,
+    160
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_primary_m",
+   "name": "主行动按钮 M",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_primary_m.png",
+   "size": [
+    320,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_primary_s",
+   "name": "主行动按钮 S",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_primary_s.png",
+   "size": [
+    200,
+    96
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_secondary_l",
+   "name": "次按钮按钮 L",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_secondary_l.png",
+   "size": [
+    480,
+    160
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_secondary_m",
+   "name": "次按钮按钮 M",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_secondary_m.png",
+   "size": [
+    320,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_secondary_s",
+   "name": "次按钮按钮 S",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_secondary_s.png",
+   "size": [
+    200,
+    96
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_danger_l",
+   "name": "警示按钮 L",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_danger_l.png",
+   "size": [
+    480,
+    160
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_danger_m",
+   "name": "警示按钮 M",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_danger_m.png",
+   "size": [
+    320,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "btn_danger_s",
+   "name": "警示按钮 S",
+   "group": "ui",
+   "sub": "按钮",
+   "path": "assets/ui/btn_danger_s.png",
+   "size": [
+    200,
+    96
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "底部 4~6px 实心投影；按下投影消失并下移 3px",
+   "status": "todo"
+  },
+  {
+   "id": "ic_lobby",
+   "name": "大厅",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_lobby.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_catch",
+   "name": "捕捉",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_catch.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_care",
+   "name": "喂养",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_care.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_dress",
+   "name": "装扮",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_dress.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_book",
+   "name": "图鉴",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_book.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_starhouse",
+   "name": "星光屋",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_starhouse.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_setting",
+   "name": "设置",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_setting.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_back",
+   "name": "返回",
+   "group": "ui",
+   "sub": "图标·导航",
+   "path": "assets/ui/ic_back.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_search",
+   "name": "放大镜",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_search.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_cake",
+   "name": "蛋糕",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_cake.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_hat",
+   "name": "帽子",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_hat.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_camera",
+   "name": "相机",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_camera.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_puzzle",
+   "name": "拼图",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_puzzle.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_basket",
+   "name": "篮子",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_basket.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_star",
+   "name": "星星",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_star.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_note",
+   "name": "音符",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_note.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_number",
+   "name": "数字",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_number.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_hammer",
+   "name": "锤子",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_hammer.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_card",
+   "name": "卡片",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_card.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_dice",
+   "name": "骰子",
+   "group": "ui",
+   "sub": "图标·玩法",
+   "path": "assets/ui/ic_dice.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_heart_full",
+   "name": "爱心满",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_heart_full.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_heart_empty",
+   "name": "爱心空",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_heart_empty.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_full",
+   "name": "饱食",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_full.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_mood",
+   "name": "心情",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_mood.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_energy",
+   "name": "精力",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_energy.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_sick",
+   "name": "生病",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_sick.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_clock",
+   "name": "时钟",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_clock.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_lock",
+   "name": "锁",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_lock.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_check",
+   "name": "勾",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_check.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_exclaim",
+   "name": "感叹",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_exclaim.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_question",
+   "name": "问号",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_question.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_hourglass",
+   "name": "沙漏",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_hourglass.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_fire",
+   "name": "火焰",
+   "group": "ui",
+   "sub": "图标·状态",
+   "path": "assets/ui/ic_fire.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_plus",
+   "name": "加",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_plus.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_minus",
+   "name": "减",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_minus.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_close",
+   "name": "关闭",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_close.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_arrow_left",
+   "name": "左箭头",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_arrow_left.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_arrow_right",
+   "name": "右箭头",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_arrow_right.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_arrow_up",
+   "name": "上箭头",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_arrow_up.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_arrow_down",
+   "name": "下箭头",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_arrow_down.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_refresh",
+   "name": "刷新",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_refresh.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_volume_on",
+   "name": "音量开",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_volume_on.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_volume_off",
+   "name": "音量关",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_volume_off.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_share",
+   "name": "分享",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_share.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_save",
+   "name": "保存",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_save.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_download",
+   "name": "下载",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_download.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_edit",
+   "name": "编辑",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_edit.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_trash",
+   "name": "删除",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_trash.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_search_op",
+   "name": "搜索",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_search_op.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_filter",
+   "name": "筛选",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_filter.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "ic_sort",
+   "name": "排序",
+   "group": "ui",
+   "sub": "图标·操作",
+   "path": "assets/ui/ic_sort.png",
+   "size": [
+    64,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 2,
+   "note": "线性 + 填充两套",
+   "status": "todo"
+  },
+  {
+   "id": "coin_star",
+   "name": "星光币",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/coin_star.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "3/4 视角",
+   "status": "todo"
+  },
+  {
+   "id": "coin_star_small",
+   "name": "小号星光币",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/coin_star_small.png",
+   "size": [
+    128,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "heart_full",
+   "name": "爱心满",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/heart_full.png",
+   "size": [
+    128,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "heart_empty",
+   "name": "爱心空",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/heart_empty.png",
+   "size": [
+    128,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "badge_new",
+   "name": "新角标",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/badge_new.png",
+   "size": [
+    256,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "badge_rare",
+   "name": "稀有徽章",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/badge_rare.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "badge_epic",
+   "name": "史诗徽章",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/badge_epic.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "medal_1",
+   "name": "成就铜",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/medal_1.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "medal_2",
+   "name": "成就银",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/medal_2.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "medal_3",
+   "name": "成就金",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/medal_3.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "ribbon_corner",
+   "name": "丝带角标",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/ribbon_corner.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "progress_track",
+   "name": "进度条底",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/progress_track.png",
+   "size": [
+    512,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "progress_fill",
+   "name": "进度条填充",
+   "group": "ui",
+   "sub": "数值徽章",
+   "path": "assets/ui/progress_fill.png",
+   "size": [
+    512,
+    64
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "empty_book",
+   "name": "图鉴空",
+   "group": "ui",
+   "sub": "空状态",
+   "path": "assets/ui/empty_book.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "empty_shop",
+   "name": "商店空",
+   "group": "ui",
+   "sub": "空状态",
+   "path": "assets/ui/empty_shop.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "empty_photo",
+   "name": "无合影",
+   "group": "ui",
+   "sub": "空状态",
+   "path": "assets/ui/empty_photo.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "empty_net",
+   "name": "断网/加载失败",
+   "group": "ui",
+   "sub": "空状态",
+   "path": "assets/ui/empty_net.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "loading_1",
+   "name": "加载星光 1",
+   "group": "ui",
+   "sub": "加载",
+   "path": "assets/ui/loading_1.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "三帧循环",
+   "status": "todo"
+  },
+  {
+   "id": "loading_2",
+   "name": "加载星光 2",
+   "group": "ui",
+   "sub": "加载",
+   "path": "assets/ui/loading_2.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "三帧循环",
+   "status": "todo"
+  },
+  {
+   "id": "loading_3",
+   "name": "加载星光 3",
+   "group": "ui",
+   "sub": "加载",
+   "path": "assets/ui/loading_3.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "三帧循环",
+   "status": "todo"
+  },
+  {
+   "id": "hand_tap",
+   "name": "点击手",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/hand_tap.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "hand_drag",
+   "name": "拖拽手",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/hand_drag.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "hand_drop",
+   "name": "松开手",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/hand_drop.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "ring_pulse",
+   "name": "点击涟漪",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/ring_pulse.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "arrow_down",
+   "name": "指示箭头下",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/arrow_down.png",
+   "size": [
+    128,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "arrow_right",
+   "name": "指示箭头右",
+   "group": "ui",
+   "sub": "引导",
+   "path": "assets/ui/arrow_right.png",
+   "size": [
+    128,
+    128
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "cake",
+   "name": "奶油蛋糕",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cake.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cake-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "candy",
+   "name": "水果糖",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/candy.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 candy-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "ice",
+   "name": "冰淇淋",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/ice.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 ice-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "cookie",
+   "name": "曲奇",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cookie.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cookie-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "berry",
+   "name": "莓果",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/berry.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 berry-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "pudding",
+   "name": "布丁",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/pudding.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 pudding-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "donut",
+   "name": "甜甜圈",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/donut.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 donut-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "lolli",
+   "name": "棒棒糖",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/lolli.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 lolli-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "jelly",
+   "name": "果冻",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/jelly.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 jelly-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "roll",
+   "name": "蛋糕卷",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/roll.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 roll-eaten.png 咬痕版",
+   "status": "done"
+  },
+  {
+   "id": "macaron",
+   "name": "马卡龙",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/macaron.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 macaron-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "cupcake",
+   "name": "纸杯蛋糕",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cupcake.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cupcake-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "choco",
+   "name": "巧克力",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/choco.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 choco-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "pie",
+   "name": "小派",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/pie.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 pie-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "tart",
+   "name": "水果挞",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/tart.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 tart-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "toast",
+   "name": "吐司",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/toast.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 toast-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "pretzel",
+   "name": "蝴蝶脆饼",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/pretzel.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 pretzel-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "honey",
+   "name": "蜂蜜罐",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/honey.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 honey-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "milk",
+   "name": "牛奶瓶",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/milk.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 milk-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "juice",
+   "name": "果汁杯",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/juice.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 juice-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "riceball",
+   "name": "小饭团",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/riceball.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 riceball-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "noodle",
+   "name": "面条碗",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/noodle.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 noodle-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "egg",
+   "name": "荷包蛋",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/egg.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 egg-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "starfruit",
+   "name": "星星果",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/starfruit.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 starfruit-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "cane",
+   "name": "拐杖糖",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cane.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cane-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "waffle",
+   "name": "华夫饼",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/waffle.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 waffle-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "pancake",
+   "name": "松饼塔",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/pancake.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 pancake-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "popcorn",
+   "name": "爆米花",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/popcorn.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 popcorn-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "marshmallow",
+   "name": "棉花糖串",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/marshmallow.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 marshmallow-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "bubbletea",
+   "name": "珍珠奶茶",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/bubbletea.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 bubbletea-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "smoothie",
+   "name": "冰沙",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/smoothie.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 smoothie-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "croissant",
+   "name": "可颂",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/croissant.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 croissant-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "mousse",
+   "name": "慕斯杯",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/mousse.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 mousse-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "sundae",
+   "name": "圣代",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/sundae.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 sundae-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "cheesecake",
+   "name": "芝士蛋糕",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cheesecake.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cheesecake-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "cinnamon",
+   "name": "肉桂卷",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/cinnamon.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 cinnamon-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "candyjar",
+   "name": "糖果罐",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/candyjar.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 candyjar-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "watermelon",
+   "name": "西瓜块",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/watermelon.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 watermelon-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "strawberry",
+   "name": "草莓",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/strawberry.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 strawberry-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "grape",
+   "name": "葡萄串",
+   "group": "food",
+   "sub": "食物",
+   "path": "assets/food/grape.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "可选 grape-eaten.png 咬痕版",
+   "status": "todo"
+  },
+  {
+   "id": "crown",
+   "name": "小皇冠",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/crown.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "flower",
+   "name": "花环",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/flower.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "starclip",
+   "name": "星星发卡",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/starclip.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "bunny",
+   "name": "兔耳",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/bunny.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "cat",
+   "name": "猫耳",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/cat.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "strawhat",
+   "name": "草莓帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/strawhat.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "ribbon",
+   "name": "大蝴蝶结",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/ribbon.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "mushroom",
+   "name": "蘑菇帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/mushroom.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "magic",
+   "name": "魔法尖帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/magic.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "halo",
+   "name": "天使光环",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/halo.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "beanie",
+   "name": "毛线帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/beanie.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "bear",
+   "name": "熊耳",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/bear.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "sunflower",
+   "name": "向日葵",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/sunflower.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "tiara",
+   "name": "宝石冠",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/tiara.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "leaf",
+   "name": "叶子帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/leaf.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "cloud",
+   "name": "云朵帽",
+   "group": "deco",
+   "sub": "头饰",
+   "path": "assets/deco/hat/cloud.png",
+   "size": [
+    256,
+    148
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "round",
+   "name": "圆框",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/round.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "heart",
+   "name": "心形",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/heart.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "star",
+   "name": "星星",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/star.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "sun",
+   "name": "太阳镜",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/sun.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "mono",
+   "name": "单片镜",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/mono.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "flower",
+   "name": "花朵框",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/flower.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "cateye",
+   "name": "猫眼",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/cateye.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "sleep",
+   "name": "眼罩",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/sleep.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "goggles",
+   "name": "泳镜",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/goggles.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "vr",
+   "name": "小屏幕镜",
+   "group": "deco",
+   "sub": "眼镜",
+   "path": "assets/deco/glass/vr.png",
+   "size": [
+    256,
+    108
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "bow",
+   "name": "蝴蝶结",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/bow.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "scarf",
+   "name": "围巾",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/scarf.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "tie",
+   "name": "领结",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/tie.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "pearl",
+   "name": "珍珠链",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/pearl.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "cape",
+   "name": "小斗篷",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/cape.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "done"
+  },
+  {
+   "id": "bell",
+   "name": "铃铛圈",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/bell.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "flowerring",
+   "name": "花项圈",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/flowerring.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "starchain",
+   "name": "星星链",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/starchain.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "bandana",
+   "name": "三角巾",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/bandana.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "pendant",
+   "name": "心形坠",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/pendant.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "ribbontail",
+   "name": "长飘带",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/ribbontail.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "medal",
+   "name": "奖牌",
+   "group": "deco",
+   "sub": "颈饰",
+   "path": "assets/deco/scarf/medal.png",
+   "size": [
+    256,
+    120
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "wand",
+   "name": "星星棒",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/wand.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "balloon",
+   "name": "气球",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/balloon.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "biglolli",
+   "name": "大糖果",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/biglolli.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "flowerpot",
+   "name": "小花盆",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/flowerpot.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "umbrella",
+   "name": "小伞",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/umbrella.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "plush",
+   "name": "玩偶",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/plush.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "book",
+   "name": "小书",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/book.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "lantern",
+   "name": "小灯笼",
+   "group": "deco",
+   "sub": "手持",
+   "path": "assets/deco/hand/lantern.png",
+   "size": [
+    192,
+    192
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "需先在 mkcore.js 增加 hand 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "star",
+   "name": "星光",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/star.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "rainbow",
+   "name": "彩虹",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/rainbow.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "moon",
+   "name": "月夜",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/moon.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "bubble",
+   "name": "泡泡",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/bubble.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "sakura",
+   "name": "樱花",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/sakura.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "stripe",
+   "name": "糖果条纹",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/stripe.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "cloud",
+   "name": "云朵",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/cloud.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "forest",
+   "name": "森林微光",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/forest.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "heartrain",
+   "name": "爱心雨",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/heartrain.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "aurora",
+   "name": "极光",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/aurora.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "undersea",
+   "name": "水下",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/undersea.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "firework",
+   "name": "烟花",
+   "group": "deco",
+   "sub": "立绘背景",
+   "path": "assets/deco/bg/firework.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "",
+   "status": "todo"
+  },
+  {
+   "id": "starry",
+   "name": "星空夜",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/starry.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "sakura",
+   "name": "樱花庭院",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/sakura.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "sweet",
+   "name": "甜点屋",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/sweet.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 1,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "undersea",
+   "name": "海底世界",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/undersea.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "gala",
+   "name": "星光舞台",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/gala.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "cloud",
+   "name": "云端小岛",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/cloud.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 2,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "candy",
+   "name": "糖果工厂",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/candy.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "forest",
+   "name": "萤火森林",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/forest.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "bedroom",
+   "name": "小卧室",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/bedroom.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "garden",
+   "name": "秘密花园",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/garden.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "snow",
+   "name": "雪夜小屋",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/snow.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "space",
+   "name": "外太空",
+   "group": "stage",
+   "sub": "房间场景",
+   "path": "assets/stage/space.png",
+   "size": [
+    1080,
+    1440
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "中央下方留 60%×45% 空白站区，整体压暗 15~25%",
+   "status": "todo"
+  },
+  {
+   "id": "bed",
+   "name": "小床",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/bed.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "rug",
+   "name": "圆地毯",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/rug.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "sofa",
+   "name": "豆袋沙发",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/sofa.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "table",
+   "name": "小圆桌",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/table.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "toybox",
+   "name": "玩具箱",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/toybox.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "mirror",
+   "name": "圆镜",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/mirror.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "lamp",
+   "name": "星星灯",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/lamp.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "shelf",
+   "name": "小书架",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/shelf.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "plant",
+   "name": "盆栽",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/plant.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "window",
+   "name": "窗框",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/window.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "poster",
+   "name": "墙上海报",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/poster.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "garland",
+   "name": "彩旗串",
+   "group": "deco",
+   "sub": "摆件",
+   "path": "assets/deco/room/garland.png",
+   "size": [
+    256,
+    256
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "建议 512；需先在代码增加 room 槽位",
+   "status": "todo"
+  },
+  {
+   "id": "fx_sparkle",
+   "name": "星光闪烁",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_sparkle.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_heartpop",
+   "name": "爱心爆散",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_heartpop.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_confetti",
+   "name": "全收集撒花",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_confetti.png",
+   "size": [
+    4096,
+    512
+   ],
+   "batch": 3,
+   "frames": 8,
+   "variants": 1,
+   "note": "横向条带：8 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_dust",
+   "name": "落地小烟",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_dust.png",
+   "size": [
+    2560,
+    512
+   ],
+   "batch": 3,
+   "frames": 5,
+   "variants": 1,
+   "note": "横向条带：5 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_magic",
+   "name": "召唤法阵",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_magic.png",
+   "size": [
+    4096,
+    512
+   ],
+   "batch": 3,
+   "frames": 8,
+   "variants": 1,
+   "note": "横向条带：8 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_bubble",
+   "name": "泡泡破",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_bubble.png",
+   "size": [
+    2560,
+    512
+   ],
+   "batch": 3,
+   "frames": 5,
+   "variants": 1,
+   "note": "横向条带：5 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_crumbs",
+   "name": "咀嚼碎屑",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_crumbs.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_sick",
+   "name": "生病符号",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_sick.png",
+   "size": [
+    2048,
+    512
+   ],
+   "batch": 3,
+   "frames": 4,
+   "variants": 1,
+   "note": "横向条带：4 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_levelup",
+   "name": "升级光柱",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_levelup.png",
+   "size": [
+    4096,
+    512
+   ],
+   "batch": 3,
+   "frames": 8,
+   "variants": 1,
+   "note": "横向条带：8 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_scan",
+   "name": "捕捉扫描圈",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_scan.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_starfall",
+   "name": "星星雨",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_starfall.png",
+   "size": [
+    4096,
+    512
+   ],
+   "batch": 3,
+   "frames": 8,
+   "variants": 1,
+   "note": "横向条带：8 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_poof",
+   "name": "点击消失烟团",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_poof.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_ring",
+   "name": "涟漪扩散",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_ring.png",
+   "size": [
+    2560,
+    512
+   ],
+   "batch": 3,
+   "frames": 5,
+   "variants": 1,
+   "note": "横向条带：5 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "fx_heal",
+   "name": "治愈光点",
+   "group": "fx",
+   "sub": "序列帧",
+   "path": "assets/fx/fx_heal.png",
+   "size": [
+    3072,
+    512
+   ],
+   "batch": 3,
+   "frames": 6,
+   "variants": 1,
+   "note": "横向条带：6 帧 × 512",
+   "status": "todo"
+  },
+  {
+   "id": "loop_star",
+   "name": "背景漂浮星点",
+   "group": "fx",
+   "sub": "环境循环",
+   "path": "assets/fx/loop_star.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "单张平铺，CSS animation",
+   "status": "todo"
+  },
+  {
+   "id": "loop_sakura",
+   "name": "樱花飘落",
+   "group": "fx",
+   "sub": "环境循环",
+   "path": "assets/fx/loop_sakura.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "单张平铺，CSS animation",
+   "status": "todo"
+  },
+  {
+   "id": "loop_bubble",
+   "name": "气泡上浮",
+   "group": "fx",
+   "sub": "环境循环",
+   "path": "assets/fx/loop_bubble.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "单张平铺，CSS animation",
+   "status": "todo"
+  },
+  {
+   "id": "loop_glow",
+   "name": "柔光斑",
+   "group": "fx",
+   "sub": "环境循环",
+   "path": "assets/fx/loop_glow.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "单张平铺，CSS animation",
+   "status": "todo"
+  },
+  {
+   "id": "loop_cloud",
+   "name": "云横移",
+   "group": "fx",
+   "sub": "环境循环",
+   "path": "assets/fx/loop_cloud.png",
+   "size": [
+    512,
+    512
+   ],
+   "batch": 3,
+   "frames": 0,
+   "variants": 1,
+   "note": "单张平铺，CSS animation",
+   "status": "todo"
+  },
+  {
+   "id": "bgm_lobby",
+   "name": "大厅 BGM",
+   "group": "audio",
+   "sub": "音频·bgm",
+   "path": "assets/audio/bgm_lobby.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "OGG 优先 + MP3 兜底，≤120KB，-18LUFS",
+   "status": "todo"
+  },
+  {
+   "id": "bgm_minigame",
+   "name": "小游戏 BGM",
+   "group": "audio",
+   "sub": "音频·bgm",
+   "path": "assets/audio/bgm_minigame.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "OGG 优先 + MP3 兜底，≤120KB，-18LUFS",
+   "status": "todo"
+  },
+  {
+   "id": "bgm_care",
+   "name": "喂养 BGM",
+   "group": "audio",
+   "sub": "音频·bgm",
+   "path": "assets/audio/bgm_care.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "OGG 优先 + MP3 兜底，≤120KB，-18LUFS",
+   "status": "todo"
+  },
+  {
+   "id": "bgm_night",
+   "name": "夜间 BGM",
+   "group": "audio",
+   "sub": "音频·bgm",
+   "path": "assets/audio/bgm_night.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "OGG 优先 + MP3 兜底，≤120KB，-18LUFS",
+   "status": "todo"
+  },
+  {
+   "id": "ui_click",
+   "name": "点击",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_click.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_back",
+   "name": "返回",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_back.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_open",
+   "name": "开启",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_open.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_close",
+   "name": "关闭",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_close.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_error",
+   "name": "报错",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_error.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_success",
+   "name": "成功",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_success.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_flip",
+   "name": "翻牌",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_flip.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_drag",
+   "name": "拖起",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_drag.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_drop",
+   "name": "放下",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_drop.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "ui_toast",
+   "name": "轻提示",
+   "group": "audio",
+   "sub": "音频·ui",
+   "path": "assets/audio/ui_toast.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_eat",
+   "name": "吃东西",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_eat.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_full",
+   "name": "吃饱",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_full.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_match_ok",
+   "name": "配对成功",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_match_ok.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_match_bad",
+   "name": "配对失败",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_match_bad.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_sort_ok",
+   "name": "分篮正确",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_sort_ok.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_sort_bad",
+   "name": "分篮错误",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_sort_bad.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_shutter",
+   "name": "快门",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_shutter.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_catch",
+   "name": "接住",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_catch.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_bubble",
+   "name": "泡泡破",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_bubble.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_knock",
+   "name": "敲击",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_knock.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_note_1",
+   "name": "音阶1",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_note_1.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "sfx_note_2",
+   "name": "音阶2",
+   "group": "audio",
+   "sub": "音频·play",
+   "path": "assets/audio/sfx_note_2.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_happy",
+   "name": "开心",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_happy.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_sleepy",
+   "name": "困",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_sleepy.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_hungry",
+   "name": "饿",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_hungry.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_sick",
+   "name": "生病",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_sick.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_heal",
+   "name": "治愈",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_heal.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_surprise",
+   "name": "惊喜",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_surprise.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_new",
+   "name": "新收集",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_new.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_levelup",
+   "name": "升级",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_levelup.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_call",
+   "name": "呼唤",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_call.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "emo_reward",
+   "name": "奖励结算",
+   "group": "audio",
+   "sub": "音频·emo",
+   "path": "assets/audio/emo_reward.ogg",
+   "size": [
+    0,
+    0
+   ],
+   "batch": 4,
+   "frames": 0,
+   "variants": 1,
+   "note": "≤120KB",
+   "status": "todo"
+  },
+  {
+   "id": "mk001",
+   "name": "爱心萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk001.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk002",
+   "name": "正正萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk002.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk003",
+   "name": "勇气萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk003.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk004",
+   "name": "盼盼萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk004.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk005",
+   "name": "唱唱萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk005.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk006",
+   "name": "幸福萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk006.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk007",
+   "name": "淘气萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk007.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk008",
+   "name": "娇娇萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk008.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk009",
+   "name": "害羞萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk009.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk010",
+   "name": "赛赛萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk010.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk011",
+   "name": "迷糊萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk011.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk012",
+   "name": "幻幻萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk012.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk013",
+   "name": "泪泪萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk013.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk014",
+   "name": "厌厌萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk014.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk015",
+   "name": "仿仿萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk015.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk016",
+   "name": "美美萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk016.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk017",
+   "name": "怕怕萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk017.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk018",
+   "name": "妒妒萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk018.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk019",
+   "name": "乖乖萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk019.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk020",
+   "name": "八卦萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk020.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk021",
+   "name": "贪贪萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk021.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk022",
+   "name": "怒怒萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk022.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk023",
+   "name": "否否萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk023.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk024",
+   "name": "恋恋萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk024.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk025",
+   "name": "闹闹萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk025.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk026",
+   "name": "冷冷萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk026.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk027",
+   "name": "画画萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk027.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk028",
+   "name": "重重萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk028.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk029",
+   "name": "倒倒萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk029.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk030",
+   "name": "速速萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk030.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk031",
+   "name": "宝宝萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk031.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk032",
+   "name": "睡睡萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk032.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk033",
+   "name": "黏黏萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk033.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk034",
+   "name": "好奇萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk034.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk035",
+   "name": "玩具萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk035.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk036",
+   "name": "变身萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk036.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk037",
+   "name": "花花萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk037.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk038",
+   "name": "玩玩萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk038.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk039",
+   "name": "乐乐萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk039.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk040",
+   "name": "叹气萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk040.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk041",
+   "name": "聪明萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk041.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk042",
+   "name": "冰冰萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk042.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk043",
+   "name": "电电萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk043.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk044",
+   "name": "孤独萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk044.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk045",
+   "name": "妖妖萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk045.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk046",
+   "name": "笑笑萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk046.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk047",
+   "name": "信信萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk047.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk048",
+   "name": "赞赞萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk048.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk049",
+   "name": "嘻嘻萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk049.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk050",
+   "name": "弱弱萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk050.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk051",
+   "name": "愿望萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk051.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk052",
+   "name": "安慰萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk052.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk053",
+   "name": "躲躲萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk053.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk054",
+   "name": "净净萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk054.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk055",
+   "name": "美味萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk055.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk056",
+   "name": "暖暖萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk056.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk057",
+   "name": "笔记萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk057.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk058",
+   "name": "公主萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk058.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk059",
+   "name": "双双萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk059.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk060",
+   "name": "分享萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk060.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk061",
+   "name": "雕刻萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk061.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk062",
+   "name": "芭蕾萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk062.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk063",
+   "name": "神奇萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk063.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk064",
+   "name": "奉献萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk064.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk065",
+   "name": "热情萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk065.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk066",
+   "name": "诚实萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk066.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk067",
+   "name": "好好萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk067.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk068",
+   "name": "快快萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk068.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk069",
+   "name": "吞吞萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk069.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk070",
+   "name": "灭火萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk070.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk071",
+   "name": "医生萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk071.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk072",
+   "name": "加油萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk072.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk073",
+   "name": "修理萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk073.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk074",
+   "name": "发明萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk074.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk075",
+   "name": "时尚萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk075.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk076",
+   "name": "警察萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk076.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk077",
+   "name": "人鱼萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk077.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk078",
+   "name": "派对萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk078.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk079",
+   "name": "美发萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk079.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk080",
+   "name": "气气萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk080.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk081",
+   "name": "歌声萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk081.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk082",
+   "name": "滑冰萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk082.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk083",
+   "name": "幸运萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk083.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "shan",
+   "name": "闪闪萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/shan.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mian",
+   "name": "绵绵萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mian.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "ruan",
+   "name": "软软萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/ruan.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk084",
+   "name": "酥皮萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk084.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk085",
+   "name": "夹心萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk085.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk086",
+   "name": "泡泡萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk086.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk087",
+   "name": "圈圈萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk087.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk088",
+   "name": "华夫萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk088.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk089",
+   "name": "棒棒糖萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk089.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk090",
+   "name": "马卡龙萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk090.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk091",
+   "name": "松饼萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk091.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk092",
+   "name": "蛋糕弟弟萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk092.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk093",
+   "name": "蛋糕妹妹萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk093.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk094",
+   "name": "布丁萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk094.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk095",
+   "name": "糖果萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk095.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk096",
+   "name": "甜圈萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk096.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk097",
+   "name": "优酪乳萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk097.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk098",
+   "name": "冰花萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk098.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk099",
+   "name": "软糖萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk099.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk100",
+   "name": "巧克萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk100.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk101",
+   "name": "甜甜萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk101.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk102",
+   "name": "酸酸萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk102.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "xing",
+   "name": "星光萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/xing.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk103",
+   "name": "月光萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk103.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk104",
+   "name": "银光萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk104.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk105",
+   "name": "极光萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk105.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk106",
+   "name": "王子萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk106.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk107",
+   "name": "兔兔萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk107.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk108",
+   "name": "光明萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk108.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk109",
+   "name": "叮咚萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk109.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk110",
+   "name": "流浪萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk110.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk111",
+   "name": "动动萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk111.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk112",
+   "name": "贴贴萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk112.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk113",
+   "name": "熊熊萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk113.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk114",
+   "name": "缤缤萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk114.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk115",
+   "name": "纷纷萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk115.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk116",
+   "name": "绵羊萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk116.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk117",
+   "name": "透明萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk117.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk118",
+   "name": "共共萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk118.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk119",
+   "name": "跳舞萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk119.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk120",
+   "name": "狐狐萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk120.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk121",
+   "name": "歌谣萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk121.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk122",
+   "name": "悄悄萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk122.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk123",
+   "name": "亲亲萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk123.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  },
+  {
+   "id": "mk124",
+   "name": "星星萌可",
+   "group": "char",
+   "sub": "角色",
+   "path": "assets/mengke/mk124.png",
+   "size": [
+    800,
+    800
+   ],
+   "targetSize": [
+    1024,
+    1024
+   ],
+   "batch": 0,
+   "note": "实际 800×800，文档目标 1024×1024",
+   "status": "done"
+  }
+ ]
+}
