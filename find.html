@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>捕捉萌可</title>
+<style>
+  :root{
+    --ink:#f6f5ff;
+    --muted:#a9a4cc;
+    --cyan:#6ff2ff;
+    --violet:#9d86ff;
+    --gold:#ffd166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{height:100%}
+  body{height:100vh;height:100dvh}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 18% 0%,#241b52 0%,transparent 58%),
+      radial-gradient(100% 70% at 92% 100%,#0d3a52 0%,transparent 55%),
+      #08071a;
+    overflow:hidden;
+    touch-action:none;
+    -webkit-user-select:none;user-select:none;
+  }
+
+  /* ---------- 摄像头背景 ---------- */
+  #cam{
+    position:fixed;inset:0;width:100%;height:100%;object-fit:cover;
+    z-index:0;opacity:0;background:#05040f;
+    transition:opacity .8s ease;
+  }
+  body.cam-on #cam{opacity:1}
+  #vignette{
+    position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;
+    transition:opacity .8s ease;
+    background:radial-gradient(115% 85% at 50% 48%,transparent 42%,rgba(4,3,15,.78) 100%);
+  }
+  body.cam-on #vignette{opacity:1}
+
+  /* ---------- 顶部 HUD ---------- */
+  #hud{
+    position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;
+    padding:calc(env(safe-area-inset-top, 0px) + 16px) 18px 0;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .pill{
+    pointer-events:auto;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:9px 15px;border-radius:999px;font-size:13px;letter-spacing:.02em;
+    color:var(--ink);
+    background:rgba(17,15,38,.55);
+    border:1px solid rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  }
+  a.pill{color:var(--ink);text-decoration:none}
+  @media (max-width:460px){
+    #hud{padding-left:12px;padding-right:12px;gap:6px}
+    #hud .pill{padding:8px 11px;font-size:12px;gap:6px}
+    #hud .icon-btn{padding:8px 10px;font-size:12px;gap:4px}
+    #hud .clabel{display:none}
+  }
+  .pill .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 10px var(--cyan);animation:blink 2s ease-in-out infinite;
+  }
+  #count{
+    font-variant-numeric:tabular-nums;font-weight:600;color:var(--cyan);
+    min-width:1ch;text-align:center;
+  }
+  #countTotal{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+
+  /* ---------- 光点 ---------- */
+  #orb{
+    position:fixed;left:0;top:0;z-index:4;
+    width:112px;height:112px;
+    border:0;padding:0;background:none;cursor:pointer;
+    display:block;opacity:0;visibility:hidden;
+    transition:opacity .16s linear;
+    transform:translate3d(50vw,50vh,0) translate(-50%,-50%);
+    will-change:transform;
+  }
+  #orb.on{visibility:visible}
+  #orb .halo,#orb .core,#orb .orbit{position:absolute;border-radius:50%}
+  #orb .halo{
+    inset:-18%;
+    background:radial-gradient(circle,rgba(111,242,255,.42) 0%,rgba(157,134,255,.22) 42%,transparent 70%);
+    filter:blur(4px);
+    animation:breathe 2.6s ease-in-out infinite;
+  }
+  #orb .core{
+    inset:36%;
+    background:radial-gradient(circle at 34% 30%,#fff 0%,var(--oc1,#d6fbff) 38%,var(--oc1,#6ff2ff) 68%,var(--oc2,#6a7bff) 100%);
+    box-shadow:0 0 18px rgba(111,242,255,.95),0 0 46px rgba(157,134,255,.7);
+    animation:breathe 2.6s ease-in-out infinite reverse;
+  }
+  #orb .orbit{inset:-2%;animation:spin 3.6s linear infinite}
+  #orb .orbit i{
+    position:absolute;left:50%;top:0;width:6px;height:6px;margin-left:-3px;
+    border-radius:50%;background:var(--oc1,#fff);box-shadow:0 0 10px var(--oc1,#cdf9ff);
+  }
+  #orb.caught{animation:pop .42s cubic-bezier(.3,1.4,.6,1) forwards;pointer-events:none}
+  #orb.caught .halo{animation:burst .42s ease-out forwards}
+
+  /* ---------- 底部提示 ---------- */
+  #hint{
+    position:fixed;left:50%;z-index:5;transform:translateX(-50%);
+    bottom:calc(env(safe-area-inset-bottom, 0px) + 28px);
+    font-size:13px;color:var(--muted);white-space:nowrap;
+    padding:10px 18px;border-radius:999px;
+    background:rgba(17,15,38,.5);border:1px solid rgba(255,255,255,.1);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    opacity:0;transition:opacity .4s ease;pointer-events:none;
+  }
+  #hint.on{opacity:1}
+
+  /* ---------- 遮罩层与卡片 ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:20;padding:24px;
+    display:grid;place-items:center;
+    background:rgba(6,5,18,.62);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    opacity:0;visibility:hidden;transition:opacity .32s ease,visibility .32s ease;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+
+  .sheet{
+    width:100%;max-width:340px;padding:26px 22px 22px;border-radius:26px;text-align:center;
+    background:linear-gradient(165deg,#211c46 0%,#14112b 55%,#100e23 100%);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.09);
+    transform:translateY(14px) scale(.97);transition:transform .34s cubic-bezier(.2,1.1,.4,1);
+  }
+  .overlay.show .sheet{transform:translateY(0) scale(1)}
+
+  /* 卡片里的萌可形象 */
+  .avatar{
+    width:96px;height:96px;margin:0 auto 16px;border-radius:50%;position:relative;
+    background:
+      radial-gradient(circle at 34% 28%,#fff 0%,var(--hue,#6ff2ff) 46%,rgba(91,74,190,.9) 100%);
+    box-shadow:0 0 0 8px rgba(255,255,255,.04),0 14px 40px rgba(111,242,255,.28);
+    animation:float 3.4s ease-in-out infinite;
+  }
+  .avatar::after{
+    content:"";position:absolute;inset:-14%;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 65%);
+  }
+  .avatar span{
+    position:absolute;left:50%;top:50%;width:26px;height:26px;
+    transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.5) 60%,transparent 72%);
+  }
+
+  .kicker{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--cyan);margin-bottom:8px;
+  }
+  h1{font-size:26px;line-height:1.25;letter-spacing:-.01em}
+  h2{font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
+  .reason{
+    margin:10px 0 12px;padding:12px 14px;border-radius:16px;text-align:left;
+    background:linear-gradient(135deg,rgba(111,242,255,.16),rgba(157,134,255,.12));
+    border:1px solid rgba(111,242,255,.3);
+  }
+  .reason .rname{font-size:14.5px;font-weight:600;margin-bottom:3px}
+  .reason .rdesc{font-size:11.5px;color:#cfcae6;line-height:1.6}
+  p.reward{font-size:12.5px;color:#8ef0c9;margin:0 0 12px;line-height:1.5}
+  .rarity{
+    display:inline-block;margin:6px 0 12px;padding:4px 12px;border-radius:999px;
+    font-size:12px;letter-spacing:.06em;color:#241c00;
+    background:linear-gradient(135deg,#ffe8a3,var(--gold));
+  }
+  p.desc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:8px}
+  p.ab{
+    font-size:12.5px;line-height:1.65;color:#9fe9f5;text-align:left;
+    margin:0 0 20px;padding-left:10px;
+    border-left:2px solid rgba(111,242,255,.45);
+  }
+  p.sub{font-size:14px;line-height:1.7;color:var(--muted);margin:10px 0 26px}
+
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:15px 20px;
+    font-family:inherit;font-size:16px;font-weight:600;color:#0b0720;cursor:pointer;
+    background:linear-gradient(135deg,#c0afff 0%,#6ff2ff 100%);
+    box-shadow:0 12px 30px rgba(111,242,255,.26);
+    transition:transform .16s ease,box-shadow .2s ease,opacity .2s;
+  }
+  .btn:active{transform:scale(.975)}
+  .btn:disabled{opacity:.62;cursor:default;transform:none}
+
+  #startScreen .sheet{position:relative}
+  .home-back{
+    position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:11px;
+    display:grid;place-items:center;text-decoration:none;font-size:17px;color:var(--muted);
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  }
+  #startScreen a.home-back{
+    width:auto;height:34px;padding:0 13px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:5px;font-size:14px;
+  }
+  #startScreen a.home-back::after{content:"返回大厅";font-size:12px;margin-left:2px}
+
+  /* ---------- 简单模式开关 ---------- */
+  .switch{
+    display:flex;align-items:center;gap:10px;margin:0 0 16px;
+    padding:10px 14px;border-radius:14px;cursor:pointer;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    font-size:13px;color:var(--muted);
+    transition:background .2s,border-color .2s;
+  }
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch .knob{
+    flex:none;width:40px;height:23px;border-radius:99px;position:relative;
+    background:rgba(255,255,255,.16);transition:background .22s;
+  }
+  .switch .knob::after{
+    content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;
+    background:#fff;transition:transform .22s cubic-bezier(.2,1.3,.4,1);
+  }
+  .switch input:checked + .knob{background:linear-gradient(135deg,#9d86ff,#6ff2ff)}
+  .switch input:checked + .knob::after{transform:translateX(17px)}
+  .switch input:checked ~ .switch-txt{color:var(--ink)}
+  .switch:active{transform:scale(.99)}
+
+  #toast{
+    position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 76px);z-index:30;
+    transform:translate(-50%,-8px);padding:10px 16px;border-radius:14px;
+    font-size:13px;color:var(--ink);white-space:nowrap;
+    background:rgba(26,22,54,.94);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s;
+  }
+  #toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* ---------- 视野外引导光束（上下左右四向） ---------- */
+  #edge{
+    position:fixed;z-index:3;pointer-events:none;
+    opacity:0;transition:opacity .16s linear;
+    filter:blur(8px);
+  }
+  #edge i{position:absolute;inset:0;display:block}
+
+  #edge.left{left:0;top:0;bottom:0;width:26vw}
+  #edge.left i{
+    background:linear-gradient(90deg,rgba(120,244,255,.72) 0%,rgba(120,244,255,.26) 42%,transparent 100%);
+    box-shadow:inset 5px 0 34px rgba(111,242,255,.9), inset 3px 0 0 rgba(226,253,255,.98);
+    animation:edgePulse 1.4s ease-in-out infinite;
+  }
+  #edge.right{right:0;top:0;bottom:0;width:26vw}
+  #edge.right i{
+    background:linear-gradient(270deg,rgba(120,244,255,.72) 0%,rgba(120,244,255,.26) 42%,transparent 100%);
+    box-shadow:inset -5px 0 34px rgba(111,242,255,.9), inset -3px 0 0 rgba(226,253,255,.98);
+    animation:edgePulse 1.4s ease-in-out infinite;
+  }
+  #edge.top{top:0;left:0;right:0;height:22vh}
+  #edge.top i{
+    background:linear-gradient(180deg,rgba(120,244,255,.72) 0%,rgba(120,244,255,.26) 42%,transparent 100%);
+    box-shadow:inset 0 5px 34px rgba(111,242,255,.9), inset 0 3px 0 rgba(226,253,255,.98);
+    animation:edgePulse 1.4s ease-in-out infinite;
+  }
+  #edge.bottom{bottom:0;left:0;right:0;height:22vh}
+  #edge.bottom i{
+    background:linear-gradient(0deg,rgba(120,244,255,.72) 0%,rgba(120,244,255,.26) 42%,transparent 100%);
+    box-shadow:inset 0 -5px 34px rgba(111,242,255,.9), inset 0 -3px 0 rgba(226,253,255,.98);
+    animation:edgePulse 1.4s ease-in-out infinite;
+  }
+  @keyframes edgePulse{
+    0%,100%{filter:brightness(1) saturate(1)}
+    50%{filter:brightness(1.45) saturate(1.2)}
+  }
+
+  /* ---------- HUD 图标按钮 ---------- */
+  .icon-btn{
+    pointer-events:auto;display:inline-flex;align-items:center;gap:6px;
+    padding:8px 13px;border-radius:999px;cursor:pointer;
+    border:1px solid rgba(255,255,255,.12);background:rgba(17,15,38,.55);
+    color:var(--ink);font-family:inherit;font-size:13px;
+    transition:transform .15s ease,background .2s ease;
+  }
+  .icon-btn:active{transform:scale(.96);background:rgba(40,34,80,.75)}
+  .icon-btn.dim{opacity:.42}
+  .icon-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+
+  /* ---------- 收集成功 ---------- */
+  #celebrate{
+    position:fixed;inset:0;z-index:26;pointer-events:none;
+    display:grid;place-items:center;align-content:center;gap:10px;
+    opacity:0;visibility:hidden;transition:opacity .22s ease;
+  }
+  #celebrate.show{opacity:1;visibility:visible}
+  #celebrate .cring{
+    position:absolute;width:58vmin;height:58vmin;border-radius:50%;
+    border:2px solid rgba(111,242,255,.55);
+    animation:ringOut .95s cubic-bezier(.2,.85,.3,1) forwards;
+  }
+  #celebrate .ctitle{
+    position:relative;font-size:30px;font-weight:700;letter-spacing:.14em;
+    text-shadow:0 0 24px rgba(111,242,255,.9),0 0 64px rgba(157,134,255,.7);
+    animation:cin .5s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  #celebrate .csub{
+    position:relative;font-size:13px;color:var(--muted);letter-spacing:.06em;
+    animation:cin .5s .08s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  #celebrate .spark{
+    position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;
+    background:#fff;box-shadow:0 0 14px var(--cyan);
+    animation:fly .85s cubic-bezier(.1,.7,.3,1) forwards;
+  }
+  @keyframes ringOut{from{transform:scale(.18);opacity:.95}to{transform:scale(1.18);opacity:0}}
+  @keyframes cin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes fly{
+    from{transform:translate(-50%,-50%) scale(.5);opacity:1}
+    to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);opacity:0}
+  }
+
+  /* 卡片立绘可点，跳到图鉴详情 */
+  #cardArt,#cardAvatar{cursor:pointer}
+
+  /* ---------- 卡片内的次要链接 ---------- */
+  .link-btn{
+    display:block;width:100%;margin-top:8px;padding:10px;
+    font-size:13px;color:var(--muted);text-decoration:none;
+    border-radius:12px;transition:color .2s,background .2s;
+  }
+  .link-btn:hover,.link-btn:active{color:var(--cyan);background:rgba(255,255,255,.04)}
+
+  /* ---------- 素材占位（有图用图，无图回退 CSS） ---------- */
+  .art{display:block;margin:0 auto 14px;max-width:100%;height:150px;object-fit:contain;
+    filter:drop-shadow(0 18px 34px rgba(0,0,0,.45))}
+  .hero{display:block;margin:0 auto 18px;max-width:100%;height:190px;object-fit:contain;
+    filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
+
+  .rarity.common{background:linear-gradient(135deg,#e6ecff,#a8b6d6);color:#1b2338}
+  .rarity.rare{background:linear-gradient(135deg,#ffe8a3,#ffd166);color:#241c00}
+  .rarity.epic{background:linear-gradient(135deg,#e6c8ff,#b07cff);color:#1d0f33}
+  .new-tag{
+    display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;
+    font-size:10px;letter-spacing:.08em;color:#062a33;
+    background:linear-gradient(135deg,#b6ffe9,#6ff2ff);
+  }
+
+  @keyframes breathe{0%,100%{opacity:.62}50%{opacity:1}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pop{0%{opacity:1}45%{transform:translate3d(var(--px),var(--py),0) translate(-50%,-50%) scale(1.9);opacity:1}100%{transform:translate3d(var(--px),var(--py),0) translate(-50%,-50%) scale(.2);opacity:0}}
+  @keyframes burst{to{inset:-90%;opacity:0}}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-find">
+
+<video id="cam" playsinline muted autoplay></video>
+<div id="vignette"></div>
+
+<div id="hud">
+  <a class="pill" href="index.html"><span class="dot"></span>← 返回大厅</a>
+  <div style="display:flex;gap:8px;">
+    <div class="pill"><span class="clabel">已收集&nbsp;</span><span id="count">0</span><span id="countTotal">/3</span></div>
+    <button class="icon-btn" id="callBtn" aria-label="呼唤萌可">呼唤</button>
+    <button class="icon-btn" id="bookBtn" aria-label="打开图鉴">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5"/></svg>
+      图鉴
+    </button>
+  </div>
+</div>
+
+<div id="edge"><i></i></div>
+
+<button id="orb" aria-label="点击捕捉萌可">
+  <span class="halo"></span>
+  <span class="core"></span>
+  <span class="orbit"><i></i></span>
+</button>
+
+<div id="hint">转动手机环顾四周，发现它时立刻点住</div>
+<div id="toast"></div>
+
+<!-- 开场 -->
+<div class="overlay show" id="startScreen">
+  <div class="sheet">
+    <a class="home-back" href="index.html" aria-label="返回大厅">←</a>
+    <img class="hero" id="startArt" alt="" hidden>
+    <div class="kicker">Today's Call</div>
+    <h1>捕捉萌可</h1>
+    <div class="reason" id="reasonBox">
+      <div class="rname" id="reasonName">它在附近</div>
+      <div class="rdesc" id="reasonDesc">转动手机，找到那点光</div>
+    </div>
+    <p class="sub">它只在这附近停留一会儿。<br>发现光点时立刻点住它。</p>
+    <label class="switch">
+      <input type="checkbox" id="easyToggle" checked>
+      <span class="knob"></span>
+      <span class="switch-txt">简单模式 · 适合 5-6 岁</span>
+    </label>
+    <button class="btn" id="startBtn">去找它</button>
+  </div>
+</div>
+
+<!-- 收集成功庆祝 -->
+<div id="celebrate">
+  <div class="cring"></div>
+  <div class="ctitle" id="cTitle">收集成功</div>
+  <div class="csub" id="cSub"></div>
+</div>
+
+<!-- 捕获成功 -->
+<div class="overlay" id="card">
+  <div class="sheet">
+    <img class="art" id="cardArt" alt="" hidden>
+    <div class="avatar" id="cardAvatar"><span></span></div>
+    <div class="kicker" id="cardKicker">Capture Complete</div>
+    <h2 id="cardName">闪闪萌可</h2>
+    <div class="rarity" id="cardRarity">稀有</div>
+    <p class="reward" id="cardReward"></p>
+    <p class="desc" id="cardDesc">喜欢在灯光下跳舞，会把房间变得亮晶晶。</p>
+    <p class="ab" id="cardAb" hidden></p>
+    <button class="btn" id="againBtn">继续寻找</button>
+    <a class="link-btn" id="feedLink" href="care.html">带它回家照顾</a>
+    <a class="link-btn" href="book.html">查看图鉴</a>
+    <a class="link-btn" href="index.html">返回大厅</a>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var video = document.getElementById('cam');
+  var orb = document.getElementById('orb');
+  var card = document.getElementById('card');
+  var startScreen = document.getElementById('startScreen');
+  var hint = document.getElementById('hint');
+  var toastEl = document.getElementById('toast');
+  var countEl = document.getElementById('count');
+
+  // 名录加载前的兜底（也是名录读取失败时的可用池）
+  var MENGKE = [
+    {
+      id: 'shan', name: '闪闪萌可', rarity: '稀有', rarCls: 'rare', hue: '#ffd166',
+      art: 'assets/mengke/shan.png', thumb: 'assets/mengke/shan.png',
+      desc: '喜欢在灯光下跳舞，会把房间变得亮晶晶。'
+    },
+    {
+      id: 'ruan', name: '软软萌可', rarity: '稀有', rarCls: 'rare', hue: '#ffd166',
+      art: 'assets/mengke/ruan.png', thumb: 'assets/mengke/ruan.png',
+      desc: '性格温顺，喜欢趴在桌面休息，摸起来像一朵云。'
+    },
+    {
+      id: 'xing', name: '星光萌可', rarity: '稀有', rarCls: 'rare', hue: '#c39bff',
+      art: 'assets/mengke/xing.png', thumb: 'assets/mengke/xing.png',
+      desc: '只在安静黑暗的角落出现，很难遇见。'
+    }
+  ];
+
+  /* ---------------- 收集记录（localStorage） ---------------- */
+  var STORE_KEY = 'mkCollection';
+  var owned = [];
+  try {
+    var saved = MK.get('mkCollection', []);
+    if (Object.prototype.toString.call(saved) === '[object Array]') owned = saved;
+  } catch (e) { owned = []; }
+
+  countEl.textContent = String(owned.length);
+
+  function isOwned(id) { return owned.indexOf(id) !== -1; }
+
+  function saveOwned() {
+    try { MK.set('mkCollection', owned); } catch (e) { }
+  }
+
+  /* ---------------- 名录：全量角色池 ---------------- */
+  var CAT_HUE = {
+    '皇室': '#ffd166', '传奇': '#b07cff', '宝石': '#7cf2c8',
+    '钥匙': '#6fa8ff', '甜点': '#ff9bc8', '魔方': '#6ff2ff',
+    '星星': '#8fd7ff'
+  };
+
+  function buildEntry(c) {
+    var rar = c.category === '传奇' ? { t: '史诗', c: 'epic' }
+            : c.category === '皇室' ? { t: '稀有', c: 'rare' }
+            : { t: '普通', c: 'common' };
+
+    var desc = c.category === '皇室'
+      ? '皇室萌可，能陪乐美一起变身成对应属性的公主。'
+      : c.category === '传奇'
+        ? '传说中的萌可，极少现身，遇见它据说会有好运。'
+        : '来自「' + c.chapter + '」的' + c.category + '萌可，掌管一种小小的情绪。';
+
+    return {
+      id: c.id,
+      name: c.name,
+      chapter: c.chapter || '神秘',
+      rarity: rar.t,
+      rarCls: rar.c,
+      hue: CAT_HUE[c.category] || '#9d86ff',
+      art: 'assets/mengke/' + c.id + '.png',
+      thumb: 'assets/mengke/' + c.id + '.png',
+      desc: desc
+    };
+  }
+
+  /* ---------------- 这次为什么要去找它 ---------------- */
+  var reason = null;          // 委托理由
+  var pendingTarget = null;   // 预先定好的目标萌可
+  var rewardTxt = '';         // 本次结算文案
+
+  function showReason() {
+    var h = MK.home();
+    var mainId = h.current || (h.residents && h.residents[0]) || '';
+    var mainPet = mainId ? MK.pet(mainId) : null;
+
+    // 家里的萌可生病时，更容易遇到「来求药」的那只
+    reason = MK.pickReason(mainPet && mainPet.sick);
+    pendingTarget = MENGKE.length ? MENGKE[Math.floor(Math.random() * MENGKE.length)] : null;
+
+    var nameEl = document.getElementById('reasonName');
+    var descEl = document.getElementById('reasonDesc');
+    if (nameEl) { nameEl.textContent = reason.name; }
+    if (descEl) {
+      descEl.textContent = reason.desc +
+        (pendingTarget ? ('　·　线索：' + pendingTarget.chapter + '的萌可') : '');
+    }
+
+    var art = document.getElementById('startArt');
+    if (art && pendingTarget) {
+      art.hidden = true;
+      art.onerror = function () { art.hidden = true; };
+      art.onload = function () { art.hidden = false; };
+      art.src = 'assets/mengke/' + pendingTarget.id + '.png';
+    }
+  }
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      if (!d || !d.list || !d.list.length) return;
+      MENGKE = d.list.map(buildEntry);
+      var total = document.getElementById('countTotal');
+      if (total) total.textContent = '/' + MENGKE.length;
+
+      // 清理已从名录剔除的旧 id（例如合并重复角色后残留的 mk097）
+      var known = {};
+      for (var mi = 0; mi < MENGKE.length; mi++) { known[MENGKE[mi].id] = 1; }
+      var kept = [];
+      for (var oi = 0; oi < owned.length; oi++) { if (known[owned[oi]]) { kept.push(owned[oi]); } }
+      if (kept.length !== owned.length) { owned = kept; saveOwned(); }
+
+      countEl.textContent = String(owned.length);
+      showReason();
+    })
+    .catch(function () { showReason(); });
+
+  // 技能描述
+  var ABIL = {};
+  fetch('data/abilities.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      for (var k in d) {
+        if (k.charAt(0) !== '_') { ABIL[k] = d[k]; }
+      }
+    })
+    .catch(function () { });
+
+  /* ---------------- 状态 ---------------- */
+  var FOV_LONG = 66 * Math.PI / 180;   // 手机长边（竖屏=垂直）视场角估值
+  var tanLong = Math.tan(FOV_LONG / 2);
+  var tanH = tanLong, tanV = tanLong;
+
+  var state = { active: false, caught: 0 };
+
+  // 简单模式：光点更慢、不冲刺、光束更亮（默认给 5-6 岁）
+  var easy = MK.findEasyDefault();
+  try {
+    if (localStorage.getItem('mkEasy') === '0') { easy = false; }
+  } catch (err) { }
+
+  // 光点：一个世界方位（bearing）+ 行为状态机
+  var orb3 = {
+    bearing: 1.2,        // 世界方位角，只有 dash/relocate 时才跳变
+    pitch: 0,
+    pitchBase: 0,
+    drift: 0.2,          // lurk 状态下的漂移角速度 rad/s
+    state: 'lurk',       // lurk | peek | dash
+    stateT: 0,           // 当前状态已持续时间（秒）
+    dashes: 0,           // 连续闪避次数
+    mk: null,            // 这只光点对应的萌可
+    bondHint: false,     // 该萌可是否已到 3 心（余光增强）
+    dashDir: 1,
+    visible: false
+  };
+
+  var camVel = 0;        // 玩家转视角角速度 rad/s
+  var stillT = 0;        // 玩家静止时长
+
+  // 观察方向：gyro = 陀螺仪，drag = 拖拽兜底
+  var cam = {
+    q: { x: 0, y: 0, z: 0, w: 1 },
+    ready: false,
+    initConj: null,
+    mode: 'none',
+    yaw: 0, pitch: 0
+  };
+
+  /* ---------------- 四元数工具 ---------------- */
+  var HALF_PI = Math.PI / 2;
+
+  function qmul(a, b) {
+    return {
+      x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+      y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+      z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+      w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
+    };
+  }
+
+  function qconj(q) { return { x: -q.x, y: -q.y, z: -q.z, w: q.w }; }
+
+  function qaxis(ax, ay, az, ang) {
+    var h = ang / 2, s = Math.sin(h);
+    return { x: ax * s, y: ay * s, z: az * s, w: Math.cos(h) };
+  }
+
+  function qrot(q, v) {
+    var qx = q.x, qy = q.y, qz = q.z, qw = q.w;
+    var tx = 2 * (qy * v[2] - qz * v[1]);
+    var ty = 2 * (qz * v[0] - qx * v[2]);
+    var tz = 2 * (qx * v[1] - qy * v[0]);
+    return [
+      v[0] + qw * tx + (qy * tz - qz * ty),
+      v[1] + qw * ty + (qz * tx - qx * tz),
+      v[2] + qw * tz + (qx * ty - qy * tx)
+    ];
+  }
+
+  function dot(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+
+  function wrap(a) {
+    while (a > Math.PI) a -= Math.PI * 2;
+    while (a < -Math.PI) a += Math.PI * 2;
+    return a;
+  }
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  // 由设备姿态角构造相机四元数（与 three.js DeviceOrientationControls 一致）
+  function deviceQuaternion(alpha, beta, gamma, orient) {
+    var a = alpha * Math.PI / 180, b = beta * Math.PI / 180, g = gamma * Math.PI / 180;
+    var q = qmul(qmul(qaxis(0, 1, 0, a), qaxis(1, 0, 0, b)), qaxis(0, 0, 1, -g));
+    q = qmul(q, qaxis(1, 0, 0, -HALF_PI));   // 让相机朝 -Z 看出去
+    q = qmul(q, qaxis(0, 0, 1, -orient));    // 横竖屏校正
+    return q;
+  }
+
+  function screenOrient() {
+    if (screen.orientation && typeof screen.orientation.angle === 'number') {
+      return screen.orientation.angle * Math.PI / 180;
+    }
+    if (typeof window.orientation === 'number') {
+      return window.orientation * Math.PI / 180;
+    }
+    return 0;
+  }
+
+  function onOrientation(e) {
+    if (e.alpha === null || e.alpha === undefined) return;
+    var q = deviceQuaternion(e.alpha, e.beta || 0, e.gamma || 0, screenOrient());
+    if (!cam.initConj) cam.initConj = qconj(q);   // 以开始那一刻的姿态为原点
+    cam.q = qmul(q, cam.initConj);
+    cam.ready = true;
+    if (cam.mode !== 'gyro') {
+      cam.mode = 'gyro';
+      toast('陀螺仪已启用，转动手机寻找光点');
+    }
+  }
+
+  function enableLook() {
+    if (!window.DeviceOrientationEvent) { enableDrag(); return; }
+    var DOE = window.DeviceOrientationEvent;
+    var ask = (typeof DOE.requestPermission === 'function')
+      ? DOE.requestPermission()
+      : Promise.resolve('granted');
+
+    ask.then(function (res) {
+      if (res !== 'granted') { enableDrag(); return; }
+      window.addEventListener('deviceorientation', onOrientation, true);
+      setTimeout(function () {
+        if (!cam.ready) enableDrag();   // 1.2s 没收到姿态数据 → 兜底
+      }, 1200);
+    }).catch(function () { enableDrag(); });
+  }
+
+  var drag = { on: false, x: 0, y: 0 };
+
+  function enableDrag() {
+    if (cam.mode === 'drag') return;
+    cam.mode = 'drag';
+    toast('未检测到陀螺仪，改为拖拽画面寻找');
+
+    document.body.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('#orb')) return;
+      drag.on = true; drag.x = e.clientX; drag.y = e.clientY;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag.on) return;
+      cam.yaw -= (e.clientX - drag.x) * 0.005;
+      cam.pitch = clamp(cam.pitch - (e.clientY - drag.y) * 0.005, -1.1, 1.1);
+      cam.yaw = wrap(cam.yaw);
+      drag.x = e.clientX; drag.y = e.clientY;
+    });
+    window.addEventListener('pointerup', function () { drag.on = false; });
+    window.addEventListener('pointercancel', function () { drag.on = false; });
+  }
+
+  // 相机基向量：f 前 / r 右 / u 上
+  function cameraBasis() {
+    var f, r, u;
+    if (cam.mode === 'gyro' && cam.ready) {
+      f = qrot(cam.q, [0, 0, -1]);
+      r = qrot(cam.q, [1, 0, 0]);
+      u = qrot(cam.q, [0, 1, 0]);
+    } else {
+      var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw),
+          cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      f = [cp * sy, sp, -cp * cy];
+      r = [cy, 0, sy];
+      u = [
+        r[1] * f[2] - r[2] * f[1],
+        r[2] * f[0] - r[0] * f[2],
+        r[0] * f[1] - r[1] * f[0]
+      ];
+    }
+    return { f: f, r: r, u: u };
+  }
+
+  function cameraYaw() {
+    var f = cameraBasis().f;
+    return Math.atan2(f[0], -f[2]);
+  }
+
+  function orbDir() {
+    var cp = Math.cos(orb3.pitch), sp = Math.sin(orb3.pitch);
+    return [cp * Math.sin(orb3.bearing), sp, -cp * Math.cos(orb3.bearing)];
+  }
+
+  /* ---------------- 摄像头 ---------------- */
+  var stream = null;
+
+  function startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return Promise.resolve(false);
+    }
+    return navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: 'environment' },
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      },
+      audio: false
+    }).then(function (s) {
+      stream = s;
+      video.srcObject = s;
+      return video.play().then(function () {
+        document.body.classList.add('cam-on');
+        return true;
+      });
+    }).catch(function (err) {
+      console.warn('[寻找萌可] 摄像头不可用:', err && err.name);
+      return false;
+    });
+  }
+
+  /* ---------------- 显示控制 ---------------- */
+  function setVisible(v) {
+    if (orb3.visible === v) return;
+    orb3.visible = v;
+    orb.style.opacity = v ? '1' : '0';
+    orb.style.pointerEvents = v ? 'auto' : 'none';
+  }
+
+  /* ---------------- 视野投影 ---------------- */
+  var lastT = 0;
+
+  function updateViewport() {
+    tanH = tanLong; tanV = tanLong;
+    if (window.innerHeight >= window.innerWidth) {
+      tanV = tanLong;
+      tanH = tanLong * window.innerWidth / window.innerHeight;
+    } else {
+      tanH = tanLong;
+      tanV = tanLong * window.innerHeight / window.innerWidth;
+    }
+  }
+
+  // 可见阈值收窄到 0.88×FOV：光点永远落在屏幕 6%~94% 之间，不贴边、不进手势区
+  var GATE = 0.88;
+
+  // 返回投影结果；即使不在画面内，也带上 nx/ny 供引导光束判断方向
+  function project() {
+    var b = cameraBasis();
+    var v = orbDir();
+    var z = dot(v, b.f);
+    var res = { inView: false, px: 0, py: 0, nx: 0, ny: 0, z: z };
+    if (z <= 0.15) return res;
+
+    var nx = dot(v, b.r) / z;
+    var ny = dot(v, b.u) / z;
+    res.nx = nx;
+    res.ny = ny;
+    res.px = window.innerWidth / 2 * (1 + nx / tanH);
+    res.py = window.innerHeight / 2 * (1 - ny / tanV);
+    res.inView = Math.abs(nx) <= tanH * GATE && Math.abs(ny) <= tanV * GATE;
+    return res;
+  }
+
+  /* ---------------- 行为参数 ---------------- */
+  var SPEED_LURK = 0.20;    // 潜伏漂移 ~11°/s
+  var SPEED_PEEK = 0.19;    // 视野内缓缓滑向边缘 ~11°/s
+  var PEEK_MIN = 1.5;       // 保证可读窗口（秒）
+  var PEEK_MAX = 2.6;       // 到点自动溜走
+  var DASH_TIME = 0.34;     // 冲刺时长
+  var DASH_SPEED = 2.3;     // 冲刺角速度 ~132°/s
+  var CENTER_ZONE = 0.10;   // 玩家把准心压到 ±6° 内就闪
+  var MAX_DASH = 3;         // 连闪 3 次后大转移
+
+  /* ---------------- 引导光束（四向） ---------------- */
+  var edge = document.getElementById('edge');
+  var edgeSide = '';
+
+  function hideEdge() {
+    if (edge.style.opacity !== '0') { edge.style.opacity = '0'; }
+  }
+
+  function updateEdge(p, delta) {
+    if (!state.active || p.inView) { hideEdge(); return; }
+
+    var side, strength;
+
+    if (p.z <= 0.15) {
+      // 在身后：只能靠左右方位判断
+      side = delta >= 0 ? 'right' : 'left';
+      strength = 0.55;
+    } else {
+      // 在视野外：比较水平 / 垂直偏离程度，取更偏的一侧
+      var ax = Math.abs(p.nx) / tanH;
+      var ay = Math.abs(p.ny) / tanV;
+
+      if (ax >= ay) {
+        side = p.nx > 0 ? 'right' : 'left';
+        strength = 1 - (ax - GATE) / 2.2;
+      } else {
+        side = p.ny > 0 ? 'top' : 'bottom';
+        strength = 1 - (ay - GATE) / 2.2;
+      }
+      strength = Math.max(easy ? 0.45 : 0.25, Math.min(1, strength));
+
+      // 亲密度 3 心以上的萌可，会让你更容易用余光瞥见它
+      if (orb3.bondHint) {
+        strength = Math.min(1, strength * 1.3 + 0.1);
+      }
+    }
+
+    if (side !== edgeSide) { edge.className = side; edgeSide = side; }
+    edge.style.opacity = strength.toFixed(2);
+  }
+
+  /* ---------------- 空间音效（声呐式定位） ---------------- */
+  var audio = { ctx: null, lastPing: 0 };
+
+  function initAudio() {
+    if (!MK.soundOn()) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audio.ctx = audio.ctx || new AC();
+      if (audio.ctx.state === 'suspended') audio.ctx.resume();
+    } catch (e) { /* 无音频不影响游戏 */ }
+  }
+
+  function ping(delta) {
+    if (!audio.ctx) return;
+    var ad = Math.abs(delta);
+    if (ad > 1.9) return;
+    var vol = (1 - ad / 1.9) * 0.075;
+    if (vol < 0.005) return;
+
+    var ctx = audio.ctx, now = ctx.currentTime;
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(520 + (1 - ad / 1.9) * 360, now);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+
+    if (ctx.createStereoPanner) {
+      var pn = ctx.createStereoPanner();
+      pn.pan.value = clamp(delta / 1.2, -1, 1) * 0.85;
+      osc.connect(g).connect(pn).connect(ctx.destination);
+    } else {
+      osc.connect(g).connect(ctx.destination);
+    }
+    osc.start(now); osc.stop(now + 0.34);
+  }
+
+  function whoosh() {
+    if (!audio.ctx) return;
+    var ctx = audio.ctx, now = ctx.currentTime;
+    var osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(760, now);
+    osc.frequency.exponentialRampToValueAtTime(300, now + 0.26);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.3);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.32);
+  }
+
+  /* ---------------- 行为状态机 ---------------- */
+  function setLurk(driftSign) {
+    orb3.state = 'lurk';
+    orb3.stateT = 0;
+    orb3.drift = driftSign * SPEED_LURK * (0.55 + Math.random() * 0.9) * (easy ? 0.5 : 1);
+  }
+
+  function startDash(delta) {
+    // 玩家在转 → 顺着转动方向躲；玩家不动 → 远离视线中心
+    var d = Math.abs(camVel) > 0.35 ? (camVel > 0 ? 1 : -1) : (delta >= 0 ? 1 : -1);
+    orb3.dashDir = d;
+    orb3.state = 'dash';
+    orb3.stateT = 0;
+    whoosh();
+  }
+
+  function relocate() {
+    var cy = cameraYaw();
+    var sign = Math.random() < 0.5 ? -1 : 1;
+    orb3.bearing = wrap(cy + sign * (easy ? (1.1 + Math.random() * 0.5) : (2.1 + Math.random() * 0.9)));
+    orb3.pitchBase = (Math.random() - 0.5) * 0.12;
+    orb3.dashes = 0;
+    setLurk(sign);
+    setVisible(false);
+  }
+
+  function updateOrb(dt, t) {
+    var halfH = Math.atan(tanH);
+    var cy = cameraYaw();
+    var delta = wrap(orb3.bearing - cy);
+
+    orb3.stateT += dt;
+
+    if (orb3.state === 'lurk') {
+      orb3.bearing = wrap(orb3.bearing + orb3.drift * dt);
+
+      // 玩家长时间不动 → 慢慢飘到视野边缘「求关注」，避免卡死
+      if (stillT > 6) {
+        var sign = delta >= 0 ? 1 : -1;
+        var target = wrap(cy + sign * (halfH + 0.14));
+        orb3.bearing = wrap(orb3.bearing + wrap(target - orb3.bearing) * Math.min(1, dt * 0.55));
+      }
+    } else if (orb3.state === 'peek') {
+      // 在视野里缓慢滑向边缘，不横穿画面
+      orb3.bearing = wrap(orb3.bearing + (delta >= 0 ? 1 : -1) * SPEED_PEEK * (easy ? 0.15 : 1) * dt);
+    } else if (orb3.state === 'dash') {
+      orb3.bearing = wrap(orb3.bearing + orb3.dashDir * DASH_SPEED * dt);
+    }
+
+    // 轻微俯仰摆动：只做「活着」的观感，不参与搜索
+    orb3.pitch = orb3.pitchBase + Math.sin(t / 1300) * 0.035;
+
+    var p = project();
+    setVisible(p.inView);
+    if (p.inView) {
+      orb.style.transform = 'translate3d(' + p.px + 'px,' + p.py + 'px,0) translate(-50%,-50%)';
+      orb.style.setProperty('--px', p.px + 'px');
+      orb.style.setProperty('--py', p.py + 'px');
+    }
+
+    updateEdge(p, delta);
+
+    /* ---- 状态迁移 ---- */
+    if (orb3.state === 'lurk' && p.inView) {
+      orb3.state = 'peek';
+      orb3.stateT = 0;
+    }
+
+    if (orb3.state === 'peek') {
+      if (!p.inView) {
+        setLurk(delta >= 0 ? 1 : -1);
+      } else if (!easy && orb3.stateT > PEEK_MIN && (Math.abs(delta) < CENTER_ZONE || orb3.stateT > PEEK_MAX)) {
+        startDash(delta);
+      }
+    }
+
+    if (orb3.state === 'dash' && orb3.stateT > DASH_TIME) {
+      orb3.dashes += 1;
+      if (orb3.dashes >= MAX_DASH) {
+        relocate();
+      } else {
+        setLurk(orb3.dashDir);
+        setVisible(false);
+      }
+    }
+  }
+
+  function loop(t) {
+    if (!lastT) lastT = t;
+    var dt = Math.min((t - lastT) / 1000, 0.05);
+    lastT = t;
+
+    updateViewport();
+
+    var cy = cameraYaw();
+    camVel = dt > 0 ? wrap(cy - camYawPrev) / dt : 0;
+    camYawPrev = cy;
+    if (Math.abs(camVel) > 0.3) stillT = 0; else stillT += dt;
+
+    if (state.active) {
+      updateOrb(dt, t);
+      if (t - audio.lastPing > 850) {
+        audio.lastPing = t;
+        ping(wrap(orb3.bearing - cameraYaw()));
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  var camYawPrev = 0;
+
+  /* ---------------- 生成光点（保证初始在画面外） ---------------- */
+  function spawnOrb() {
+    var cy = cameraYaw();
+    var sign = Math.random() < 0.5 ? -1 : 1;
+
+    orb3.bearing = wrap(cy + sign * (1.0 + Math.random() * 0.9));   // 57°~110°，必定看不见
+    orb3.pitchBase = (Math.random() - 0.5) * 0.12;
+    orb3.pitch = orb3.pitchBase;
+    orb3.dashes = 0;
+
+    // 光点绑定一只具体的萌可：颜色是它的主色，抓到就是它
+    orb3.mk = pendingTarget || MENGKE[Math.floor(Math.random() * MENGKE.length)] || null;
+    orb3.bondHint = orb3.mk ? MK.bondHearts(orb3.mk.id) >= 3 : false;
+    if (orb3.mk && orb3.mk.hue) {
+      orb.style.setProperty('--oc1', orb3.mk.hue);
+      orb.style.setProperty('--oc2', orb3.mk.hue);
+    }
+
+    setLurk(sign);
+    state.active = true;
+    stillT = 0;
+    camYawPrev = cameraYaw();
+
+    edge.style.opacity = '0';
+    setVisible(false);
+    orb.classList.remove('caught', 'on');
+    void orb.offsetWidth;
+    orb.classList.add('on');
+  }
+
+  /* ---------------- 捕获 ---------------- */
+  orb.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    capture();
+  });
+
+  function capture() {
+    if (!state.active) return;
+    state.active = false;
+    state.caught += 1;
+
+    chime();
+    if (navigator.vibrate) navigator.vibrate(18);
+
+    edge.style.opacity = '0';
+    orb.classList.add('caught');
+    var mk = orb3.mk || MENGKE[Math.floor(Math.random() * MENGKE.length)];
+    var isNew = !isOwned(mk.id);
+    if (isNew) { owned.push(mk.id); saveOwned(); MK.markCaught(mk.id); }
+    countEl.textContent = String(owned.length);
+
+    MK.addStars(isNew ? 10 : 5);
+    if (!isNew) { MK.addBond(mk.id, 1); }   // 又遇到它一次
+    if (isNew) { MK.reward('collect'); }    // 新萌可：大图标 + 火花
+    MK.progress('find1', 1);
+    MK.progress('find3', 1);
+    MK.progress('find5', 1);
+
+    // 捕捉只算进图鉴；要带在身边得去图鉴里选（身边空着时第一只例外）
+    if (!MK.home().residents.length) { MK.addResident(mk.id); }
+
+    // 按「来找你的原因」结算额外奖励
+    rewardTxt = '';
+    if (reason) {
+      if (reason.reward === 'star') {
+        MK.addStars(reason.value);
+        rewardTxt = reason.text;
+      } else if (reason.reward === 'bond') {
+        MK.addBond(mk.id, 1);
+        rewardTxt = reason.text;
+      } else if (reason.reward === 'med') {
+        MK.bagGrant('med', 1);
+        rewardTxt = reason.text;
+      }
+    }
+
+    celebrate(isNew, mk);
+
+    setTimeout(function () {
+      orb.classList.remove('on', 'caught');
+      setVisible(false);
+      showCard(mk, isNew);
+    }, 1000);
+  }
+
+  /* ---------------- 收集成功动画 ---------------- */
+  var celebrateEl = document.getElementById('celebrate');
+  var cTitle = document.getElementById('cTitle');
+  var cSub = document.getElementById('cSub');
+
+  function celebrate(isNew, mk) {
+    cTitle.textContent = isNew ? '收集成功' : '重复捕获';
+    cSub.textContent = isNew
+      ? ('图鉴进度 ' + owned.length + ' / ' + MENGKE.length)
+      : (mk.name + ' 已经在图鉴里了');
+
+    var olds = celebrateEl.querySelectorAll('.spark');
+    for (var i = 0; i < olds.length; i++) { olds[i].parentNode.removeChild(olds[i]); }
+
+    var n = isNew ? 16 : 8;
+    for (var k = 0; k < n; k++) {
+      var s = document.createElement('span');
+      s.className = 'spark';
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 90 + Math.random() * 150;
+      s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+      s.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+      s.style.animationDelay = (Math.random() * 0.08) + 's';
+      celebrateEl.appendChild(s);
+    }
+
+    celebrateEl.classList.add('show');
+    setTimeout(function () { celebrateEl.classList.remove('show'); }, 1050);
+  }
+
+  /* ---------------- 捕获卡片 ---------------- */
+  // 有素材就用图，没有就自动回退到 CSS 形象
+  function useArt(img, fb, src) {
+    if (!src) return;
+    img.hidden = true;
+    img.onload = function () { img.hidden = false; if (fb) fb.style.display = 'none'; };
+    img.onerror = function () { img.hidden = true; if (fb) fb.style.display = ''; };
+    img.src = src;
+  }
+
+  function showCard(mk, isNew) {
+    var kicker = document.getElementById('cardKicker');
+    kicker.innerHTML = isNew
+      ? 'First Capture<span class="new-tag">NEW</span>'
+      : 'Capture Complete';
+
+    document.getElementById('cardName').textContent = mk.name;
+
+    var rar = document.getElementById('cardRarity');
+    rar.textContent = mk.rarity;
+    rar.className = 'rarity ' + mk.rarCls;
+
+    document.getElementById('cardDesc').textContent = mk.desc;
+
+    // 这次「为什么去找它」的结算
+    var rewardEl = document.getElementById('cardReward');
+    if (rewardEl) {
+      if (reason) {
+        rewardEl.textContent = reason.name + ' · ' + (rewardTxt || reason.text);
+        rewardEl.hidden = false;
+      } else {
+        rewardEl.hidden = true;
+      }
+    }
+
+    var abEl = document.getElementById('cardAb');
+    var ab = ABIL[mk.id];
+    if (ab) {
+      abEl.textContent = '能力：' + ab;
+      abEl.hidden = false;
+    } else {
+      abEl.hidden = true;
+    }
+
+    var avatar = document.getElementById('cardAvatar');
+    avatar.style.setProperty('--hue', mk.hue);
+    useArt(document.getElementById('cardArt'), avatar, mk.art);
+
+    // 点立绘 → 图鉴里这一只的详情卡
+    var goDetail = function () { location.href = 'book.html?id=' + mk.id; };
+    document.getElementById('cardArt').onclick = goDetail;
+    avatar.onclick = goDetail;
+
+    // 喂食入口
+    document.getElementById('feedLink').href = 'care.html?id=' + mk.id;
+
+    card.classList.add('show');
+  }
+
+  document.getElementById('againBtn').addEventListener('click', function () {
+    card.classList.remove('show');
+    showReason();              // 换一个委托与目标
+    setTimeout(spawnOrb, 280);
+  });
+
+  /* ---------------- 图鉴（独立页面） ---------------- */
+  document.getElementById('bookBtn').addEventListener('click', function () {
+    location.href = 'book.html';
+  });
+
+  /* ---------------- 呼唤：5 心萌可，每天一次 ---------------- */
+  var callBtn = document.getElementById('callBtn');
+
+  function syncCallBtn() {
+    if (!callBtn) return;
+    callBtn.classList.toggle('dim', !MK.callReady());
+  }
+
+  if (callBtn) {
+    callBtn.addEventListener('click', function () {
+      if (!MK.callReady()) {
+        toast(MK.bondMax() >= MK.maxBond ? '今天的呼唤已经用过了' : '要先有一只 5 心萌可');
+        return;
+      }
+      if (!state.active) return;
+
+      MK.useCall();
+      orb3.bearing = wrap(cameraYaw() + 0.28);   // 拉到视野右侧
+      orb3.pitchBase = 0;
+      orb3.pitch = 0;
+      orb3.dashes = 0;
+      setLurk(1);
+      setVisible(false);
+      syncCallBtn();
+      toast('它听到你的呼唤了');
+    });
+  }
+
+  syncCallBtn();
+
+  /* ---------------- 简单模式开关 ---------------- */
+  var easyToggle = document.getElementById('easyToggle');
+  if (easyToggle) {
+    easyToggle.checked = easy;
+    easyToggle.addEventListener('change', function () {
+      easy = easyToggle.checked;
+      try { localStorage.setItem('mkEasy', easy ? '1' : '0'); } catch (err) { }
+    });
+  }
+
+  /* ---------------- 开场 ---------------- */
+  document.getElementById('startBtn').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = '正在开启摄像头…';
+    MK.sfx('sparkle');
+
+    // 必须在用户手势里申请姿态权限（iOS 限制）+ 解锁音频
+    enableLook();
+    initAudio();
+
+    startCamera().then(function (ok) {
+      startScreen.classList.remove('show');
+      if (!ok) {
+        toast('摄像头不可用，已切换为模拟场景');
+      }
+      spawnOrb();
+      hint.classList.add('on');
+      setTimeout(function () { hint.classList.remove('on'); }, 6000);
+    });
+  });
+
+  // 开场主视觉素材位（缺图自动忽略）
+  var startArt = document.getElementById('startArt');
+  startArt.onload = function () { startArt.hidden = false; };
+  startArt.onerror = function () { startArt.hidden = true; };
+  startArt.src = 'assets/ui/start-hero.png';
+
+  /* ---------------- 捕获音效（无需素材） ---------------- */
+  function chime() { MK.sfx('win'); }
+
+  /* ---------------- Toast ---------------- */
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2600);
+  }
+
+  /* ---------------- 生命周期 ---------------- */
+  window.addEventListener('resize', function () {
+    updateViewport();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) lastT = 0;
+  });
+
+  window.addEventListener('pagehide', function () {
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+  });
+
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
