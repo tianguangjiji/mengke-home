@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>喂喂萌可</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#a9a4cc; --line:rgba(255,255,255,.12);
+    --cyan:#6ff2ff; --violet:#9d86ff; --pink:#ff9bc8; --gold:#ffd166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:
+      radial-gradient(90% 45% at 22% 0%,#2a2058 0%,transparent 62%),
+      radial-gradient(75% 42% at 96% 100%,#123a4d 0%,transparent 58%),
+      #08071a;
+    display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px;
+    flex:1;min-height:0;display:flex;flex-direction:column}
+
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:15.5px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .coin{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+    font-size:12.5px;font-weight:700;color:#2a2000;font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#ffe9a8,#ffd166);
+  }
+  .switcher{
+    flex:none;width:28px;height:28px;border-radius:9px;cursor:pointer;padding:0;
+    display:grid;place-items:center;font-size:14px;font-family:inherit;
+    color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+
+  /* ---------- 房间 ---------- */
+  .room{
+    position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;margin-bottom:8px;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(60% 45% at 50% 80%,rgba(157,134,255,.22),transparent 70%),
+      linear-gradient(180deg,rgba(38,31,78,.85),rgba(12,10,30,.9));
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .room.hot{border-color:rgba(111,242,255,.8);box-shadow:0 0 0 2px rgba(111,242,255,.28),0 18px 40px rgba(0,0,0,.35)}
+
+  .petbox{position:relative;display:inline-flex;max-height:100%}
+  .petbox img{
+    max-height:min(30vh,225px);max-width:62vw;object-fit:contain;
+    filter:drop-shadow(0 18px 34px rgba(0,0,0,.5));
+    animation:float 3.6s ease-in-out infinite;
+  }
+  .petbox.eat img{animation:chomp .5s ease}
+  .petbox.sick img{filter:grayscale(.55) saturate(.65) brightness(.92) drop-shadow(0 18px 34px rgba(0,0,0,.5))}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes chomp{0%{transform:scale(1)}40%{transform:scale(1.08,.9)}70%{transform:scale(.96,1.04)}100%{transform:scale(1)}}
+
+  .bubble{
+    position:absolute;top:12px;left:50%;transform:translateX(-50%);
+    max-width:84%;padding:8px 14px;border-radius:16px;font-size:12.5px;line-height:1.4;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);z-index:3;
+  }
+  .bubble.sick{background:rgba(255,120,140,.22);border-color:rgba(255,120,140,.4)}
+
+  /* 状态条：心情 + 饱腹（5 格，不再用心形，避免和亲密度混淆） */
+  .statusbar{
+    position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;
+    display:flex;align-items:center;gap:9px;padding:6px 11px;border-radius:99px;
+    background:rgba(16,12,34,.55);border:1px solid rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    font-size:11px;color:#e9e4ff;white-space:nowrap;
+  }
+  .statusbar .mood{font-weight:800;transition:color .25s}
+  .statusbar .mood.ok{color:#8ff0c9}
+  .statusbar .mood.warn{color:#ffd166}
+  .statusbar .mood.bad{color:#ff9aa8}
+  .pips{display:flex;gap:3px}
+  .pips i{
+    width:10px;height:10px;border-radius:3px;
+    background:rgba(255,255,255,.16);
+    transition:background .32s ease;
+  }
+  .pips i.on{
+    background:linear-gradient(180deg,#ffe9a8,#ffb35c);
+    box-shadow:0 0 7px rgba(255,196,102,.65);
+  }
+  .pips i.pop{animation:pipPop .36s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pipPop{0%{transform:scale(1)}45%{transform:scale(1.6)}100%{transform:scale(1)}}
+
+  /* 萌可快捷切换条 */
+  .petstrip{
+    flex:none;display:flex;align-items:center;gap:8px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    padding:2px 4px 6px;touch-action:pan-x;
+  }
+  .petstrip::-webkit-scrollbar{display:none}
+  .petstrip .ps{
+    position:relative;flex:none;width:46px;height:46px;border-radius:50%;overflow:hidden;
+    cursor:pointer;border:2px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.08);
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s;
+  }
+  .petstrip .ps img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .petstrip .ps:active{transform:scale(.94)}
+  .petstrip .ps.on{
+    border-color:#ff9bc8;transform:translateY(-2px) scale(1.08);
+    box-shadow:0 6px 16px rgba(255,155,200,.4);
+  }
+  .petstrip .ps.on::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  .petstrip .ps .dot{
+    position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;
+    border:2px solid #1a1233;
+  }
+  .petstrip .ps .dot.hungry{background:#ffd166}
+  .petstrip .ps .dot.ok{background:#7cf2c8}
+  .petstrip .ps .dot.bad{background:#ff8fa0}
+
+  .petbox.swapIn{animation:swapIn .36s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes swapIn{
+    0%{opacity:0;transform:translateY(10px) scale(.9)}
+    100%{opacity:1;transform:none}
+  }
+
+  /* ---------- 盘子 ---------- */
+  /* 点心全部铺在一屏里，不横向滚动：按下即进入拖拽，不会和滚动抢手势 */
+  .tray{
+    flex:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;
+    padding:8px 4px calc(env(safe-area-inset-bottom,0px) + 8px);
+    touch-action:none;
+  }
+  .food{
+    width:auto;height:clamp(62px,8.4vh,80px);border-radius:16px;cursor:grab;padding:4px 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:linear-gradient(180deg,#fff4fb,#ffd6ec);
+    border:2px solid #ffbfdf;
+    box-shadow:0 4px 0 rgba(196,90,150,.32),0 8px 16px rgba(0,0,0,.2);
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s;
+    touch-action:none;
+  }
+  .food:active{transform:translateY(3px) scale(.98);box-shadow:0 2px 0 rgba(196,90,150,.35)}
+  .food svg{width:clamp(26px,3.6vh,32px);height:clamp(26px,3.6vh,32px)}
+  .food .nm{font-size:9.5px;font-weight:800;color:#7d3b5e;line-height:1;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .food .pr{font-size:8.5px;font-weight:800;color:#c9649a;line-height:1}
+  .food .pr.free{color:#2f9e77}
+  .food.dragging{opacity:.25}
+
+  /* ---------- 提示条 / 按钮 ---------- */
+  .cure{
+    flex:none;margin:0 4px 8px;padding:11px;border-radius:14px;cursor:pointer;border:0;
+    font-family:inherit;font-size:13px;font-weight:600;color:#3a0b12;
+    background:linear-gradient(135deg,#ffd6dd,#ff9aa8);
+  }
+  .cure:active{transform:scale(.98)}
+
+  /* 首次指引：跳动的手把提示 */
+  .room{position:relative}
+  .guide{
+    position:absolute;left:50%;z-index:6;pointer-events:none;
+    bottom:52px;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:9px 16px;border-radius:18px;font-size:13px;font-weight:800;color:#5b2b5e;
+    background:linear-gradient(180deg,#ffe4f2,#ffc2e0);
+    box-shadow:0 10px 26px rgba(120,50,90,.4);
+    animation:guideBounce 1.3s ease-in-out infinite;
+  }
+  .guide::after{
+    content:"";width:0;height:0;margin-top:-1px;
+    border-left:9px solid transparent;border-right:9px solid transparent;
+    border-top:12px solid #ffc2e0;
+  }
+  @keyframes guideBounce{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,-11px)}
+  }
+  .tip{flex:none;text-align:center;font-size:12px;color:var(--muted);padding:0 8px 10px;min-height:18px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  #ghost{
+    position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:56px;height:56px;
+    display:grid;place-items:center;border-radius:18px;
+    background:rgba(111,242,255,.2);border:1px solid rgba(111,242,255,.55);
+    box-shadow:0 0 26px rgba(111,242,255,.55);
+    will-change:transform;
+    transform:translate3d(-999px,-999px,0) translate(-50%,-50%) scale(1.12);
+  }
+  #ghost svg{width:38px;height:38px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);
+    transform:translate(-50%,10px);z-index:85;padding:11px 20px;border-radius:14px;
+    font-size:13px;white-space:nowrap;background:rgba(26,22,54,.96);
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-care">
+
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <button class="switcher" id="prevPet" aria-label="上一只">‹</button>
+    <h1 id="petName" title="点一下换萌可">喂喂萌可</h1>
+    <button class="switcher" id="nextPet" aria-label="下一只">›</button>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="room" id="room">
+    <div class="bubble" id="bubble">把点心拖到我嘴边～</div>
+    <div class="petbox" id="petbox">
+      <img id="petArt" alt="">
+      <div id="petDeco"></div>
+    </div>
+    <div class="statusbar" id="statusbar">
+      <span class="mood ok" id="mood">心情不错</span>
+      <span class="pips" id="pips"></span>
+    </div>
+    <div class="guide" id="guide">把点心拖到萌可身上</div>
+  </div>
+
+  <div class="petstrip" id="petstrip"></div>
+
+  <button class="cure" id="cureBtn" hidden>它感冒了 · 喂药 ★35</button>
+
+  <div class="tray" id="tray"></div>
+  <div class="tip" id="tip"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var FOOD_COST = 8;          // 背包里没有时，一份点心 8 星光
+  var roster = [], byId = {}, current = null, pet = null;
+
+  var FOODS = [
+    { name: '蛋糕', svg: '<svg viewBox="0 0 48 48"><rect x="8" y="24" width="32" height="16" rx="4" fill="#ffd166"/><rect x="8" y="18" width="32" height="8" rx="4" fill="#ffe9b0"/><circle cx="16" cy="16" r="4" fill="#ff8fb8"/><circle cx="30" cy="15" r="3" fill="#ff8fb8"/></svg>' },
+    { name: '糖果', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="10" fill="#ff9bc8"/><path d="M14 18 8 12l4 12-4 12 6-6z" fill="#ffd0e2"/><path d="M34 18l6-6-4 12 4 12-6-6z" fill="#ffd0e2"/></svg>' },
+    { name: '冰淇淋', svg: '<svg viewBox="0 0 48 48"><path d="M18 26h12l-5 14h-2z" fill="#e0b06a"/><circle cx="24" cy="18" r="10" fill="#8ef0ff"/><circle cx="20" cy="16" r="3" fill="#fff" opacity=".8"/></svg>' },
+    { name: '饼干', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14" fill="#d9a05b"/><circle cx="19" cy="20" r="2.6" fill="#6b4322"/><circle cx="29" cy="22" r="2.2" fill="#6b4322"/><circle cx="22" cy="29" r="2.2" fill="#6b4322"/></svg>' },
+    { name: '莓果', svg: '<svg viewBox="0 0 48 48"><path d="M24 42c-8 0-13-6-13-13 0-5 4-8 13-8s13 3 13 8c0 7-5 13-13 13z" fill="#ff5f7e"/><path d="M18 18c2-4 10-4 12 0-3 2-9 2-12 0z" fill="#5fd07a"/></svg>' },
+    { name: '布丁', svg: '<svg viewBox="0 0 48 48"><path d="M12 38c0-8 4-16 12-16s12 8 12 16z" fill="#ffd98a" stroke="#e0a92f" stroke-width="1.6"/><ellipse cx="24" cy="22" rx="12" ry="4" fill="#8a5a2b"/><path d="M20 14c1-3 3-4 4-4s3 1 4 4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>' },
+    { name: '甜甜圈', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="15" fill="#f0b56b"/><circle cx="24" cy="24" r="12" fill="#ff9bc8"/><circle cx="24" cy="24" r="5" fill="#2a1740"/><g fill="#ffe9a3"><circle cx="17" cy="17" r="1.8"/><circle cx="30" cy="18" r="1.6"/><circle cx="18" cy="31" r="1.6"/><circle cx="31" cy="30" r="1.8"/></g></svg>' },
+    { name: '棒棒糖', svg: '<svg viewBox="0 0 48 48"><circle cx="24" cy="18" r="12" fill="#c3a9ff"/><path d="M24 18m-12 0a12 12 0 0 1 12-12 6 6 0 0 0 0 12 6 6 0 0 1-6 6 6 6 0 0 1-6-6z" fill="#e9dcff"/><path d="M24 30v12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>' },
+    { name: '果冻', svg: '<svg viewBox="0 0 48 48"><path d="M12 20h24l-3 18H15z" fill="#8ef0c8" opacity=".9" stroke="#4aa96a" stroke-width="1.6"/><rect x="10" y="16" width="28" height="6" rx="3" fill="#c9ffe9"/><circle cx="20" cy="28" r="2" fill="#fff" opacity=".8"/></svg>' },
+    { name: '蛋糕卷', svg: '<svg viewBox="0 0 48 48"><rect x="8" y="18" width="32" height="18" rx="9" fill="#ffe9b0"/><path d="M14 18c0-6 6-6 6 0" fill="none" stroke="#ff8fb8" stroke-width="3"/><path d="M24 18c0-6 6-6 6 0" fill="none" stroke="#ff8fb8" stroke-width="3"/><circle cx="40" cy="27" r="7" fill="#ff9bc8"/></svg>' }
+  ];
+
+  var room = document.getElementById('room');
+  var petbox = document.getElementById('petbox');
+  var petArt = document.getElementById('petArt');
+  var petDeco = document.getElementById('petDeco');
+  var bubble = document.getElementById('bubble');
+  var pipsEl = document.getElementById('pips');
+  var moodEl = document.getElementById('mood');
+  var strip = document.getElementById('petstrip');
+  var tray = document.getElementById('tray');
+  var tip = document.getElementById('tip');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+
+  /* ---------------- 载入 ---------------- */
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      roster = (d && d.list) || [];
+      for (var i = 0; i < roster.length; i++) { byId[roster[i].id] = roster[i]; }
+      boot();
+    })
+    .catch(function () { toast('数据加载失败'); });
+
+  function boot() {
+    var h = MK.home();
+
+    if (!h.residents.length) {
+      MK.add('mk001');
+      MK.addResident('mk001');
+      h = MK.home();
+    }
+
+    var q = (location.search.match(/[?&]id=([^&]+)/) || [])[1];
+    if (q) {
+      q = decodeURIComponent(q);
+      if (byId[q] && MK.has(q)) { MK.addResident(q); MK.setCurrent(q); h = MK.home(); }
+    }
+
+    current = h.current || h.residents[0];
+    if (!byId[current]) { current = h.residents[0]; }
+
+    MK.stageStyle();
+    room.className = 'room ' + MK.stageCss();
+
+    buildTray();
+    renderPet();
+    MK.syncStars();
+
+    // 已经喂过就不再提示
+    try {
+      if (localStorage.getItem('mkFedGuide') === '1') {
+        var g0 = document.getElementById('guide');
+        if (g0) { g0.style.display = 'none'; }
+      }
+    } catch (e) { }
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function buildTray() {
+    var html = '';
+    for (var i = 0; i < FOODS.length; i++) {
+      html += '<div class="food" data-food="' + i + '">' + FOODS[i].svg +
+              '<div class="nm">' + FOODS[i].name + '</div>' +
+              '<div class="pr">★ 8</div></div>';
+    }
+    tray.innerHTML = html;
+
+    var els = tray.querySelectorAll('.food');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('pointerdown', startDrag);
+    }
+  }
+
+  function renderPet() {
+    if (!current) { return; }
+
+    var info = byId[current] || { name: '萌可' };
+    pet = MK.pet(current);
+    document.getElementById('petName').textContent = info.name;
+
+    petArt.onerror = function () { petArt.style.visibility = 'hidden'; };
+    petArt.onload = function () { petArt.style.visibility = ''; };
+    petArt.src = 'assets/mengke/' + current + '.png';
+    MK.paintDeco(petDeco, current);
+
+    petbox.classList.toggle('sick', !!pet.sick);
+    var cureBtn = document.getElementById('cureBtn');
+    if (cureBtn) { cureBtn.hidden = !pet.sick; }
+
+    /* ---- 饱腹：5 格「食格」，不是心形，避免和亲密度混淆 ---- */
+    var eaten = MK.feedDay(current);
+    var pips = '';
+    for (var i = 0; i < MK.feedMax; i++) {
+      pips += '<i class="' + (i < eaten ? 'on' : '') + '"></i>';
+    }
+    pipsEl.innerHTML = pips;
+
+    /* ---- 心情：由饱腹 / 清洁 / 精力 / 生病推导 ---- */
+    var mood = MK.moodOf(current);
+    moodEl.textContent = mood.label;
+    moodEl.className = 'mood ' + (mood.tone || '');
+
+    var left = MK.feedMax - eaten;
+    var bag = MK.bag();
+
+    /* ---- 台词跟着状态走，喂完立刻能看到变化 ---- */
+    if (mood.key === 'sick') {
+      bubble.textContent = '阿嚏…有点不舒服';
+      bubble.classList.add('sick');
+    } else {
+      bubble.classList.remove('sick');
+      if (mood.key === 'full') {
+        bubble.textContent = '吃不下啦…摸摸肚子';
+      } else if (mood.key === 'hungry') {
+        bubble.textContent = '肚子咕咕叫…';
+      } else if (eaten === 0) {
+        bubble.textContent = '想吃点点心～';
+      } else if (eaten >= 4) {
+        bubble.textContent = '有点撑了，但还想吃…';
+      } else if (eaten >= 2) {
+        bubble.textContent = '好好吃，还要！';
+      } else {
+        bubble.textContent = '嗯！还想吃～';
+      }
+    }
+
+    /* ---- 亲密度与解锁提示：把两条线连起来 ---- */
+    var b = MK.bondHearts(current);
+    var hearts = '';
+    for (var h = 0; h < MK.maxBond; h++) { hearts += h < b ? '♥' : '♡'; }
+    var nx = MK.nextUnlock(current);
+    var parts = [];
+
+    parts.push(left > 0 ? ('还能吃 ' + left + ' 口 · 背包 ' + bag.food) : '今天吃饱啦');
+    parts.push('亲密度 ' + hearts);
+    if (nx && (nx.need - b) <= 1) { parts.push('再 1 天解锁「' + nx.name + '」'); }
+
+    tip.textContent = parts.join(' · ');
+    tip.title = mood.tip || '';
+
+    // 每份食物的角标：背包有 = 免费，否则 8 星光
+    var prs = tray.querySelectorAll('.pr');
+    var free = bag.food > 0;
+    for (var p = 0; p < prs.length; p++) {
+      prs[p].textContent = free ? '免费' : ('★ ' + FOOD_COST);
+      prs[p].className = 'pr' + (free ? ' free' : '');
+    }
+
+    var many = MK.home().residents.length > 1;
+    document.getElementById('prevPet').style.display = many ? '' : 'none';
+    document.getElementById('nextPet').style.display = many ? '' : 'none';
+
+    renderStrip();
+  }
+
+  /* ---------------- 萌可快捷切换条 ---------------- */
+  function renderStrip() {
+    var ids = MK.home().residents.slice();
+    if (!ids.length) { strip.innerHTML = ''; return; }
+
+    var html = '';
+    for (var i = 0; i < ids.length; i++) {
+      var m = MK.moodOf(ids[i]);
+      var dot = m.key === 'happy' ? 'ok' : (m.key === 'hungry' ? 'hungry' : 'bad');
+      html += '<div class="ps' + (ids[i] === current ? ' on' : '') + '" data-id="' + ids[i] + '">' +
+                '<img src="assets/mengke/' + ids[i] + '.png" alt="" loading="lazy">' +
+                '<span class="dot ' + dot + '"></span>' +
+              '</div>';
+    }
+    strip.innerHTML = html;
+
+    var els = strip.querySelectorAll('.ps');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('click', function () {
+        switchTo(this.getAttribute('data-id'));
+      });
+    }
+  }
+
+  function switchTo(id) {
+    if (!id || id === current || !byId[id]) { return; }
+
+    current = id;
+    MK.addResident(id);
+    MK.setCurrent(id);
+
+    petbox.classList.remove('swapIn');
+    void petbox.offsetWidth;
+    petbox.classList.add('swapIn');
+
+    renderPet();
+    MK.sfx('pop');
+
+    // 切换条自动定位到当前那只
+    var on = strip.querySelector('.ps.on');
+    if (on && on.scrollIntoView) {
+      try { on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) { }
+    }
+  }
+
+  /* ---------------- 拖拽 ----------------
+     手势策略：按到点心就立刻由我们接管，托盘不再左右滑动。
+     移动超过 3px 才生成幽灵，避免点一下闪一下。 */
+  var ghost = null, dragIdx = 0;
+  var dragX = 0, dragY = 0, rafId = 0;
+  var roomRect = null;          // 按下时缓存，拖动中不再读布局
+  var press = null;             // { x, y, el, idx }
+
+  function paintGhost() {
+    rafId = 0;
+    if (!ghost) { return; }
+    ghost.style.transform =
+      'translate3d(' + dragX + 'px,' + dragY + 'px,0) translate(-50%,-50%) scale(1.12)';
+  }
+
+  function moveGhost(x, y) {
+    dragX = x;
+    dragY = y;
+    if (!rafId) { rafId = requestAnimationFrame(paintGhost); }
+  }
+
+  function overRoom(x, y, pad) {
+    if (!roomRect) { return false; }
+    pad = pad || 0;
+    return x >= roomRect.left - pad && x <= roomRect.right + pad &&
+           y >= roomRect.top - pad && y <= roomRect.bottom + pad;
+  }
+
+  function makeGhost() {
+    dragIdx = press.idx;
+    dragX = press.x;
+    dragY = press.y;
+
+    ghost = document.createElement('div');
+    ghost.id = 'ghost';
+    ghost.innerHTML = FOODS[dragIdx].svg;
+    ghost.style.transform =
+      'translate3d(' + dragX + 'px,' + dragY + 'px,0) translate(-50%,-50%) scale(1.12)';
+    document.body.appendChild(ghost);
+
+    press.el.classList.add('dragging');
+    room.classList.add('hot');
+  }
+
+  function clearDrag() {
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    if (ghost && ghost.parentNode) { ghost.parentNode.removeChild(ghost); }
+    ghost = null;
+    press = null;
+    roomRect = null;
+    room.classList.remove('hot');
+    var els = tray.querySelectorAll('.food.dragging');
+    for (var i = 0; i < els.length; i++) { els[i].classList.remove('dragging'); }
+  }
+
+  function startDrag(e) {
+    if (press || ghost) { return; }
+    e.preventDefault();
+
+    var r = room.getBoundingClientRect();
+    roomRect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+
+    press = {
+      x: e.clientX,
+      y: e.clientY,
+      idx: parseInt(this.getAttribute('data-food'), 10) || 0,
+      el: this
+    };
+
+    // 抓住指针，后续事件都归这里，不会被页面滚动抢走
+    if (this.setPointerCapture) { try { this.setPointerCapture(e.pointerId); } catch (err) { } }
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (!press) { return; }
+    e.preventDefault();
+
+    if (!ghost) {
+      var dx = e.clientX - press.x;
+      var dy = e.clientY - press.y;
+      if (Math.abs(dx) < 3 && Math.abs(dy) < 3) { return; }   // 点按死区
+      makeGhost();
+    }
+
+    moveGhost(e.clientX, e.clientY);
+    room.classList.toggle('hot', overRoom(e.clientX, e.clientY));
+  }, { passive: false });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!press) { return; }
+
+    var hit = ghost ? overRoom(e.clientX, e.clientY, 16) : false;
+    var idx = press.idx;
+
+    clearDrag();
+
+    if (hit) { feed(idx); }
+  });
+
+  window.addEventListener('pointercancel', clearDrag);
+
+  /* ---------------- 吃 ---------------- */
+  function feed(idx) {
+    if (MK.feedDay(current) >= MK.feedMax) {
+      MK.helpPanel({ type: 'food', title: '今天吃饱啦', sub: '明天再来喂它吧' });
+      return;
+    }
+
+    // 背包优先；没有就花 5 星光现场买一份
+    if (!MK.bagTake('food')) {
+      if (!MK.spend(FOOD_COST)) {
+        MK.helpPanel({
+          type: 'stars',
+          need: FOOD_COST - MK.stars(),
+          title: '星光不够啦',
+          sub: '去星光屋玩一局，就能换来点心',
+          href: 'play.html',
+          label: '去星光屋'
+        });
+        return;
+      }
+    }
+
+    var bondBefore = MK.bondHearts(current);
+
+    MK.petAct(current, 'feed');
+    MK.feedTake(current);
+
+    var gd = document.getElementById('guide');
+    if (gd) { gd.style.display = 'none'; }
+    try { localStorage.setItem('mkFedGuide', '1'); } catch (e) { }
+
+    petbox.classList.remove('eat');
+    void petbox.offsetWidth;
+    petbox.classList.add('eat');
+    setTimeout(function () { petbox.classList.remove('eat'); }, 520);
+
+    MK.sfx('feed');
+    popHeart();
+
+    MK.syncStars();
+
+    var n = MK.feedDay(current);
+    renderPet();
+
+    /* 饱腹格子逐格弹出，让“状态变了”看得见 */
+    var on = pipsEl.querySelectorAll('i.on');
+    if (on.length) {
+      var last = on[on.length - 1];
+      last.classList.add('pop');
+      setTimeout(function () { last.classList.remove('pop'); }, 400);
+    }
+
+    /* 分阶段反馈：喂到第几口，说的是不一样的话 */
+    var gained = MK.bondHearts(current) - bondBefore;
+
+    /* 图形化奖励：长心 / 吃饱 / 成为挚友 */
+    if (gained > 0) { MK.reward('heart', gained); }
+    if (n >= MK.feedMax) { MK.reward('full'); }
+    if (gained > 0 && MK.bondFull(current)) { MK.reward('friend'); }
+
+    if (n >= MK.feedMax) {
+      toast(gained > 0 ? '吃撑了 · 亲密度 +1' : '吃撑了 · 今天不再吃');
+      document.getElementById('bubble').textContent = '呃…真的吃不下了';
+    } else if (n === MK.feedMax - 1) {
+      toast('快吃饱了 · 还能吃 1 口');
+    } else if (n === 1) {
+      toast('它开始吃了 · 今天第 1 口');
+    } else if (gained > 0) {
+      toast('亲密度 +1');
+    }
+  }
+
+  function popHeart() {
+    var r = room.getBoundingClientRect();
+    for (var i = 0; i < 3; i++) {
+      var s = document.createElement('span');
+      s.textContent = '♥';
+      s.style.position = 'fixed';
+      s.style.left = (r.left + r.width * (0.42 + Math.random() * 0.16)) + 'px';
+      s.style.top = (r.top + r.height * 0.45) + 'px';
+      s.style.fontSize = '15px';
+      s.style.color = '#ff9bc8';
+      s.style.pointerEvents = 'none';
+      s.style.zIndex = '9';
+      s.style.transition = 'transform .9s cubic-bezier(.2,.7,.3,1),opacity .9s';
+      document.body.appendChild(s);
+
+      (function (el, dx) {
+        setTimeout(function () {
+          el.style.transform = 'translate(' + dx + 'px,-80px) scale(1.15)';
+          el.style.opacity = '0';
+        }, 16);
+        setTimeout(function () { if (el.parentNode) { el.parentNode.removeChild(el); } }, 1000);
+      })(s, (Math.random() * 40 - 20));
+    }
+  }
+
+  function beep(freq, dur) { MK.sfx('blip', freq, dur); }
+
+  function pickList() {
+    var ids = MK.home().residents;
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var info = byId[ids[i]] || {};
+      out.push({ id: ids[i], name: info.name || ids[i] });
+    }
+    return out;
+  }
+
+  function shift(dir) {
+    var list = MK.home().residents;
+    if (list.length < 2) { return; }
+    var i = list.indexOf(current);
+    i = (i + dir + list.length) % list.length;
+    switchTo(list[i]);
+  }
+
+  document.getElementById('cureBtn').addEventListener('click', function () {
+    if (!pet || !pet.sick) { return; }
+    if (MK.bagTake('med')) {
+      MK.petAct(current, 'cure');
+      toast('喂了药，它好多了');
+    } else if (MK.spend(35)) {
+      MK.petAct(current, 'cure');
+      toast('买了药 · -35 星光');
+    } else {
+      MK.helpPanel({
+        type: 'stars',
+        need: 35 - MK.stars(),
+        title: '买不起药',
+        sub: '去星光屋赚一点星光吧',
+        href: 'play.html',
+        label: '去星光屋'
+      });
+      return;
+    }
+    MK.syncStars();
+    renderPet();
+  });
+
+  document.getElementById('petName').addEventListener('click', function () {
+    MK.petPicker(pickList(), function (id) {
+      switchTo(id);
+    });
+  });
+
+  document.getElementById('prevPet').addEventListener('click', function () { shift(-1); });
+  document.getElementById('nextPet').addEventListener('click', function () { shift(1); });
+
+  window.addEventListener('pageshow', function () {
+    if (roster.length) { renderPet(); MK.syncStars(); }
+  });
+})();
+</script>
+</body>
+</html>
