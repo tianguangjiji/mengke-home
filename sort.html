@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>萌可分篮</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#a9a4cc; --line:rgba(255,255,255,.12);
+    --cyan:#6ff2ff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{height:100%}
+  body{height:100vh;height:100dvh}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(100% 60% at 20% 0%,#2a2058 0%,transparent 62%),
+      radial-gradient(90% 55% at 92% 100%,#0e3c56 0%,transparent 58%),
+      #08071a;
+    overflow:hidden;touch-action:none;
+    -webkit-user-select:none;user-select:none;
+    display:flex;flex-direction:column;
+  }
+
+  .top{
+    display:flex;align-items:center;gap:12px;flex:none;
+    padding:calc(env(safe-area-inset-top, 0px) + 14px) 16px 6px;
+  }
+  .back{
+    flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+    color:var(--ink);text-decoration:none;font-size:18px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+  .ttl{flex:1;font-size:16px;font-weight:600}
+  .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cnt b{color:var(--cyan);font-size:15px}
+
+  .stage{
+    flex:1;display:grid;place-items:center;position:relative;min-height:0;padding:0 16px;
+  }
+  .charwrap{
+    position:relative;display:inline-flex;transition:transform .25s,opacity .25s;
+    touch-action:none;will-change:transform;
+  }
+  .charwrap img{
+    max-height:min(40vh,320px);max-width:72vw;object-fit:contain;
+    filter:drop-shadow(0 18px 36px rgba(0,0,0,.55));
+  }
+  .ring{
+    position:absolute;inset:-10px;border-radius:50%;
+    border:3px solid var(--c,#fff);
+    box-shadow:0 0 26px var(--c,#fff),inset 0 0 26px var(--c,#fff);
+    opacity:.5;animation:ringPulse 1.8s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes ringPulse{0%,100%{transform:scale(.97);opacity:.35}50%{transform:scale(1.03);opacity:.6}}
+  .charwrap.gone{transform:scale(.2);opacity:0}
+
+  /* 篮子 */
+  .tray{
+    flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+    padding:10px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  }
+  .basket{
+    position:relative;border-radius:18px;padding:10px 4px 8px;text-align:center;
+    background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.14);
+    transition:transform .15s,border-color .2s,background .2s;
+  }
+  .basket .cup{
+    width:100%;aspect-ratio:1/1;max-height:62px;border-radius:14px;margin:0 auto 6px;
+    background:linear-gradient(160deg,var(--c1),var(--c2));
+    box-shadow:0 8px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.4);
+  }
+  .basket span{font-size:11.5px;color:var(--muted)}
+  .basket.hot{border-color:var(--c2);background:rgba(255,255,255,.1);transform:translateY(-4px)}
+  .basket.hot span{color:var(--ink)}
+
+  .hint{
+    flex:none;text-align:center;font-size:13.5px;color:var(--muted);padding:4px 16px 6px;
+  }
+
+  #ghost{
+    position:fixed;left:0;top:0;z-index:80;pointer-events:none;
+    will-change:transform;
+    transform:translate3d(-999px,-999px,0) translate(-50%,-50%) scale(1.12);
+  }
+  #ghost img{max-height:180px;max-width:60vw;object-fit:contain}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 132px);
+    transform:translate(-50%,10px);z-index:70;
+    padding:11px 20px;border-radius:14px;font-size:14px;white-space:nowrap;
+    background:rgba(26,22,54,.95);border:1px solid rgba(255,255,255,.16);
+    opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  #done{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+    background:rgba(6,5,18,.78);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  #done.show{opacity:1;visibility:visible}
+  .done-box{
+    width:100%;max-width:300px;padding:26px 22px;border-radius:24px;text-align:center;
+    background:linear-gradient(165deg,#241f4d,#100e23);
+    border:1px solid rgba(255,255,255,.14);
+    transform:translateY(12px) scale(.96);transition:transform .3s cubic-bezier(.2,1.2,.4,1);
+  }
+  #done.show .done-box{transform:none}
+  .done-box h2{font-size:22px;margin-bottom:8px}
+  .done-box p{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.7}
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:14px;
+    font-family:inherit;font-size:15px;font-weight:600;color:#0b0720;cursor:pointer;
+    background:linear-gradient(135deg,#c0afff,#6ff2ff);
+  }
+  .btn:active{transform:scale(.98)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-sort">
+
+<div class="top">
+  <a class="back" href="index.html" aria-label="返回大厅">←</a>
+  <div class="ttl">萌可分篮</div>
+  <div class="cnt">已放 <b id="done1">0</b> / <span id="total">5</span></div>
+</div>
+
+<div class="stage">
+  <div class="charwrap" id="charwrap">
+    <img id="char" alt="">
+    <div class="ring" id="ring"></div>
+  </div>
+</div>
+
+<div class="hint" id="hint">看它属于哪一类，送进对应的篮子</div>
+
+<div class="tray" id="tray">
+  <div class="basket" data-color="pink" style="--c1:#ffb6d5;--c2:#ff6fa8">
+    <div class="cup"></div><span>甜点</span>
+  </div>
+  <div class="basket" data-color="yellow" style="--c1:#ffe08a;--c2:#ffc247">
+    <div class="cup"></div><span>皇室·传奇</span>
+  </div>
+  <div class="basket" data-color="blue" style="--c1:#a9c8ff;--c2:#5f8cff">
+    <div class="cup"></div><span>钥匙·星星</span>
+  </div>
+  <div class="basket" data-color="green" style="--c1:#a8f5d8;--c2:#4fd6a8">
+    <div class="cup"></div><span>宝石·魔方</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div id="done">
+  <div class="done-box">
+    <h2>全部分好啦！</h2>
+    <p>你把萌可都放进了对的颜色，<br>真棒～</p>
+    <button class="btn" id="againBtn">再玩一次</button>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var ROUNDS = MK.rounds();   // 难度随累计局数递增：5 → 6 → 8 轮
+
+  // 分类 → 篮子颜色
+  var CAT_COLOR = {
+    '甜点': 'pink',
+    '皇室': 'yellow',
+    '传奇': 'yellow',
+    '钥匙': 'blue',
+    '星星': 'blue',
+    '宝石': 'green',
+    '魔方': 'green'
+  };
+  var COLOR_HEX = {
+    pink: '#ff6fa8', yellow: '#ffc247', blue: '#5f8cff', green: '#4fd6a8'
+  };
+  var COLOR_NAME = { pink: '粉色', yellow: '黄色', blue: '蓝色', green: '绿色' };
+  var COLOR_LABEL = { pink: '甜点', yellow: '皇室·传奇', blue: '钥匙·星星', green: '宝石·魔方' };
+
+  var roster = [];
+  var queue = [];
+  var current = null;
+  var placed = 0;
+
+  var charwrap = document.getElementById('charwrap');
+  var charImg = document.getElementById('char');
+  var ring = document.getElementById('ring');
+  var hint = document.getElementById('hint');
+  var toastEl = document.getElementById('toast');
+  var doneEl = document.getElementById('done');
+
+  document.getElementById('total').textContent = String(ROUNDS);
+
+  /* ---------------- 音效 ---------------- */
+  var actx = null;
+  function ac() {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { actx = new AC(); }
+    }
+    if (actx && actx.state === 'suspended') { actx.resume(); }
+    return actx;
+  }
+  function tone(freq, dur, vol) { MK.sfx('blip', freq, dur); }
+
+  var toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1500);
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------------- 数据 ---------------- */
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { roster = d.list; start(); })
+    .catch(function () {
+      hint.textContent = '数据加载失败，请通过本地服务器打开';
+    });
+
+  function start() {
+    ROUNDS = MK.rounds();
+    document.getElementById('total').textContent = String(ROUNDS);
+    placed = 0;
+    document.getElementById('done1').textContent = '0';
+    doneEl.classList.remove('show');
+    charwrap.style.display = '';
+
+    var owned = [];
+    try { owned = MK.get('mkCollection', []); } catch (e) { }
+
+    var pool = roster.filter(function (c) { return owned.indexOf(c.id) !== -1; });
+    if (pool.length < ROUNDS) { pool = roster.slice(); }
+    queue = shuffle(pool.slice()).slice(0, ROUNDS);
+
+    // 保证每种颜色至少出现一次（更容易学会）
+    var have = {};
+    queue.forEach(function (c) { have[CAT_COLOR[c.category] || 'pink'] = 1; });
+    ['pink', 'yellow', 'blue', 'green'].forEach(function (col) {
+      if (!have[col]) {
+        var cand = roster.filter(function (c) {
+          return (CAT_COLOR[c.category] || 'pink') === col && queue.indexOf(c) === -1;
+        });
+        if (cand.length) { queue[queue.length - 1] = cand[0]; }
+      }
+    });
+
+    next();
+  }
+
+  function next() {
+    if (!queue.length) { finish(); return; }
+    current = queue.shift();
+
+    charwrap.classList.remove('gone');
+    charImg.onerror = function () { charImg.onerror = null; charImg.src = 'assets/mengke/' + current.id + '.png'; };
+    charImg.src = 'assets/mengke/' + current.id + '.png';
+    charImg.style.display = '';
+
+    var col = CAT_COLOR[current.category] || 'pink';
+    ring.style.setProperty('--c', COLOR_HEX[col]);
+    // 进阶后先让孩子自己看，提示晚一点才出现
+    hint.textContent = '看它属于哪一类，送进对应的篮子';
+    var catNow = current;
+    laterHint(function () {
+      if (current === catNow) {
+        hint.textContent = '它是「' + catNow.category + '」萌可，送进对的篮子';
+      }
+    }, [0, 800, 1400][MK.tier('sort')]);
+  }
+
+  var hintTimer = 0;
+  function laterHint(fn, ms) {
+    clearTimeout(hintTimer);
+    if (!ms) { fn(); return; }
+    hintTimer = setTimeout(fn, ms);
+  }
+
+  /* ---------------- 拖拽 ---------------- */
+  var ghost = null, dragging = false;
+  var dragX = 0, dragY = 0, rafId = 0;
+  var hitRects = [];            // 按下时缓存篮子位置，拖动过程中不再读布局
+
+  function paintGhost() {
+    rafId = 0;
+    if (!ghost) { return; }
+    ghost.style.transform =
+      'translate3d(' + dragX + 'px,' + dragY + 'px,0) translate(-50%,-50%) scale(1.12)';
+  }
+
+  function moveGhost(x, y) {
+    dragX = x;
+    dragY = y;
+    if (!rafId) { rafId = requestAnimationFrame(paintGhost); }
+  }
+
+  function cacheBaskets() {
+    hitRects = [];
+    var bs = document.querySelectorAll('.basket');
+    for (var i = 0; i < bs.length; i++) {
+      var r = bs[i].getBoundingClientRect();
+      hitRects.push({ el: bs[i], l: r.left, t: r.top, r: r.right, b: r.bottom });
+    }
+  }
+
+  function basketAt(x, y, pad) {
+    pad = pad || 0;
+    for (var i = 0; i < hitRects.length; i++) {
+      var h = hitRects[i];
+      if (x >= h.l - pad && x <= h.r + pad && y >= h.t - pad && y <= h.b + pad) { return h.el; }
+    }
+    return null;
+  }
+
+  function hotOnly(el) {
+    for (var i = 0; i < hitRects.length; i++) {
+      hitRects[i].el.classList.toggle('hot', hitRects[i].el === el);
+    }
+  }
+
+  charwrap.addEventListener('pointerdown', function (e) {
+    if (dragging || !current) { return; }
+    e.preventDefault();
+    ac();
+
+    dragging = true;
+    dragX = e.clientX;
+    dragY = e.clientY;
+    cacheBaskets();
+
+    ghost = document.createElement('div');
+    ghost.id = 'ghost';
+    var gi = new Image();
+    gi.src = charImg.currentSrc || charImg.src;
+    ghost.appendChild(gi);
+    ghost.style.transform =
+      'translate3d(' + dragX + 'px,' + dragY + 'px,0) translate(-50%,-50%) scale(1.12)';
+    document.body.appendChild(ghost);
+
+    charwrap.style.opacity = '0.25';
+    if (charwrap.setPointerCapture) {
+      try { charwrap.setPointerCapture(e.pointerId); } catch (err) { }
+    }
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!ghost) { return; }
+    e.preventDefault();
+    moveGhost(e.clientX, e.clientY);
+    hotOnly(basketAt(e.clientX, e.clientY));
+  }, { passive: false });
+
+  function endDrag(e) {
+    if (!ghost) { return; }
+
+    var target = basketAt(e.clientX, e.clientY, 10);
+
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    hotOnly(null);
+    if (ghost.parentNode) { ghost.parentNode.removeChild(ghost); }
+    ghost = null;
+    dragging = false;
+    charwrap.style.opacity = '';
+
+    if (!target) { return; }
+
+    var want = CAT_COLOR[current.category] || 'pink';
+    var got = target.getAttribute('data-color');
+
+    if (want === got) {
+      tone(880, 0.16, 0.1);
+      setTimeout(function () { tone(1320, 0.22, 0.09); }, 110);
+      charwrap.classList.add('gone');
+      placed++;
+      MK.addStars(2);
+      document.getElementById('done1').textContent = String(placed);
+      setTimeout(next, 340);
+    } else {
+      tone(280, 0.16, 0.07);
+      // 起步档直接说答案；进阶后只让对的篮子亮一下，自己想
+      var rightBasket = null;
+      for (var hi = 0; hi < hitRects.length; hi++) {
+        if (hitRects[hi].el.getAttribute('data-color') === want) { rightBasket = hitRects[hi].el; }
+      }
+      if (MK.tier('sort') >= 1 && rightBasket) {
+        rightBasket.classList.add('hot');
+        setTimeout(function () { rightBasket.classList.remove('hot'); }, 950);
+      } else {
+        toast('它是「' + COLOR_LABEL[want] + '」，放进写着这个名字的篮子');
+      }
+    }
+  }
+
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  function finish() {
+    if (current) { MK.addBond(current.id, 1); }
+    MK.addStars(12);
+    MK.progress('sort1', 1);
+    MK.progress('sort3', 1);
+    MK.bump('sort');
+    charwrap.style.display = 'none';
+    doneEl.classList.add('show');
+    [660, 880, 1100, 1320].forEach(function (f, i) {
+      setTimeout(function () { tone(f, 0.3, 0.1); }, i * 100);
+    });
+  }
+
+  document.getElementById('againBtn').addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
