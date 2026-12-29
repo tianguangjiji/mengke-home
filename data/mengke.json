@@ -1,0 +1,1041 @@
+{
+ "meta": {
+  "title": "奇妙萌可 · 萌可名录",
+  "version": "v5",
+  "updated": "2026-11-10",
+  "count": 128,
+  "artRule": "assets/mengke/{id}.png  — 800x800 PNG 透明",
+  "thumbRule": "assets/mengke/{id}-thumb.png  — 256x256 PNG 透明",
+  "idRule": "已接入游戏的角色用语义 id（shan/mian/ruan/xing），其余按名录顺序连续编号 mk001..mk124，删除条目后重排不留空号",
+  "series": {
+   "1": "《奇妙萌可》第一季",
+   "2": "《奇妙萌可》第二季",
+   "3": "《奇妙萌可之闪亮宝石》",
+   "4": "《奇妙萌可之魔法钥匙》",
+   "5": "《奇妙萌可之魔法甜心》",
+   "6": "《奇妙萌可之闪耀流星》"
+  },
+  "sources": [
+   "中文百科《萌可》条目（分季名册）https://www.newton.com.tw/wiki/萌可/59209773",
+   "中文百科《奇妙萌可第一季》剧集表",
+   "中文百科《奇妙萌可第二季》剧集表",
+   "中文百科《奇妙萌可之闪亮宝石》剧集表",
+   "萌娘百科《奇妙萌可之魔法钥匙》分集剧情",
+   "萌娘百科《奇妙萌可之魔法甜心》分集剧情",
+   "萌娘百科《奇妙萌可之闪耀流星》分集剧情",
+   "百度百科 / 买购网 角色条目（用于核对皇室萌可）"
+  ],
+  "notes": [
+   "出品方：惊奇和睿（广州）文化传播有限公司，原版 SAMG ENTERTAINMENT",
+   "season/ep 来自各季剧集表；recurring 表示常驻皇室萌可，不按单集收录",
+   "第 6 季角色按分集标题收录，极光萌可为该季终章核心角色",
+   "第 3~6 季剧集表中未标注捕捉对象的集数（多为剧情集），对应角色 ep 留空",
+   "泡泡萌可在魔方篇与甜心篇各出现一次，是否为同一只待核对",
+   "第 5 季部分名称存在译名差异（冰花/冰沙、优酪乳/酸奶），暂保留剧集表用字"
+  ]
+ },
+ "chapters": [
+  "魔方",
+  "闪亮宝石",
+  "魔法钥匙",
+  "魔法甜心",
+  "闪耀流星"
+ ],
+ "list": [
+  {
+   "id": "mk001",
+   "name": "爱心萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk002",
+   "name": "正正萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk003",
+   "name": "勇气萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk004",
+   "name": "盼盼萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk005",
+   "name": "唱唱萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk006",
+   "name": "幸福萌可",
+   "chapter": "魔方",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk007",
+   "name": "淘气萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 1
+  },
+  {
+   "id": "mk008",
+   "name": "娇娇萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 2
+  },
+  {
+   "id": "mk009",
+   "name": "害羞萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 3
+  },
+  {
+   "id": "mk010",
+   "name": "赛赛萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 5
+  },
+  {
+   "id": "mk011",
+   "name": "迷糊萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 7
+  },
+  {
+   "id": "mk012",
+   "name": "幻幻萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 8
+  },
+  {
+   "id": "mk013",
+   "name": "泪泪萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 10
+  },
+  {
+   "id": "mk014",
+   "name": "厌厌萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 11
+  },
+  {
+   "id": "mk015",
+   "name": "仿仿萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 13
+  },
+  {
+   "id": "mk016",
+   "name": "美美萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 14
+  },
+  {
+   "id": "mk017",
+   "name": "怕怕萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 16
+  },
+  {
+   "id": "mk018",
+   "name": "妒妒萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 17
+  },
+  {
+   "id": "mk019",
+   "name": "乖乖萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 19
+  },
+  {
+   "id": "mk020",
+   "name": "八卦萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 20
+  },
+  {
+   "id": "mk021",
+   "name": "贪贪萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 22
+  },
+  {
+   "id": "mk022",
+   "name": "怒怒萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 23
+  },
+  {
+   "id": "mk023",
+   "name": "否否萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 25
+  },
+  {
+   "id": "mk024",
+   "name": "恋恋萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 1,
+   "ep": 26
+  },
+  {
+   "id": "mk025",
+   "name": "闹闹萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "note": "特别个体，真身与幸福萌可相关，无常规收服集数"
+  },
+  {
+   "id": "mk026",
+   "name": "冷冷萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 2
+  },
+  {
+   "id": "mk027",
+   "name": "画画萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 3
+  },
+  {
+   "id": "mk028",
+   "name": "重重萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 5
+  },
+  {
+   "id": "mk029",
+   "name": "倒倒萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 6
+  },
+  {
+   "id": "mk030",
+   "name": "速速萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 8
+  },
+  {
+   "id": "mk031",
+   "name": "宝宝萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 9
+  },
+  {
+   "id": "mk032",
+   "name": "睡睡萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 11
+  },
+  {
+   "id": "mk033",
+   "name": "黏黏萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 12
+  },
+  {
+   "id": "mk034",
+   "name": "好奇萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 13
+  },
+  {
+   "id": "mk035",
+   "name": "玩具萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 15
+  },
+  {
+   "id": "mk036",
+   "name": "变身萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 16
+  },
+  {
+   "id": "mk037",
+   "name": "花花萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 17
+  },
+  {
+   "id": "mk038",
+   "name": "玩玩萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 18,
+   "note": "与乐乐萌可为一体双生，玩玩是哥哥"
+  },
+  {
+   "id": "mk039",
+   "name": "乐乐萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 18,
+   "note": "与玩玩萌可为一体双生，乐乐是弟弟"
+  },
+  {
+   "id": "mk040",
+   "name": "叹气萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 20
+  },
+  {
+   "id": "mk041",
+   "name": "聪明萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 21
+  },
+  {
+   "id": "mk042",
+   "name": "冰冰萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 22
+  },
+  {
+   "id": "mk043",
+   "name": "电电萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 23
+  },
+  {
+   "id": "mk044",
+   "name": "孤独萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 24
+  },
+  {
+   "id": "mk045",
+   "name": "妖妖萌可",
+   "chapter": "魔方",
+   "category": "魔方",
+   "season": 2,
+   "ep": 26
+  },
+  {
+   "id": "mk046",
+   "name": "笑笑萌可",
+   "chapter": "闪亮宝石",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk047",
+   "name": "信信萌可",
+   "chapter": "闪亮宝石",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk048",
+   "name": "赞赞萌可",
+   "chapter": "闪亮宝石",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk049",
+   "name": "嘻嘻萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 3
+  },
+  {
+   "id": "mk050",
+   "name": "弱弱萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 4
+  },
+  {
+   "id": "mk051",
+   "name": "愿望萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 5
+  },
+  {
+   "id": "mk052",
+   "name": "安慰萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 6
+  },
+  {
+   "id": "mk053",
+   "name": "躲躲萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 7
+  },
+  {
+   "id": "mk054",
+   "name": "净净萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 8
+  },
+  {
+   "id": "mk055",
+   "name": "美味萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 9
+  },
+  {
+   "id": "mk056",
+   "name": "暖暖萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 11
+  },
+  {
+   "id": "mk057",
+   "name": "笔记萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 14
+  },
+  {
+   "id": "mk058",
+   "name": "公主萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 16
+  },
+  {
+   "id": "mk059",
+   "name": "双双萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 18
+  },
+  {
+   "id": "mk060",
+   "name": "分享萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 19
+  },
+  {
+   "id": "mk061",
+   "name": "雕刻萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 20
+  },
+  {
+   "id": "mk062",
+   "name": "芭蕾萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 22
+  },
+  {
+   "id": "mk063",
+   "name": "神奇萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "season": 3,
+   "ep": 23
+  },
+  {
+   "id": "mk064",
+   "name": "奉献萌可",
+   "chapter": "闪亮宝石",
+   "category": "宝石",
+   "note": "别称「假面萌可」，该季幕后反派，无常规收服集数"
+  },
+  {
+   "id": "mk065",
+   "name": "热情萌可",
+   "chapter": "魔法钥匙",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk066",
+   "name": "诚实萌可",
+   "chapter": "魔法钥匙",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk067",
+   "name": "好好萌可",
+   "chapter": "魔法钥匙",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "mk068",
+   "name": "快快萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk069",
+   "name": "吞吞萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 3
+  },
+  {
+   "id": "mk070",
+   "name": "灭火萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk071",
+   "name": "医生萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk072",
+   "name": "加油萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk073",
+   "name": "修理萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 8
+  },
+  {
+   "id": "mk074",
+   "name": "发明萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk075",
+   "name": "时尚萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 11
+  },
+  {
+   "id": "mk076",
+   "name": "警察萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 12
+  },
+  {
+   "id": "mk077",
+   "name": "人鱼萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 14
+  },
+  {
+   "id": "mk078",
+   "name": "派对萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙"
+  },
+  {
+   "id": "mk079",
+   "name": "美发萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 16
+  },
+  {
+   "id": "mk080",
+   "name": "气气萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 18
+  },
+  {
+   "id": "mk081",
+   "name": "歌声萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 20
+  },
+  {
+   "id": "mk082",
+   "name": "滑冰萌可",
+   "chapter": "魔法钥匙",
+   "category": "钥匙",
+   "season": 4,
+   "ep": 22
+  },
+  {
+   "id": "mk083",
+   "name": "幸运萌可",
+   "chapter": "魔法钥匙",
+   "category": "传奇",
+   "season": 4,
+   "ep": 23
+  },
+  {
+   "id": "shan",
+   "name": "闪闪萌可",
+   "chapter": "魔法甜心",
+   "category": "皇室",
+   "recurring": true,
+   "note": "已接入游戏"
+  },
+  {
+   "id": "mian",
+   "name": "绵绵萌可",
+   "chapter": "魔法甜心",
+   "category": "皇室",
+   "recurring": true
+  },
+  {
+   "id": "ruan",
+   "name": "软软萌可",
+   "chapter": "魔法甜心",
+   "category": "皇室",
+   "recurring": true,
+   "note": "已接入游戏"
+  },
+  {
+   "id": "mk084",
+   "name": "酥皮萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 3,
+   "note": "Meringueping，装饰主题；分集标题作「奶油萌可」"
+  },
+  {
+   "id": "mk085",
+   "name": "夹心萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 4
+  },
+  {
+   "id": "mk086",
+   "name": "泡泡萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 5,
+   "note": "与魔方篇同名角色是否同一只待核对"
+  },
+  {
+   "id": "mk087",
+   "name": "圈圈萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 6,
+   "note": "别名杯糕萌可（Cupping）；婴儿车与纸杯，哭的时候会变大。原 mk097 为同一角色，已合并"
+  },
+  {
+   "id": "mk088",
+   "name": "华夫萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 7
+  },
+  {
+   "id": "mk089",
+   "name": "棒棒糖萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 8
+  },
+  {
+   "id": "mk090",
+   "name": "马卡龙萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 10
+  },
+  {
+   "id": "mk091",
+   "name": "松饼萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 11,
+   "note": "Pancakeping，堆叠主题；中文百科表作「煎饼萌可」"
+  },
+  {
+   "id": "mk092",
+   "name": "蛋糕弟弟萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 14,
+   "note": "别名杯糕萌可（Cupping）；婴儿车与纸杯，哭的时候会变大。原 mk097 为同一角色，已合并"
+  },
+  {
+   "id": "mk093",
+   "name": "蛋糕妹妹萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 14,
+   "note": "别名杯糕萌可（Cupping）；婴儿车与纸杯，哭的时候会变大。原 mk097 为同一角色，已合并"
+  },
+  {
+   "id": "mk094",
+   "name": "布丁萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "season": 5,
+   "ep": 19
+  },
+  {
+   "id": "mk095",
+   "name": "糖果萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点"
+  },
+  {
+   "id": "mk096",
+   "name": "甜圈萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点"
+  },
+  {
+   "id": "mk097",
+   "name": "优酪乳萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点"
+  },
+  {
+   "id": "mk098",
+   "name": "冰花萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点"
+  },
+  {
+   "id": "mk099",
+   "name": "软糖萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点",
+   "note": "别名同角色：Mallowping（第20集《软软乎乎，棉花糖》=棉花糖萌可，代表物品即软糖玩偶）"
+  },
+  {
+   "id": "mk100",
+   "name": "巧克萌可",
+   "chapter": "魔法甜心",
+   "category": "甜点"
+  },
+  {
+   "id": "mk101",
+   "name": "甜甜萌可",
+   "chapter": "魔法甜心",
+   "category": "传奇",
+   "season": 5,
+   "ep": 22
+  },
+  {
+   "id": "mk102",
+   "name": "酸酸萌可",
+   "chapter": "魔法甜心",
+   "category": "传奇",
+   "season": 5,
+   "ep": 22
+  },
+  {
+   "id": "xing",
+   "name": "星光萌可",
+   "chapter": "闪耀流星",
+   "category": "皇室",
+   "season": 6,
+   "ep": 1,
+   "note": "已接入游戏"
+  },
+  {
+   "id": "mk103",
+   "name": "月光萌可",
+   "chapter": "闪耀流星",
+   "category": "皇室",
+   "season": 6,
+   "ep": 1
+  },
+  {
+   "id": "mk104",
+   "name": "银光萌可",
+   "chapter": "闪耀流星",
+   "category": "皇室",
+   "season": 6,
+   "ep": 1
+  },
+  {
+   "id": "mk105",
+   "name": "极光萌可",
+   "chapter": "闪耀流星",
+   "category": "传奇",
+   "season": 6,
+   "ep": 25
+  },
+  {
+   "id": "mk106",
+   "name": "王子萌可",
+   "chapter": "闪耀流星",
+   "category": "皇室",
+   "note": "即流浪萌可的真实身份，失踪的流星皇室萌可；折纸能力较弱化"
+  },
+  {
+   "id": "mk107",
+   "name": "兔兔萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 2
+  },
+  {
+   "id": "mk108",
+   "name": "光明萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 4
+  },
+  {
+   "id": "mk109",
+   "name": "叮咚萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 5
+  },
+  {
+   "id": "mk110",
+   "name": "流浪萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 7
+  },
+  {
+   "id": "mk111",
+   "name": "动动萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 8
+  },
+  {
+   "id": "mk112",
+   "name": "贴贴萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 9
+  },
+  {
+   "id": "mk113",
+   "name": "熊熊萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 10
+  },
+  {
+   "id": "mk114",
+   "name": "缤缤萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 11
+  },
+  {
+   "id": "mk115",
+   "name": "纷纷萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 11
+  },
+  {
+   "id": "mk116",
+   "name": "绵羊萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 12
+  },
+  {
+   "id": "mk117",
+   "name": "透明萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 13
+  },
+  {
+   "id": "mk118",
+   "name": "共共萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 15
+  },
+  {
+   "id": "mk119",
+   "name": "跳舞萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 16
+  },
+  {
+   "id": "mk120",
+   "name": "狐狐萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 17
+  },
+  {
+   "id": "mk121",
+   "name": "歌谣萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 18
+  },
+  {
+   "id": "mk122",
+   "name": "悄悄萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 21
+  },
+  {
+   "id": "mk123",
+   "name": "亲亲萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 22
+  },
+  {
+   "id": "mk124",
+   "name": "星星萌可",
+   "chapter": "闪耀流星",
+   "category": "星星",
+   "season": 6,
+   "ep": 24,
+   "note": "别名同角色：Princeping（第24集《星星萌可 凝聚星星的力量》，该集登场角色为王子萌可）"
+  }
+ ]
+}
