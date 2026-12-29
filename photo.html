@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>和萌可合影</title>
+<style>
+  :root{ --ink:#f6f5ff; --muted:#cfcae6; --line:rgba(255,255,255,.16); --cyan:#6ff2ff; }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html{height:100%}
+  body{height:100vh;height:100dvh}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);background:#05040f;overflow:hidden;
+    touch-action:none;-webkit-user-select:none;user-select:none;
+  }
+
+  #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#05040f}
+
+  /* 世界锚定的萌可 */
+  #sticker{
+    position:fixed;left:50%;top:56%;z-index:2;width:52vw;max-width:320px;
+    transform:translate(-50%,-50%);
+    will-change:transform;
+    filter:drop-shadow(0 18px 40px rgba(0,0,0,.6));
+  }
+  #sticker img{width:100%;display:block}
+  /* 落地阴影，增强"站在这里"的感觉 */
+  #shadow{
+    position:fixed;left:50%;top:56%;z-index:1;width:34vw;max-width:210px;height:34px;
+    transform:translate(-50%,-30%);
+    background:radial-gradient(ellipse at center,rgba(0,0,0,.5),transparent 70%);
+    filter:blur(6px);
+  }
+
+  /* 顶栏 */
+  .top{
+    position:fixed;left:0;right:0;top:0;z-index:5;
+    display:flex;align-items:center;gap:12px;
+    padding:calc(env(safe-area-inset-top, 0px) + 14px) 16px 0;
+  }
+  .back{
+    flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+    color:var(--ink);text-decoration:none;font-size:18px;
+    background:rgba(10,8,24,.5);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .tip{
+    font-size:12.5px;color:var(--muted);
+    padding:8px 14px;border-radius:99px;background:rgba(10,8,24,.5);
+    border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+
+  /* 快门 + 两侧功能键 */
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:5;
+    display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+    padding:0 14px calc(env(safe-area-inset-bottom, 0px) + 22px);
+  }
+  .side{
+    position:relative;justify-self:center;display:flex;flex-direction:column;
+    align-items:center;gap:3px;width:66px;padding:8px 4px;border-radius:16px;
+    cursor:pointer;font-family:inherit;color:var(--ink);font-size:10.5px;font-weight:700;
+    background:rgba(10,8,24,.55);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .side svg{
+    width:21px;height:21px;stroke:currentColor;fill:none;
+    stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .side:active{transform:scale(.94)}
+  .side .badge{
+    position:absolute;top:-6px;right:-5px;min-width:18px;height:18px;padding:0 4px;
+    border-radius:99px;display:grid;place-items:center;font-size:10px;font-style:normal;
+    color:#0b0720;background:#ffd76e;box-shadow:0 2px 8px rgba(0,0,0,.45);
+  }
+  #shutter{
+    width:84px;height:84px;border-radius:50%;cursor:pointer;
+    border:4px solid rgba(255,255,255,.85);
+    background:radial-gradient(circle at 50% 40%,#fff,#cfd8ff 60%,#9aa8e0);
+    box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 8px rgba(255,255,255,.12);
+    transition:transform .12s;
+  }
+  #shutter:active{transform:scale(.92)}
+
+  /* 遮罩层：开场 / 结果 */
+  .overlay{
+    position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
+    background:rgba(6,5,18,.7);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+  .box{
+    width:100%;max-width:330px;padding:24px 20px 20px;border-radius:24px;text-align:center;
+    background:linear-gradient(165deg,#241f4d,#100e23);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .box h2{font-size:21px;margin-bottom:8px}
+  .box p{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:20px}
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:14px;
+    font-family:inherit;font-size:15px;font-weight:600;color:#0b0720;cursor:pointer;
+    background:linear-gradient(135deg,#c0afff,#6ff2ff);
+    box-shadow:0 12px 30px rgba(111,242,255,.26);
+    text-decoration:none;text-align:center;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;margin-top:8px}
+  .btn svg{
+    width:16px;height:16px;margin-right:6px;vertical-align:-3px;
+    stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  }
+
+  .flash{
+    position:fixed;inset:0;background:#fff;z-index:30;opacity:0;pointer-events:none;
+  }
+  .flash.on{animation:flash .32s ease-out}
+  @keyframes flash{0%{opacity:.95}100%{opacity:0}}
+
+  /* 相册：默认不加载旧照片，点「相册」才打开 */
+  .album .box{max-width:360px}
+  /* body 是 touch-action:none，这里必须显式放行纵向滚动 */
+  .agrid{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+    max-height:48vh;overflow-y:auto;margin-bottom:14px;
+    -webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain;
+  }
+  /* 换萌可面板同样要能滚动 */
+  .mk-pick-card{touch-action:pan-y!important}
+  .overlay .box,.overlay .btn{touch-action:manipulation}
+  /* 抵消后加载的 cute.css：用 .mk-photo 前缀提高特异性 */
+  .mk-photo .toast{border:0!important;border-radius:99px!important;padding:10px 18px!important;font-size:13px!important}
+  .mk-photo .overlay .box{border-radius:28px!important}
+  .mk-photo .overlay .btn{padding:14px!important;font-size:15px!important}
+  .agrid a{
+    display:block;border-radius:11px;overflow:hidden;text-decoration:none;
+    border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);
+  }
+  .agrid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+  .agrid .empty{
+    grid-column:1/-1;padding:26px 0;text-align:center;font-size:12.5px;color:var(--muted);
+  }
+  .box p{margin-bottom:14px}
+
+  /* 轻提示：拍完自动入相册，不打断取景 */
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 128px);
+    z-index:25;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    padding:10px 18px;border-radius:99px;font-size:13px;font-weight:800;color:#5b2b5e;
+    background:linear-gradient(180deg,#ffe4f2,#ffc2e0);
+    box-shadow:0 8px 24px rgba(0,0,0,.45);
+    transition:opacity .22s,transform .22s;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-photo">
+
+<video id="cam" playsinline muted autoplay></video>
+
+<div id="shadow"></div>
+<div id="sticker"><img id="stk" alt=""></div>
+
+<div class="top">
+  <a class="back" href="index.html" aria-label="返回大厅">←</a>
+  <div class="tip" id="tip">转动手机，萌可会待着不动</div>
+</div>
+
+<div class="bar">
+  <button class="side" id="albumBtn" aria-label="打开相册">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="8.5" cy="8.5" r="1.4"/></svg>
+    <span>相册</span><em class="badge" id="albumCount" hidden>0</em>
+  </button>
+  <button id="shutter" aria-label="拍照"></button>
+  <button class="side" id="swapBtn" aria-label="更换萌可">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>
+    <span>换萌可</span>
+  </button>
+</div>
+
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast"></div>
+
+<!-- 开场 -->
+<div class="overlay show" id="start">
+  <div class="box">
+    <h2>和萌可合影</h2>
+    <p>按快门就会自动存进相册，<br>想换一只，点右下角「换萌可」。</p>
+    <button class="btn" id="startBtn">开始合影</button>
+  </div>
+</div>
+
+<!-- 相册：只有点「相册」才载入，拍照后自动存进来 -->
+<div class="overlay album" id="album">
+  <div class="box">
+    <h2>我的相册</h2>
+    <p>最近 6 张合影 · 点一下可保存到手机</p>
+    <div class="agrid" id="agrid"></div>
+    <button class="btn" id="albumClose">继续拍照</button>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var params = {};
+  location.search.replace(/[?&]([^=&]+)=([^&]*)/g, function (_, k, v) {
+    params[decodeURIComponent(k)] = decodeURIComponent(v);
+  });
+  var id = params.id || '';
+
+  var video = document.getElementById('cam');
+  var sticker = document.getElementById('sticker');
+  var shadow = document.getElementById('shadow');
+  var stk = document.getElementById('stk');
+  var startEl = document.getElementById('start');
+  var albumEl = document.getElementById('album');
+  var agrid = document.getElementById('agrid');
+  var albumCount = document.getElementById('albumCount');
+  var flash = document.getElementById('flash');
+  var toastEl = document.getElementById('toast');
+  var tipEl = document.getElementById('tip');
+
+  var stream = null;
+  var ready = false;
+  var awarded = false;
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------------- 角色 ---------------- */
+  var chars = [];
+  var pick = null;
+
+  function findChar(cid) {
+    for (var i = 0; i < chars.length; i++) { if (chars[i].id === cid) { return chars[i]; } }
+    return null;
+  }
+
+  function applyChar(c) {
+    if (!c) { return; }
+    pick = c;
+    stk.src = 'assets/mengke/' + c.id + '.png';
+    tipEl.textContent = '和 ' + c.name + ' 合影 · 转动手机它会待着不动';
+  }
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      chars = d.list;
+      applyChar(resolveChar());
+    })
+    .catch(function () {
+      stk.src = 'assets/mengke/shan.png';
+    });
+
+  function resolveChar() {
+    if (id) { var q = findChar(id); if (q) { return q; } }
+
+    // 跟大厅「当前萌可」联动：在喂养/装扮/拍照任一处换过，进来就是它
+    var cur = '';
+    try { cur = MK.home().current || ''; } catch (e) { }
+    if (cur) { var p = findChar(cur); if (p) { return p; } }
+
+    var owned = [];
+    try { owned = MK.get('mkCollection', []); } catch (e) { }
+    for (var k = 0; k < owned.length; k++) {
+      var c = findChar(owned[k]);
+      if (c) { return c; }
+    }
+    return chars[0] || { id: 'shan', name: '闪闪萌可' };
+  }
+
+  /* 换萌可：与喂养/装扮页一致，列「带在身边」的几只，
+     petPicker 会把选择写进当前萌可，下次进拍照页自动沿用 */
+  function openPicker() {
+    if (!chars.length) { return; }
+    var ids = [];
+    try { ids = MK.home().residents.slice(); } catch (e) { }
+    var list = [];
+    for (var i = 0; i < ids.length; i++) {
+      var c = findChar(ids[i]);
+      if (c) { list.push({ id: c.id, name: c.name }); }
+    }
+    if (!list.length) {
+      for (var k = 0; k < chars.length && list.length < 6; k++) {
+        list.push({ id: chars[k].id, name: chars[k].name });
+      }
+    }
+    MK.petPicker(list, function (cid) {
+      applyChar(findChar(cid) || pick);
+      // 带 ?id= 进来时，换过之后刷新不要又被 URL 拉回原来那只
+      if (id && history.replaceState) {
+        try { history.replaceState(null, '', location.pathname); } catch (e) { }
+        id = '';
+      }
+      toast('换成 ' + (pick ? pick.name : '萌可') + ' 啦');
+    });
+  }
+
+  /* ---------------- 姿态：视差锚定 ---------------- */
+  var a0 = null, b0 = 0;
+  var offX = 0, offY = 0;
+
+  function wrapDeg(d) {
+    d = d % 360;
+    if (d > 180) { d -= 360; }
+    if (d < -180) { d += 360; }
+    return d;
+  }
+
+  function place() {
+    // 限制在屏幕范围内
+    var maxX = window.innerWidth * 0.28;
+    var maxY = window.innerHeight * 0.18;
+    var x = Math.max(-maxX, Math.min(maxX, offX));
+    var y = Math.max(-maxY, Math.min(maxY, offY));
+
+    sticker.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px))';
+    shadow.style.transform = 'translate(calc(-50% + ' + x + 'px), calc(-30% + ' + y + 'px))';
+  }
+
+  function onOri(e) {
+    if (e.alpha === null || e.alpha === undefined) { return; }
+    if (a0 === null) { a0 = e.alpha; b0 = e.beta || 0; return; }
+
+    var da = wrapDeg(e.alpha - a0);
+    var db = (e.beta || 0) - b0;
+
+    // 手机右转 → 萌可向左移，形成"留在原地"的错觉
+    offX = da * 3.4;
+    offY = -db * 2.4;
+    place();
+  }
+
+  /* ---------------- 摄像头 ---------------- */
+  var camReason = '';
+  function startCamera() {
+    if (!window.isSecureContext) {
+      camReason = '需要 HTTPS 才能开摄像头，请用 https://' + location.hostname + ':5443/ 打开';
+      return Promise.resolve(false);
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      camReason = '浏览器禁用了摄像头接口：请安装并信任 HTTPS 证书后重试';
+      return Promise.resolve(false);
+    }
+    return navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    }).then(function (s) {
+      stream = s;
+      video.srcObject = s;
+      camReason = '';
+      return video.play().then(function () { return true; });
+    }).catch(function (e) {
+      if (e && e.name === 'NotAllowedError') {
+        camReason = '摄像头权限被拒绝，请在浏览器设置里允许访问摄像头';
+      } else if (e && e.name === 'NotFoundError') {
+        camReason = '没有找到可用的摄像头';
+      } else {
+        camReason = '摄像头打开失败：' + ((e && e.name) || '未知错误');
+      }
+      return false;
+    });
+  }
+
+  function enableGyro() {
+    var DOE = window.DeviceOrientationEvent;
+    if (!DOE) { return; }
+    var ask = (typeof DOE.requestPermission === 'function')
+      ? DOE.requestPermission()
+      : Promise.resolve('granted');
+    ask.then(function (res) {
+      if (res === 'granted') {
+        window.addEventListener('deviceorientation', onOri, true);
+      }
+    }).catch(function () { });
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    btn.textContent = '正在打开摄像头…';
+    enableGyro();
+
+    // 授权弹窗一直不回应 / 没有摄像头时，也要能进入取景拍「纯萌可」合影
+    var entered = false;
+    function enter(ok) {
+      if (entered) { return; }
+      entered = true;
+      ready = true;
+      startEl.classList.remove('show');
+      if (!ok) { tipEl.textContent = camReason || '摄像头不可用，也能和萌可合影'; }
+    }
+    setTimeout(function () { enter(false); }, 2500);
+    startCamera().then(function (ok) { enter(ok); });
+  });
+
+  /* ---------------- 拍照 ---------------- */
+  var pendingShot = false;
+  document.getElementById('shutter').addEventListener('click', function () {
+    if (!ready || pendingShot) { return; }
+
+    // 刚换过萌可、立绘还没加载完时，等它就绪再拍，避免照片里少了萌可
+    var pic = pick ? 'assets/mengke/' + pick.id + '.png' : '';
+    if (!stk.complete || !stk.naturalWidth || (pic && stk.src.indexOf(pic) === -1)) {
+      pendingShot = true;
+      var done = false;
+      var fire = function () {
+        if (done) { return; }
+        done = true;
+        pendingShot = false;
+        stk.removeEventListener('load', fire);
+        capture();
+      };
+      stk.addEventListener('load', fire);
+      setTimeout(fire, 1200);           // 图挂了也要能拍，不把快门锁死
+      return;
+    }
+    capture();
+  });
+
+  function capture() {
+    MK.sfx('shutter');
+    flash.classList.remove('on');
+    void flash.offsetWidth;
+    flash.classList.add('on');
+
+    var vw = video.videoWidth || 1080;
+    var vh = video.videoHeight || 1920;
+
+    // 输出限制在 720 宽：localStorage 有 5MB 配额，6 张要留足余量
+    var shrink = Math.min(1, 720 / vw);
+    vw = Math.round(vw * shrink);
+    vh = Math.round(vh * shrink);
+
+    var canvas = document.createElement('canvas');
+    canvas.width = vw;
+    canvas.height = vh;
+    var ctx = canvas.getContext('2d');
+
+    stageFill(ctx, vw, vh);
+
+    // 视频按 cover 方式铺满
+    if (video.videoWidth) {
+      var scale = Math.max(vw / video.videoWidth, vh / video.videoHeight);
+      var dw = video.videoWidth * scale;
+      var dh = video.videoHeight * scale;
+      ctx.drawImage(video, (vw - dw) / 2, (vh - dh) / 2, dw, dh);
+    }
+
+    // 把屏幕坐标换算到画布坐标
+    var sx = vw / window.innerWidth;
+    var sy = vh / window.innerHeight;
+
+    if (stk.complete && stk.naturalWidth) {
+      var r = sticker.getBoundingClientRect();
+      ctx.drawImage(stk, r.left * sx, r.top * sy, r.width * sx, r.height * sy);
+    }
+
+    var url = canvas.toDataURL('image/jpeg', 0.8);
+    var mName = pick ? pick.name : '萌可';
+
+    // 拍完同步落库，不弹确认框，可以连着按快门
+    var ok = saveShot({ ts: Date.now(), name: mName, data: url });
+    var firstShot = !awarded;
+    refreshCount();
+    if (albumEl.classList.contains('show')) { renderAlbum(); }
+    toast(!ok ? '相册空间不足，清一下浏览器存储'
+              : (firstShot ? '已存进相册 · ★+3' : '已存进相册'));
+
+    // 每张合影都算进度；星光与亲密度仍按首次奖励，避免刷分
+    MK.progress('photo1', 1);
+    MK.progress('photo3', 1);
+    if (!awarded) {
+      awarded = true;
+      MK.addStars(3);
+      if (pick && pick.id) {
+        MK.touchBond(pick.id, 'shot');
+        MK.addBond(pick.id, 1);
+      }
+    }
+  }
+
+  document.getElementById('albumBtn').addEventListener('click', function () {
+    renderAlbum();
+    albumEl.classList.add('show');
+  });
+  document.getElementById('albumClose').addEventListener('click', function () {
+    albumEl.classList.remove('show');
+  });
+  albumEl.addEventListener('click', function (e) {
+    if (e.target === albumEl) { albumEl.classList.remove('show'); }
+  });
+  document.getElementById('swapBtn').addEventListener('click', openPicker);
+
+  window.addEventListener('resize', place);
+  window.addEventListener('pagehide', function () {
+    if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); }
+  });
+
+  /* ---------------- 场景背景（摄像头不可用时它就是背景板） ---------------- */
+  var STAGE_FILL = {
+    starry: ['#26204e', '#0c0a1e'],
+    sakura: ['#582c4e', '#1c0e22'],
+    sweet: ['#563628', '#221612'],
+    undersea: ['#0e3e54', '#061624'],
+    gala: ['#342260', '#100a24']
+  };
+
+  function stageFill(ctx, w, h) {
+    var id = (MK.stageCur && MK.stageCur()) || 'starry';
+    var c = STAGE_FILL[id] || STAGE_FILL.starry;
+    var g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, c[0]);
+    g.addColorStop(1, c[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // 页面底色也换成当前场景，摄像头关闭时看到的就是它
+  MK.stageStyle();
+  document.body.classList.add(MK.stageCss());
+
+  /* ---------------- 合影存档 ----------------
+     用 localStorage 同步落库：IndexedDB 在 iOS 主屏窗口 / 隐私模式下
+     事务可能不提交，异步失败会让「拍完自动存」变成静默失败。
+     写入超配额时自动丢最旧的一张再试，保证新照片一定能存下。 */
+  var LS_KEY = 'mkPhotos';
+  var KEEP = 6;
+
+  function readShots() {
+    try {
+      var a = MK.get('mkPhotos', []);
+      return Object.prototype.toString.call(a) === '[object Array]' ? a : [];
+    } catch (e) { return []; }
+  }
+
+  function sortedShots() {
+    return readShots().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+  }
+
+  function writeShots(arr) {
+    var cut = arr.slice(0, KEEP);
+    while (cut.length) {
+      try {
+        MK.set('mkPhotos', cut);
+        return true;
+      } catch (e) { cut = cut.slice(0, cut.length - 1); }
+    }
+    return false;
+  }
+
+  function saveShot(item) {
+    var arr = sortedShots();
+    arr.unshift(item);
+    return writeShots(arr);
+  }
+
+  function listShots() { return sortedShots().slice(0, KEEP); }
+
+  // 兼容旧版存在 IndexedDB 里的照片：一次性搬过来，之后不再依赖它
+  function migrateOldShots() {
+    if (readShots().length || !window.indexedDB) { return; }
+    try {
+      var req = indexedDB.open('mkPhotoDB', 1);
+      req.onsuccess = function () {
+        var d = req.result;
+        if (!d.objectStoreNames.contains('shots')) { return; }
+        var g = d.transaction('shots', 'readonly').objectStore('shots').getAll();
+        g.onsuccess = function () {
+          var old = (g.result || []).sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); });
+          if (old.length) { writeShots(old.slice(0, KEEP)); refreshCount(); }
+        };
+      };
+    } catch (e) { }
+  }
+
+  // 只更新角标数字，不把旧照片铺进取景画面
+  function refreshCount() {
+    var n = listShots().length;
+    albumCount.hidden = n === 0;
+    albumCount.textContent = String(n);
+  }
+
+  // 相册按需载入：点开才读图，每张自带下载入口
+  function renderAlbum() {
+    var arr = listShots();
+    agrid.innerHTML = '';
+    refreshCount();
+    if (!arr.length) {
+      agrid.innerHTML = '<p class="empty">还没有合影，按下面的圆按钮拍一张吧</p>';
+      return;
+    }
+    arr.forEach(function (s) {
+      var a = document.createElement('a');
+      a.href = s.data;
+      a.setAttribute('download', (s.name || '萌可') + '合影.jpg');
+      a.title = '点一下保存到手机';
+      var img = document.createElement('img');
+      img.src = s.data;
+      img.alt = (s.name || '萌可') + '的合影';
+      a.appendChild(img);
+      agrid.appendChild(a);
+    });
+  }
+
+  migrateOldShots();
+  refreshCount();
+
+  place();
+})();
+</script>
+</body>
+</html>
