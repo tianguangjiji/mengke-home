@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>音阶</title>
+<style>
+  :root{--ink:#f6f5ff;--muted:#a9a4cc;--line:rgba(255,255,255,.12);--gold:#ffd166}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:radial-gradient(90% 45% at 22% 0%,#2a2058,transparent 62%),
+               radial-gradient(75% 42% at 96% 100%,#123a4d,transparent 58%),#08071a;
+    display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px;
+    flex:1;min-height:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:15.5px;font-weight:600}
+  .coin{flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+    font-size:12.5px;font-weight:700;color:#2a2000;background:linear-gradient(135deg,#ffe9a8,#ffd166)}
+
+  .hud{flex:none;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+  .hud b{color:var(--ink)}
+
+  .stage{flex:1;min-height:0;display:grid;place-items:center;border-radius:22px;
+    background:linear-gradient(180deg,rgba(30,24,64,.9),rgba(10,8,26,.95));
+    border:1px solid rgba(255,255,255,.1);margin-bottom:10px}
+  #tip{font-size:14px;color:var(--muted);text-align:center;padding:0 20px;line-height:1.7}
+
+  .pads{flex:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}
+  .pad{
+    height:86px;border:0;border-radius:20px;cursor:pointer;font-family:inherit;
+    font-size:14px;font-weight:600;color:#12102a;
+    box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.35);
+    transition:transform .08s ease,filter .12s;
+  }
+  .pad:active{transform:scale(.97)}
+  .pad.lit{filter:brightness(1.35) saturate(1.2);transform:scale(.97)}
+  .pad[disabled]{opacity:.55}
+  .p0{background:linear-gradient(135deg,#ffd6e0,#ff9bc8)}
+  .p1{background:linear-gradient(135deg,#d6f0ff,#8fd7ff)}
+  .p2{background:linear-gradient(135deg,#e2d6ff,#9d86ff)}
+  .p3{background:linear-gradient(135deg,#d6ffe8,#7cf2c8)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 120px);
+    transform:translate(-50%,10px);z-index:80;padding:11px 20px;border-radius:14px;
+    font-size:13px;background:rgba(26,22,54,.96);border:1px solid rgba(255,255,255,.16);
+    opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-tone">
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <h1>跟我弹</h1>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="hud">
+    <div>第 <b id="lv">3</b> 音</div>
+    <div>连对 <b id="combo">0</b> 次</div>
+  </div>
+
+  <div class="stage">
+    <div id="tip">点「开始」，先听我弹一遍</div>
+  </div>
+
+  <div class="pads" id="pads">
+    <button class="pad p0" data-i="0" disabled>哆</button>
+    <button class="pad p1" data-i="1" disabled>咪</button>
+    <button class="pad p2" data-i="2" disabled>嗦</button>
+    <button class="pad p3" data-i="3" disabled>啦</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var FREQ = [523, 587, 659, 784];
+  var pads = document.getElementById('pads');
+  var padEls = pads.querySelectorAll('.pad');
+  var tip = document.getElementById('tip');
+  var lvEl = document.getElementById('lv');
+  var comboEl = document.getElementById('combo');
+  var toastEl = document.getElementById('toast');
+
+  var seq = [];
+  var input = [];
+  var T = MK.tier('tone');
+  var BASE = [3, 4, 5][T];
+  var MAXLV = [8, 9, 10][T];
+  var GAP = [520, 480, 440][T];
+  var level = BASE;
+  var combo = 0;
+  var playing = false;
+  var accepting = false;
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1500);
+  }
+
+  function setPads(disabled) {
+    for (var i = 0; i < padEls.length; i++) { padEls[i].disabled = disabled; }
+  }
+
+  function tone(i, dur) {
+    if (!MK.soundOn()) { return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      window.__mkActx = window.__mkActx || new AC();
+      var ctx = window.__mkActx;
+      if (ctx.state === 'suspended') { ctx.resume(); }
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(FREQ[i], t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.14, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.35));
+      o.connect(g).connect(ctx.destination);
+      o.start(t); o.stop(t + (dur || 0.35) + 0.05);
+    } catch (e) { }
+  }
+
+  function flash(i) {
+    var el = padEls[i];
+    el.classList.add('lit');
+    setTimeout(function () { el.classList.remove('lit'); }, 240);
+  }
+
+  function newSeq() {
+    seq = [];
+    for (var i = 0; i < level; i++) { seq.push(Math.floor(Math.random() * 4)); }
+    input = [];
+  }
+
+  function playSeq() {
+    playing = true;
+    accepting = false;
+    setPads(true);
+    tip.textContent = '听听看…';
+
+    for (var i = 0; i < seq.length; i++) {
+      (function (k) {
+        setTimeout(function () {
+          flash(seq[k]);
+          tone(seq[k], 0.3);
+        }, GAP * k);
+      })(i);
+    }
+
+    setTimeout(function () {
+      playing = false;
+      accepting = true;
+      setPads(false);
+      tip.textContent = '轮到你啦，按顺序点';
+    }, GAP * seq.length + 200);
+  }
+
+  function nextRound() {
+    newSeq();
+    playSeq();
+    lvEl.textContent = String(level);
+  }
+
+  var lastPadAt = 0;
+  pads.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.pad') : null;
+    if (!btn || !accepting) { return; }
+    // 连点/双击防抖，避免放大画面或一次输入两个音导致误判
+    var now = Date.now();
+    if (now - lastPadAt < 180) { return; }
+    lastPadAt = now;
+
+    var i = parseInt(btn.getAttribute('data-i'), 10);
+    flash(i);
+    tone(i, 0.28);
+    input.push(i);
+
+    var idx = input.length - 1;
+    if (seq[idx] !== i) {
+      accepting = false;
+      setPads(true);
+      combo = 0;
+      comboEl.textContent = '0';
+      tip.textContent = '差一点点，再听一次';
+      MK.sfx('fail');
+      setTimeout(function () {
+        if (level > BASE) { level--; }
+        nextRound();
+      }, 900);
+      return;
+    }
+
+    if (input.length === seq.length) {
+      accepting = false;
+      setPads(true);
+      combo++;
+      comboEl.textContent = String(combo);
+      MK.addStars(4);
+    MK.bump('tone');
+      MK.progress('star30', 4);
+      tip.textContent = '对了！+' + 4 + ' 星光';
+      MK.sfx('win');
+      if (level < MAXLV) { level++; }
+
+      setTimeout(nextRound, 900);
+    }
+  });
+
+  // 点舞台开始
+  document.querySelector('.stage').addEventListener('click', function () {
+    if (playing || accepting) { return; }
+    level = 3;
+    lvEl.textContent = '3';
+    nextRound();
+  });
+
+  tip.textContent = '点这里开始，先听我弹一遍';
+
+  MK.syncStars();
+})();
+</script>
+</body>
+</html>
