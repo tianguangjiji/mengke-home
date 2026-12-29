@@ -1,0 +1,424 @@
+/* ===========================================================
+   可爱主题层（面向 5-8 岁）
+   - 糖果色背景、更圆更胖的卡片
+   - 更大点击区域（最小 54~56px）
+   - 按下回弹 + 立体投影，像儿童 App
+   本文件在所有页面最后加载，覆盖各页自己的基础样式
+   =========================================================== */
+
+:root{
+  --ink:#fff8fc;
+  --muted:#e6d3ee;
+  --line:rgba(255,255,255,.24);
+  --cyan:#9be8ff;
+  --violet:#c3a9ff;
+  --pink:#ffabcf;
+  --gold:#ffd76e;
+}
+
+/* html 必须有不透明背景兜底：iOS Safari 不支持 background-attachment:fixed，
+   只给 body 上渐变时，滚动或视口变化后底部会露出 html 的透明底（发白）。 */
+html{
+  -webkit-text-size-adjust:100%;
+  height:100%;min-height:100%;
+  background-color:#23102e;
+  background-image:
+    radial-gradient(circle 1.6px at 14% 12%, rgba(255,255,255,.72), transparent 100%),
+    radial-gradient(circle 1.2px at 68% 8%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(circle 1.4px at 86% 26%, rgba(255,240,255,.6), transparent 100%),
+    radial-gradient(circle 1px at 32% 38%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(circle 1.3px at 8% 62%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(circle 1px at 74% 72%, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(50% 30% at 50% 28%, rgba(155,232,255,.10), transparent 70%),
+    radial-gradient(70% 45% at 10% 0%, #7a3f88 0%, transparent 62%),
+    radial-gradient(60% 40% at 94% 4%, #ff86bd 0%, transparent 58%),
+    radial-gradient(95% 55% at 50% 104%, #ffb98a 0%, transparent 64%),
+    linear-gradient(180deg, #3b1d50 0%, #2b123a 58%, #23102e 100%);
+  overscroll-behavior:none;
+}
+
+/* ---------- 背景：糖果夜空 + 星点 ---------- */
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,BlinkMacSystemFont,sans-serif !important;
+  background-color:#23102e !important;
+  background-image:
+    radial-gradient(circle 1.6px at 14% 12%, rgba(255,255,255,.72), transparent 100%),
+    radial-gradient(circle 1.2px at 68% 8%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(circle 1.4px at 86% 26%, rgba(255,240,255,.6), transparent 100%),
+    radial-gradient(circle 1px at 32% 38%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(circle 1.3px at 8% 62%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(circle 1px at 74% 72%, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(50% 30% at 50% 28%, rgba(155,232,255,.10), transparent 70%),
+    radial-gradient(70% 45% at 10% 0%, #7a3f88 0%, transparent 62%),
+    radial-gradient(60% 40% at 94% 4%, #ff86bd 0%, transparent 58%),
+    radial-gradient(95% 55% at 50% 104%, #ffb98a 0%, transparent 64%),
+    linear-gradient(180deg, #3b1d50 0%, #2b123a 58%, #23102e 100%) !important;
+  color:var(--ink);
+  letter-spacing:.012em;
+}
+
+/* ---------- 圆胖化 ---------- */
+.btn,.act,.tab,.navbtn,.big,.item,.opt,.food,.game,.mode,.link,.thing,.slot,.card{
+  border-radius:22px !important;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),
+             box-shadow .18s ease,
+             background .2s ease,
+             border-color .2s ease !important;
+}
+
+/* ---------- 更大的点击区域 ---------- */
+.btn,.act,.navbtn,.big,.item,.opt,.food,.game,.tab,.mode,.link,.thing{
+  min-height:54px;
+}
+.tab,.mode{padding:12px 18px !important;font-size:14px !important;}
+.act{padding:16px 6px !important;font-size:14px !important;}
+.item{min-height:96px;}
+
+a.back,a.home-back{
+  min-height:44px !important;
+  min-width:44px !important;
+  padding:0 16px !important;
+  font-size:15px !important;
+  border-radius:16px !important;
+}
+a.back::after,a.home-back::after{font-size:13px !important;}
+
+.switcher{
+  min-width:44px !important;
+  min-height:44px !important;
+  width:auto !important;
+  height:auto !important;
+  border-radius:14px !important;
+  font-size:19px !important;
+}
+
+.coin{font-size:14.5px !important;padding:8px 13px !important;}
+
+/* ---------- 按下回弹 ---------- */
+.btn:active,.act:active,.navbtn:active,.big:active,.item:active,.opt:active,
+.food:active,.game:active,.tab:active,.mode:active,.link:active,.thing:active,.card:active{
+  transform:scale(.93) !important;
+}
+.btn,.navbtn.main{
+  box-shadow:0 5px 0 rgba(0,0,0,.22), 0 10px 22px rgba(0,0,0,.24) !important;
+}
+.btn:active,.navbtn.main:active{
+  transform:translateY(3px) scale(.99) !important;
+  box-shadow:0 2px 0 rgba(0,0,0,.22) !important;
+}
+
+/* ---------- 卡片：更胖更亮 ---------- */
+.big,.item,.game,.card{
+  border-width:2px !important;
+  background-image:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.05)) !important;
+}
+.big.hot,.card.hot{
+  background-image:linear-gradient(180deg, rgba(255,180,220,.35), rgba(195,169,255,.22)) !important;
+}
+
+/* ---------- 入场弹一弹 ---------- */
+@keyframes mkPopIn{
+  0%{opacity:0;transform:translateY(12px) scale(.9)}
+  70%{opacity:1;transform:translateY(-2px) scale(1.02)}
+  100%{opacity:1;transform:none}
+}
+.trio > *,.list > *{
+  animation:mkPopIn .42s cubic-bezier(.34,1.56,.64,1) both;
+}
+.trio > *:nth-child(2),.list > *:nth-child(2){animation-delay:.05s}
+.trio > *:nth-child(3),.list > *:nth-child(3){animation-delay:.1s}
+.trio > *:nth-child(4),.list > *:nth-child(4){animation-delay:.15s}
+.trio > *:nth-child(5){animation-delay:.2s}
+.trio > *:nth-child(6){animation-delay:.24s}
+.trio > *:nth-child(7){animation-delay:.28s}
+.trio > *:nth-child(8){animation-delay:.32s}
+
+/* ---------- 标题更醒目 ---------- */
+h1,h2,h3{letter-spacing:.01em}
+.sect h2,.sech h2{font-size:14px !important;color:#ffdff2 !important}
+
+/* ---------- 弹窗更圆 ---------- */
+.overlay .sheet,.overlay .box,.dcard{
+  border-radius:30px !important;
+  border-width:2px !important;
+}
+.overlay .btn{padding:16px !important;font-size:15.5px !important}
+
+/* ---------- 提示条 ---------- */
+.toast{
+  border-radius:20px !important;
+  border-width:2px !important;
+  font-size:14px !important;
+  padding:13px 22px !important;
+}
+
+/* ---------- 爱心 / 星光更明显 ---------- */
+.hearts i{font-size:16px}
+.nametag i,.petcard .hd i{font-size:14px}
+
+/* ---------- 输入框 ---------- */
+input,textarea{
+  font-family:inherit;
+  border-radius:16px !important;
+  font-size:15px !important;
+}
+
+/* ===========================================================
+   设备适配层
+   覆盖：iPhone X 375×812 / 13 Pro Max 428×926
+        iPad 竖 768×1024 / 横 1024×768 / 手机横屏
+   原则：手机上不改结构，只收敛间距；平板改成左右分栏。
+   =========================================================== */
+
+/* ---------- 0. 底部安全区：说明行不压 Home 指示条 ---------- */
+body.mk-care .tip,
+body.mk-dress .tip{
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+}
+
+/* ---------- 1. 矮屏（手机横屏 / 小屏机）收掉非必要文案 ---------- */
+@media (max-height: 620px){
+  body.mk-care .tip,
+  body.mk-dress .tip,
+  body.mk-home .sech a{ display:none; }
+  body.mk-care .guide,
+  body.mk-dress .guide{ display:none; }
+}
+
+/* ---------- 2. 大屏手机 / 小平板：主列放宽，入口换列 ---------- */
+@media (min-width: 600px){
+  body.mk-home .wrap,
+  body.mk-play .wrap,
+  body.mk-care .wrap,
+  body.mk-dress .wrap{ max-width: 600px; }
+
+  body.mk-play .list{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  body.mk-home .trio{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+  body.mk-home .trio.mini{ grid-template-columns: repeat(4, minmax(0,1fr)); }
+}
+
+/* ---------- 3. 平板：主列更宽 + 棋盘/篮子限宽 ---------- */
+@media (min-width: 760px){
+  body.mk-home .wrap,
+  body.mk-play .wrap{ max-width: 820px; }
+  body.mk-book .wrap{ max-width: 880px; }
+
+  body.mk-memory .board{
+    width:100%;max-width:620px;margin:0 auto;
+  }
+  body.mk-sort .stage,
+  body.mk-sort .tray{
+    width:100%;max-width:780px;margin-left:auto;margin-right:auto;
+  }
+}
+
+/* ---------- 4. 平板上的喂养 / 装扮：左房间 + 右货架 ---------- */
+@media (min-width: 760px) and (min-height: 560px){
+  body.mk-care .wrap{
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 340px;
+    grid-template-rows: auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "top  top"
+      "room side"
+      "tip  tip";
+    column-gap: 20px;
+    row-gap: 8px;
+  }
+  body.mk-care .top{ grid-area: top; }
+  body.mk-care .room{ grid-area: room; margin-bottom: 0; }
+  body.mk-care .cure{ grid-area: side; align-self: start; margin: 0 0 10px; }
+  body.mk-care .tray{
+    grid-area: side;
+    align-self: center;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 8px;
+  }
+  body.mk-care .tip{ grid-area: tip; }
+
+  body.mk-dress .wrap{
+    max-width: 980px;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 340px;
+    grid-template-rows: auto auto minmax(0,1fr) auto;
+    grid-template-areas:
+      "top  top"
+      "room tabs"
+      "room shelf"
+      "tip  tip";
+    column-gap: 20px;
+    row-gap: 8px;
+  }
+  body.mk-dress .top{ grid-area: top; }
+  body.mk-dress .room{ grid-area: room; margin-bottom: 0; }
+  body.mk-dress .tabs{ grid-area: tabs; }
+  body.mk-dress .grid{
+    grid-area: shelf;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    align-content: start;
+    overflow-y: auto;
+  }
+  body.mk-dress .tip{ grid-area: tip; }
+}
+
+/* ---------- 5. 手机横屏：同样左右分栏，货架收窄 ---------- */
+@media (orientation: landscape) and (max-height: 560px){
+  body.mk-care .wrap,
+  body.mk-dress .wrap{
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 280px;
+    grid-template-rows: auto minmax(0,1fr);
+    column-gap: 14px;
+    grid-template-areas:
+      "top  top"
+      "room side";
+  }
+  body.mk-care .top,
+  body.mk-dress .top{ grid-area: top; }
+  body.mk-care .room,
+  body.mk-dress .room{ grid-area: room; margin-bottom: 0; }
+
+  body.mk-care .tray{
+    grid-area: side;
+    align-self: start;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 5px;
+  }
+  body.mk-dress .tabs{
+    grid-area: side;
+    align-self: start;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+  }
+  body.mk-dress .grid{
+    grid-area: side;
+    align-self: start;
+    margin-top: 46px;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 5px;
+  }
+  body.mk-dress .grid .item{ height: 62px; }
+  body.mk-dress .grid .item .ic{ height: 26px; }
+  body.mk-dress .grid .item .ic svg{ width: 26px; max-height: 26px; }
+}
+
+/* ---------- 6. 高屏手机：首页内容均匀铺满一屏 ---------- */
+@media (min-height:840px){
+  body.mk-home .wrap{ justify-content:space-between; }
+}
+
+/* ---------- 7. 移动端性能：常驻元素不做实时背景模糊 ---------- */
+@media (max-width: 900px){
+  .top,.statusbar,.hud,.toast,.bubble,.guide,.slotbar,.pcard .go{
+    -webkit-backdrop-filter:none !important;
+    backdrop-filter:none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  .trio > *,.list > *,[class*="float"],.hide{ animation:none !important; }
+}
+
+/* ---------- 8. 持续动画元素提升为合成层，避免每帧重绘阴影 ---------- */
+.petbox,.hide{ will-change:transform; }
+
+/* ===========================================================
+   9. 弹窗与 iPhone 适配精修层
+   =========================================================== */
+:root{
+  --mk-modal-shadow:
+    0 26px 64px rgba(0,0,0,.58),
+    inset 0 0 0 1px rgba(255,255,255,.13),
+    inset 0 1px 0 rgba(255,255,255,.16);
+}
+
+/* 遮罩留出刘海/灵动岛与 Home 指示条安全区 */
+.overlay{
+  padding:calc(env(safe-area-inset-top,0px) + 16px) 16px
+           calc(env(safe-area-inset-bottom,0px) + 16px) !important;
+  overscroll-behavior:contain;
+}
+
+/* 弹窗本体：小屏可滚动、不裁切、iOS 顺滑滚动 */
+.overlay .sheet,.overlay .box,.overlay .dcard,.overlay > div{
+  max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px) !important;
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px) !important;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.overlay .sheet,.overlay .box,.overlay .dcard{
+  box-shadow:var(--mk-modal-shadow) !important;
+}
+.overlay .sheet::-webkit-scrollbar,
+.overlay .box::-webkit-scrollbar,
+.overlay .dcard::-webkit-scrollbar,
+.overlay > div::-webkit-scrollbar{display:none}
+
+/* 弹窗文字节奏与按钮立体感 */
+.overlay h2,.overlay h3,.sheet h3,.box h2,.dcard h2{line-height:1.35;letter-spacing:.02em}
+.overlay p,.sheet p,.box p{line-height:1.7}
+.overlay .btn{
+  box-shadow:0 6px 0 rgba(10,6,28,.32),0 12px 24px rgba(0,0,0,.26) !important;
+}
+.overlay .btn:active{
+  transform:translateY(3px) scale(.99) !important;
+  box-shadow:0 2px 0 rgba(10,6,28,.32) !important;
+}
+.overlay .btn.ghost,.overlay .btn.danger{box-shadow:none !important}
+
+/* iPhone 输入框至少 16px，避免聚焦时页面自动放大 */
+input,textarea{font-size:16px !important}
+
+/* 矮屏 iPhone（SE 等）：收紧弹窗内边距，给内容多留空间 */
+@media (max-height:720px){
+  .overlay{
+    padding:calc(env(safe-area-inset-top,0px) + 8px) 12px
+             calc(env(safe-area-inset-bottom,0px) + 8px) !important;
+  }
+  .overlay .sheet,.overlay .box,.overlay .dcard{
+    max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px) !important;
+    max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px) !important;
+    padding-top:16px !important;
+    padding-bottom:16px !important;
+  }
+}
+
+/* 顶部深色玻璃按钮：在亮粉背景上也清晰可读 */
+.snd,.icon-btn{
+  color:#fff8fc !important;
+  background:rgba(24,18,50,.62) !important;
+  border-color:rgba(255,255,255,.24) !important;
+}
+.snd.on{color:var(--cyan) !important}
+.overlay .btn:disabled{opacity:.5;cursor:default;transform:none !important}
+
+/* 全局底部弹窗（提示 / 选萌可）安全区与滚动 */
+.mk-help-card,.mk-pick-card{
+  max-height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 40px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 40px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.mk-help-card::-webkit-scrollbar,.mk-pick-card::-webkit-scrollbar{display:none}
+
+/* ===========================================================
+   10. 整体精致度：边框高光、标题层次、星光徽章
+   =========================================================== */
+.big,.item,.game,.card,.petcard,.dcard,.sheet,.box{
+  border-color:rgba(255,255,255,.2);
+}
+h1,h2,h3{text-shadow:0 2px 14px rgba(10,6,28,.35)}
+.brand h1{
+  background:linear-gradient(135deg,#fff8fc 0%,#ffd6f0 58%,#9be8ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.coin{
+  box-shadow:0 6px 18px rgba(255,209,102,.3),inset 0 1px 0 rgba(255,255,255,.65);
+}
+.btn,.act,.navbtn{
+  text-shadow:0 1px 0 rgba(255,255,255,.16);
+}
