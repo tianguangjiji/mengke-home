@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>萌可之家</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#a9a4cc; --line:rgba(255,255,255,.12);
+    --cyan:#6ff2ff; --violet:#9d86ff; --pink:#ff9bc8; --gold:#ffd166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:
+      radial-gradient(90% 45% at 22% 0%,#2a2058 0%,transparent 62%),
+      radial-gradient(75% 42% at 96% 100%,#123a4d 0%,transparent 58%),
+      #08071a;
+    padding:0;
+  }
+  .wrap{
+    max-width:520px;margin:0 auto;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 10px);
+    height:100%;display:flex;flex-direction:column;
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .wrap::-webkit-scrollbar{display:none}
+
+  /* ---------- 顶部 ---------- */
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 16px) 0 12px}
+  .brand{flex:1;min-width:0}
+  .brand h1{font-size:23px;font-weight:800;letter-spacing:.01em}
+  .brand p{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-top:2px}
+  .coin{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:99px;
+    font-size:13px;font-weight:700;color:#2a2000;font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#ffe9a8,#ffd166);
+  }
+  .snd{
+    flex:none;width:34px;height:34px;border-radius:11px;cursor:pointer;display:grid;place-items:center;
+    color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+  .snd svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .snd.on{color:var(--cyan)}
+
+  /* ---------- 带在身边的萌可 ---------- */
+  .petcard{
+    display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;
+    text-decoration:none;color:inherit;margin-bottom:12px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,rgba(157,134,255,.3),rgba(111,242,255,.16));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 16px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1);
+    transition:transform .15s ease;
+  }
+  .petcard:active{transform:scale(.985)}
+  .petcard::after{
+    content:"";position:absolute;right:-24px;bottom:-30px;width:120px;height:120px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%);
+  }
+  .petcard .art{
+    flex:none;width:96px;height:96px;object-fit:contain;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.5));animation:float 3.4s ease-in-out infinite;
+  }
+  .petcard .tx{flex:1;min-width:0;position:relative;z-index:2}
+  .petcard .k{font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+  .petcard .nm{font-size:19px;font-weight:800;margin:3px 0 5px}
+  .petcard .hd{display:flex;align-items:center;gap:6px;font-size:12px;color:#ffd6e6}
+  .petcard .hd i{font-style:normal;letter-spacing:1px}
+  .petcard .need{font-size:11.5px;color:rgba(255,255,255,.72);margin-top:5px;line-height:1.4}
+  .petcard .go{
+    flex:none;position:relative;z-index:2;font-size:11.5px;font-weight:600;color:#0b0720;
+    padding:7px 12px;border-radius:99px;background:linear-gradient(135deg,#e9deff,#9be9ff);
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* ---------- 四个入口 ---------- */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+  .card{
+    position:relative;display:block;text-decoration:none;color:inherit;min-height:124px;
+    padding:16px 14px;border-radius:22px;overflow:hidden;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .15s ease,background .2s;
+  }
+  .card:active{transform:scale(.965);background:rgba(255,255,255,.1)}
+  .card::after{
+    content:"";position:absolute;right:-26px;top:-26px;width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle,var(--c,rgba(111,242,255,.5)),transparent 68%);opacity:.5;
+  }
+  .card .ico{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:12px;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);
+  }
+  .card .ico svg{width:23px;height:23px;stroke:var(--c,var(--cyan));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card .nm{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .card .ds{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .card.hot{
+    background:linear-gradient(135deg,rgba(111,242,255,.22),rgba(157,134,255,.18));
+    border-color:rgba(111,242,255,.4);
+  }
+
+  .petwrap{position:relative;margin-bottom:12px}
+  .petwrap .petcard{margin-bottom:0}
+  .swap{
+    position:absolute;right:14px;bottom:12px;z-index:3;border:0;border-radius:14px;
+    padding:9px 15px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:800;color:#5b2b5e;
+    background:linear-gradient(135deg,#ffe0f0,#ffb0d8);box-shadow:0 4px 0 rgba(190,90,140,.4);
+  }
+  .swap:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(190,90,140,.4)}
+  /* ---------- 三个并列入口 ---------- */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+  .big{
+    position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:14px 5px 12px;border-radius:20px;text-decoration:none;color:inherit;overflow:hidden;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .15s ease,background .2s;
+  }
+  .big:active{transform:scale(.955);background:rgba(255,255,255,.1)}
+  .big .ico{
+    width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:7px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  }
+  .big .ico svg{width:23px;height:23px;stroke:var(--c,var(--cyan));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .big .ico img{width:42px;height:42px;object-fit:contain}
+  .big .nm{font-size:14px;font-weight:700}
+  .big .ds{font-size:9.5px;color:var(--muted);margin-top:3px;max-width:100%;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .big.hot{background:linear-gradient(135deg,rgba(111,242,255,.22),rgba(157,134,255,.18));border-color:rgba(111,242,255,.4)}
+  .trio.mini{grid-template-columns:repeat(4,1fr);gap:8px}
+  .trio.mini .big{padding:11px 3px 10px;border-radius:18px}
+  .trio.mini .ico{width:38px;height:38px;border-radius:12px;margin-bottom:5px}
+  .trio.mini .ico svg{width:20px;height:20px}
+  .trio.mini .nm{font-size:11.5px}
+
+  .sech{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 8px}
+  .sech h2{font-size:12.5px;font-weight:600;color:#dcd8f5}
+  .sech a{font-size:11px;color:var(--muted);text-decoration:none}
+
+  .bookcard{
+    display:block;padding:12px 14px;border-radius:20px;text-decoration:none;color:inherit;
+    background:linear-gradient(135deg,rgba(157,134,255,.28),rgba(111,242,255,.12));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    transition:transform .16s ease;
+  }
+  .bookcard:active{transform:scale(.985)}
+  .bchead{display:flex;align-items:baseline;justify-content:space-between}
+  .bchead span{font-size:13px;font-weight:700}
+  .bchead em{font-style:normal;font-size:12px;color:var(--cyan);font-variant-numeric:tabular-nums}
+  .bchead .slotmini{
+    font-size:10px;color:#3a2600;padding:2px 7px;border-radius:99px;
+    background:linear-gradient(135deg,#ffe9a8,#ffc247);font-variant-numeric:tabular-nums;
+  }
+  .bcrow{display:flex;align-items:center;gap:10px;margin-top:9px}
+  /* 1:1 跟随图片本身的正方形比例，contain 完整不裁 */
+  .bcthumbs{flex:1;min-width:0;display:flex;align-items:flex-start;gap:6px}
+  .bcthumbs img,.bcthumbs .ph{
+    flex:1 1 0;min-width:0;max-width:64px;
+    aspect-ratio:1/1;height:auto;border-radius:14px;
+  }
+  .bcthumbs img{
+    object-fit:contain;object-position:50% 50%;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  }
+  .bcthumbs .ph{
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 6px,transparent 6px 12px);
+    border:1px dashed rgba(255,255,255,.16);
+    display:grid;place-items:center;color:rgba(255,255,255,.28);font-size:18px;
+  }
+  .bcgo{
+    flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+    color:#0b0720;background:linear-gradient(135deg,#e9deff,#9be9ff);font-weight:800;
+  }
+  .bctrack{height:5px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:9px;overflow:hidden}
+  .bctrack i{display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#ff9bc8,#6ff2ff);transition:width .4s ease}
+
+  /* ---------- 设置 ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:22px;
+    background:rgba(6,5,18,.74);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;transition:opacity .26s,visibility .26s;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+  .sheet{
+    width:100%;max-width:330px;padding:22px 20px 18px;border-radius:24px;
+    background:linear-gradient(165deg,#241f4d,#100e23);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+    transform:translateY(14px) scale(.97);transition:transform .28s cubic-bezier(.2,1.1,.4,1);
+  }
+  .overlay.show .sheet{transform:none}
+  .sheet h3{font-size:16.5px;margin-bottom:14px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13px}
+  .row:last-of-type{border-bottom:0}
+  .row span.sub{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+  .switch{position:relative;display:inline-flex;cursor:pointer}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .switch .knob{width:40px;height:23px;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .22s}
+  .switch .knob::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .22s}
+  .switch input:checked + .knob{background:linear-gradient(135deg,#9d86ff,#6ff2ff)}
+  .switch input:checked + .knob::after{transform:translateX(17px)}
+  .btn{display:block;width:100%;border:0;border-radius:14px;padding:12px;cursor:pointer;
+    font-family:inherit;font-size:14px;font-weight:600;color:#0b0720;
+    background:linear-gradient(135deg,#c0afff,#6ff2ff);margin-top:14px}
+  .btn.ghost{background:rgba(255,255,255,.08);color:var(--ink);margin-top:8px}
+  .btn.danger{background:rgba(255,110,130,.16);color:#ff9aa8;border:1px solid rgba(255,110,130,.3);margin-top:8px}
+
+  /* 缓存模式分段选择 */
+  .seg{display:flex;gap:6px;margin-top:10px;background:rgba(255,255,255,.06);padding:4px;border-radius:14px}
+  .seg button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13px;font-weight:600;padding:9px 0;border-radius:10px;cursor:pointer;transition:.18s}
+  .seg button.on{color:#0b0720;background:linear-gradient(135deg,#c0afff,#6ff2ff);box-shadow:0 4px 12px rgba(111,242,255,.3)}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);
+    transform:translate(-50%,10px);z-index:80;padding:11px 20px;border-radius:14px;
+    font-size:13px;white-space:nowrap;background:rgba(26,22,54,.96);
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  /* ---------- 一屏压缩：默认把大厅收进单屏 ---------- */
+  .top,.petwrap,.trio,.sech,.bookcard{flex:none}
+  .top{padding:calc(env(safe-area-inset-top,0px) + 10px) 0 8px}
+  .brand h1{font-size:21px}
+  .petcard{padding:12px;gap:12px;border-radius:20px;margin-bottom:9px}
+  .petcard .art{width:clamp(72px,9.4vh,96px);height:clamp(72px,9.4vh,96px)}
+  .petcard .k{font-size:9.5px}
+  .petcard .nm{font-size:17px;margin:2px 0 3px}
+  .petcard .hd{font-size:11px}
+  .petcard .need{margin-top:3px;font-size:11px}
+  .swap{padding:7px 12px;font-size:11.5px;border-radius:12px;bottom:10px;right:10px}
+  .petwrap{margin-bottom:9px}
+
+  /* ---------- 多只萌可：可滑动的状态卡 ---------- */
+  .pethead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 6px;min-height:16px}
+  .pethead #petSum{font-size:10.5px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+  .allbtn{
+    border:0;background:transparent;color:rgba(255,255,255,.75);font-family:inherit;
+    font-size:11px;padding:2px 0 2px 10px;cursor:pointer;
+  }
+  .allbtn:active{opacity:.6}
+
+  .pets{
+    display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-bottom:2px;touch-action:pan-x;
+  }
+  .pets::-webkit-scrollbar{display:none}
+
+  /* 大卡片：一屏一张，靠图标和数字说话，几乎不用读字 */
+  .pcard{
+    flex:0 0 100%;scroll-snap-align:center;position:relative;overflow:hidden;
+    display:flex;align-items:center;gap:14px;
+    padding:14px;border-radius:24px;text-decoration:none;color:inherit;
+    min-height:clamp(138px,17vh,170px);
+    background:linear-gradient(135deg,rgba(157,134,255,.32),rgba(111,242,255,.16));
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 16px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .pcard.urgent{
+    background:linear-gradient(135deg,rgba(255,140,170,.34),rgba(157,134,255,.2));
+    border-color:rgba(255,160,190,.42);
+  }
+
+  .pcard .artbox{position:relative;flex:none;display:grid;place-items:center}
+  .pcard .art{
+    width:clamp(96px,12.5vh,122px);height:clamp(96px,12.5vh,122px);
+    object-fit:contain;filter:drop-shadow(0 12px 20px rgba(0,0,0,.5));
+  }
+  .pcard .badge{
+    position:absolute;right:-4px;top:-2px;width:28px;height:28px;border-radius:50%;
+    display:grid;place-items:center;color:#3a0b12;background:#ffd166;
+    box-shadow:0 6px 14px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .pcard .badge svg{width:15px;height:15px}
+  .pcard .badge.bad{background:#ff8fa0}
+  .pcard .badge.night{background:#9d86ff;color:#fff}
+  .pcard .badge.full{background:linear-gradient(135deg,#ffe9a8,#ffc247);color:#3a2600}
+
+  .pcard .tx{flex:1;min-width:0}
+  .pcard .nm{
+    font-size:17px;font-weight:800;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pcard .stat{display:flex;align-items:center;gap:6px;margin-top:9px;color:rgba(255,255,255,.82)}
+  .pcard .stat svg{flex:none;width:15px;height:15px;opacity:.92}
+  .pcard .hearts{font-size:14px;letter-spacing:1.5px;color:#ffb8d6;line-height:1}
+  .pcard .num{font-size:10px;color:rgba(255,255,255,.48);font-variant-numeric:tabular-nums}
+  .pcard .meter{display:flex;gap:4px}
+  .pcard .meter i{width:11px;height:11px;border-radius:3px;background:rgba(255,255,255,.18)}
+  .pcard .meter i.on{background:linear-gradient(180deg,#ffe9a8,#ffb35c);box-shadow:0 0 7px rgba(255,196,102,.55)}
+
+  .pcard .go{
+    flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    color:#0b0720;background:linear-gradient(135deg,#e9deff,#9be9ff);
+    box-shadow:0 6px 14px rgba(0,0,0,.32);
+  }
+  .pcard .go svg{width:18px;height:18px}
+
+  .dots{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:6px}
+  .dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);
+    transition:width .2s ease,background .2s ease}
+  .dots i.on{width:14px;border-radius:99px;background:#ffb8d6}
+
+  .pempty{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:16px;border-radius:20px;text-decoration:none;color:inherit;
+    background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.24);
+    font-size:13px;
+  }
+  .pempty b{font-size:13.5px}
+  .pempty span{font-size:11.5px;color:var(--muted);display:block;margin-top:3px}
+
+  .trio{gap:8px;margin-bottom:9px;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trio.mini{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .big{padding:10px 4px 9px;border-radius:17px}
+  .big .ico{width:clamp(42px,5.6vh,52px);height:clamp(42px,5.6vh,52px);border-radius:13px;margin-bottom:5px}
+  .big .ico svg{width:clamp(20px,2.8vh,24px);height:clamp(20px,2.8vh,24px)}
+  .big .ico img{width:34px;height:34px}
+  .big .nm{font-size:13px}
+  .big .ds{font-size:9px;margin-top:2px}
+
+  .sech{margin:0 2px 6px}
+  .sech h2{font-size:12px}
+  .sech a{font-size:10.5px}
+
+  .trio.mini{gap:7px}
+  .trio.mini .big{padding:8px 3px 7px;border-radius:15px}
+  .trio.mini .ico{width:clamp(31px,4.2vh,38px);height:clamp(31px,4.2vh,38px);border-radius:10px;margin-bottom:4px}
+  .trio.mini .ico svg{width:clamp(16px,2.1vh,20px);height:clamp(16px,2.1vh,20px)}
+  .trio.mini .nm{font-size:10.5px}
+
+  .bookcard{padding:10px 12px;border-radius:18px;margin-bottom:9px}
+  /* 只收圆角，不再覆盖高度：1:1 由 aspect-ratio 决定 */
+  .bcthumbs img,.bcthumbs .ph{border-radius:12px}
+
+  /* 更矮的屏幕（如 iPhone SE）再收一档 */
+  @media (max-height:730px){
+    .brand p{display:none}
+    .petcard .art{width:60px;height:60px}
+    .petcard .need{display:none}
+    .big .ds{display:none}
+  }
+
+  /* ---------- 首屏缓存加载覆盖层 ---------- */
+  .precache{
+    position:fixed;inset:0;z-index:120;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:18px;padding:32px;text-align:center;
+    background:radial-gradient(80% 50% at 50% 16%,#2a2058 0%,transparent 60%),#08071a;
+    transition:opacity .5s ease,visibility .5s ease;
+  }
+  .precache.done{opacity:0;visibility:hidden}
+  .precache .logo{
+    width:96px;height:96px;border-radius:28px;background:linear-gradient(135deg,#9d86ff,#6ff2ff);
+    display:grid;place-items:center;box-shadow:0 18px 40px rgba(0,0,0,.45);
+    animation:float 3.4s ease-in-out infinite;
+  }
+  .precache .logo svg{width:52px;height:52px;fill:#0b0720}
+  .precache h2{font-size:18px;font-weight:800;letter-spacing:.02em}
+  .precache .pct{
+    font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#ffd166,#ff9bc8);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .precache .pcbar{width:min(72vw,300px);height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .precache .pcbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ff9bc8,#6ff2ff);transition:width .25s ease}
+  .precache .tip{font-size:12px;color:var(--muted)}
+  .precache .skip{font-size:12px;color:rgba(255,255,255,.5);text-decoration:underline;cursor:pointer}
+
+  /* ---------- 点击光效 ---------- */
+  .fx-glow{
+    position:absolute;border-radius:50%;pointer-events:none;z-index:6;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(157,134,255,.5) 35%,rgba(111,242,255,.25) 55%,transparent 72%);
+    transform:scale(.15);opacity:1;mix-blend-mode:screen;
+    animation:fxpop .6s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes fxpop{to{transform:scale(1.9);opacity:0}}
+  .fx-pulse{animation:fxpulse .38s ease}
+  @keyframes fxpulse{
+    0%{box-shadow:0 0 0 0 rgba(157,134,255,0);filter:brightness(1)}
+    45%{box-shadow:0 0 28px 6px rgba(157,134,255,.6),inset 0 0 22px rgba(111,242,255,.45);filter:brightness(1.12)}
+    100%{box-shadow:0 0 0 0 rgba(157,134,255,0);filter:brightness(1)}
+  }
+
+  /* 存档管理 */
+  .save-list{display:flex;flex-direction:column;gap:6px}
+  .save-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid transparent;cursor:pointer}
+  .save-row.on{border-color:rgba(157,134,255,.6);background:rgba(157,134,255,.14)}
+  .save-row .nm{font-weight:600;font-size:13.5px}
+  .save-row.on .nm::after{content:' · 当前';color:rgba(255,255,255,.5);font-weight:500}
+  .save-del{font-size:12px;color:#ff9aa8;background:transparent;border:0;cursor:pointer;padding:4px 6px}
+  .save-input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:inherit;font-family:inherit;font-size:13px}
+  .save-input::placeholder{color:rgba(255,255,255,.4)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-home">
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <h1>萌可之家</h1>
+      <p>MY LITTLE HOME</p>
+    </div>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+    <button class="snd on" id="sndBtn" aria-label="声音开关">
+      <svg viewBox="0 0 24 24" id="sndIcon"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a4 4 0 0 1 0 7"/></svg>
+    </button>
+    <button class="snd" id="setBtn" aria-label="设置">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
+    </button>
+  </div>
+
+  <div class="petwrap">
+    <div class="pethead">
+      <span id="petSum">带在身边</span>
+      <button class="allbtn" id="allBtn">+ 带一只 ›</button>
+    </div>
+    <div class="pets" id="pets"></div>
+    <div class="dots" id="dots" hidden></div>
+  </div>
+
+  <div class="trio">
+    <a class="big hot" href="find.html" style="--c:#6ff2ff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      </div>
+      <div class="nm">捕捉</div>
+      <div class="ds" id="findSub">有萌可找你</div>
+    </a>
+
+    <a class="big" href="care.html" style="--c:#ffb56b">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M4 14h16a8 8 0 0 1-16 0z"/><path d="M9 6c0 1.2 1 1.8 1 3M14 6c0 1.2 1 1.8 1 3"/></svg>
+      </div>
+      <div class="nm">喂食</div>
+      <div class="ds" id="feedSub">给它吃点心</div>
+    </a>
+
+    <a class="big" href="dress.html" style="--c:#c39bff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M6 20V10a6 6 0 0 1 12 0v10"/><path d="M4 20h16"/></svg>
+      </div>
+      <div class="nm">装扮</div>
+      <div class="ds">帽子与房间</div>
+    </a>
+  </div>
+
+  <div class="sech">
+    <h2>小游戏 · 赚星光</h2>
+    <a href="play.html">全部 8 个 ›</a>
+  </div>
+
+  <div class="trio mini">
+    <a class="big" href="memory.html" style="--c:#9d86ff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="14" rx="2"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+      </div>
+      <div class="nm">记忆配对</div>
+      <div class="ds">+3/对</div>
+    </a>
+
+    <a class="big" href="sort.html" style="--c:#7cf2c8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5L3 10z"/><path d="M8 10 12 4l4 6"/></svg>
+      </div>
+      <div class="nm">颜色分篮</div>
+      <div class="ds">+2/只</div>
+    </a>
+
+    <a class="big" href="photo.html" style="--c:#ffb3d1">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.3-2h6.8l1.3 2h2.8A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+      </div>
+      <div class="nm">合影</div>
+      <div class="ds">+3/次</div>
+    </a>
+
+    <a class="big" href="catch.html" style="--c:#ffd166">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg>
+      </div>
+      <div class="nm">接星星</div>
+      <div class="ds">+1/3个</div>
+    </a>
+
+    <a class="big" href="hide.html" style="--c:#8fd7ff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8.5 9.5h.01M13.5 9.5h.01M9 14c1.6 1.2 4.4 1.2 6 0"/></svg>
+      </div>
+      <div class="nm">躲猫猫</div>
+      <div class="ds">+2/只</div>
+    </a>
+
+    <a class="big" href="tone.html" style="--c:#c39bff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      </div>
+      <div class="nm">跟我弹</div>
+      <div class="ds">+4/轮</div>
+    </a>
+
+    <a class="big" href="count.html" style="--c:#7cf2c8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M6 4v16M11 4v16"/><path d="M15 7h5M15 12h5M15 17h5"/></svg>
+      </div>
+      <div class="nm">数一数</div>
+      <div class="ds">+2/题</div>
+    </a>
+
+    <a class="big" href="whack.html" style="--c:#ff9bc8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M12 8V4M9.5 4h5"/><path d="M9 14h.01M15 14h.01"/><path d="M10 17c1.2.9 2.8.9 4 0"/></svg>
+      </div>
+      <div class="nm">蹦蹦乐</div>
+      <div class="ds">+1/2只</div>
+    </a>
+  </div>
+
+  <a class="bookcard" href="book.html?adopt=1">
+    <div class="bchead">
+      <span>萌可图鉴</span>
+      <em id="bookStat">0 / 0</em>
+      <b class="slotmini" id="slotMini">0/5</b>
+    </div>
+    <div class="bcrow">
+      <div class="bcthumbs" id="bookThumbs"></div>
+      <span class="bcgo">→</span>
+    </div>
+    <div class="bctrack"><i id="bookBar"></i></div>
+  </a>
+
+</div>
+
+<!-- 设置 -->
+<div class="overlay" id="settings">
+  <div class="sheet">
+    <h3>设置</h3>
+
+    <div class="row">
+      <div>简单模式<span class="sub">捕捉时光点不逃跑</span></div>
+      <label class="switch"><input type="checkbox" id="easyToggle" checked><span class="knob"></span></label>
+    </div>
+
+    <div class="row">
+      <div>声音<span class="sub">点击音效与游戏提示音</span></div>
+      <label class="switch"><input type="checkbox" id="voiceToggle" checked><span class="knob"></span></label>
+    </div>
+
+    <div class="row">
+      <div>背景音乐<span class="sub">轻柔八音盒旋律，进入页面自动播放</span></div>
+      <label class="switch"><input type="checkbox" id="bgmToggle" checked><span class="knob"></span></label>
+    </div>
+
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div>离线缓存<span class="sub" id="cacheSub">平衡：缩略图与界面，约 10MB（推荐）</span></div>
+      <div class="seg" id="cacheSeg">
+        <button type="button" data-mode="off">关闭</button>
+        <button type="button" data-mode="balanced">平衡</button>
+        <button type="button" data-mode="full">完整</button>
+      </div>
+      <button class="btn ghost" id="cacheNow" style="margin-top:2px">立即缓存全部图片</button>
+      <div style="margin-top:6px">
+        <div>存档<span class="sub">固定存档「果果」，进度自动保存与读取</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>进度<span class="sub" id="statTxt">—</span></div>
+    </div>
+
+    <button class="btn ghost" id="closeSet">完成</button>
+    <button class="btn danger" id="resetBtn">清空全部进度</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 首屏缓存加载覆盖层（默认隐藏，仅在设置中开启“离线缓存”时显示） -->
+<div class="precache" id="precache" hidden>
+  <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z"/></svg></div>
+  <h2>正在准备离线资源</h2>
+  <div class="pct" id="pcPct">0%</div>
+  <div class="pcbar"><i id="pcBar"></i></div>
+  <div class="tip" id="pcTip">首次会缓存全部图片，下次离线也能玩</div>
+  <div class="skip" id="pcSkip">稍后再说</div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script src="js/precache.js"></script>
+<script src="js/fx.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var roster = [];
+  var byId = {};
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      roster = (d && d.list) || [];
+      for (var i = 0; i < roster.length; i++) { byId[roster[i].id] = roster[i]; }
+      boot();
+    })
+    .catch(function () { toast('数据加载失败'); });
+
+  function boot() {
+    var h = MK.home();
+
+    if (!h.residents.length) {
+      MK.add('mk001');
+      MK.addResident('mk001');
+      h = MK.home();
+    }
+
+    renderMyPet(h);
+    MK.checkAchievements(roster);
+    dailyGift();
+    MK.syncStars();
+  }
+
+  // 每天第一次进来送 10 星光（用图形奖励，不靠文字）
+  function dailyGift() {
+    var key = 'mkDailyGift';
+    var d = new Date();
+    var today = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    var last = '';
+    try { last = localStorage.getItem(key) || ''; } catch (e) { last = ''; }
+    if (last !== today) {
+      try { localStorage.setItem(key, today); } catch (e) { }
+      MK.addStars(10);
+      setTimeout(function () { MK.reward('star', 10); }, 400);
+    }
+  }
+
+  /* ---------------- 喂食卡上的萌可状态 ---------------- */
+  /* 小图标：先用内置 SVG，等美术出了统一图标直接替换这里 */
+  var IC = {
+    heart: '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="currentColor"/></svg>',
+    bowl: '<svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0z" fill="currentColor"/><path d="M8 8c0-1.6 1-2.6 2.4-2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    cross: '<svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/></svg>',
+    drop: '<svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="currentColor"/></svg>',
+    moon: '<svg viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 7 14A7 7 0 0 1 14 3z" fill="currentColor"/></svg>',
+    star: '<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>'
+  };
+
+  function renderMyPet(h) {
+    var ids = (h.residents || []).slice();
+    var petsEl = document.getElementById('pets');
+    var dotsEl = document.getElementById('dots');
+    var sumEl = document.getElementById('petSum');
+    var allBtn = document.getElementById('allBtn');
+    if (!petsEl) { return; }
+
+    /* 图鉴大卡片：头像 + 进度条，不靠文字说明 */
+    var own = MK.collection();
+    var total = roster.length || 1;
+    var bookStat = document.getElementById('bookStat');
+    if (bookStat) { bookStat.textContent = own.length + ' / ' + roster.length; }
+
+    var bar = document.getElementById('bookBar');
+    if (bar) { bar.style.width = Math.min(100, Math.round(own.length / total * 100)) + '%'; }
+
+    var slotMini = document.getElementById('slotMini');
+    if (slotMini) { slotMini.textContent = (h.residents || []).length + '/' + MK.maxResidents; }
+
+    var thumbs = document.getElementById('bookThumbs');
+    if (thumbs) {
+      var th = '';
+      for (var t = 0; t < 4; t++) {
+        if (t < own.length) {
+          th += '<img src="assets/mengke/' + own[t] + '.png" alt="" loading="lazy">';
+        } else {
+          th += '<span class="ph">?</span>';
+        }
+      }
+      thumbs.innerHTML = th;
+    }
+
+    /* 一只都没有：给一个明确的下一步 */
+    if (!ids.length) {
+      petsEl.innerHTML =
+        '<a class="pempty" href="find.html">' +
+          '<div><b>还没有萌可</b><span>先去捕捉一只，它就住在这里</span></div>' +
+          '<span class="go" style="flex:none;font-size:11px;font-weight:700;color:#0b0720;' +
+            'padding:6px 10px;border-radius:99px;background:linear-gradient(135deg,#e9deff,#9be9ff)">去寻找 →</span>' +
+        '</a>';
+      if (dotsEl) { dotsEl.hidden = true; }
+      if (sumEl) { sumEl.textContent = '带在身边'; }
+      if (allBtn) { allBtn.hidden = false; }
+      return;
+    }
+
+    /* 排序：需要照顾的排前面，同级按亲密度高的靠前 */
+    var RANK = { sick: 0, hungry: 1, dirty: 2, sleepy: 3, sad: 4, happy: 5 };
+    var items = [];
+    for (var i = 0; i < ids.length; i++) {
+      var m = MK.moodOf(ids[i]);
+      items.push({
+        id: ids[i],
+        name: (byId[ids[i]] || {}).name || ids[i],
+        mood: m,
+        bond: MK.bondHearts(ids[i]),
+        eaten: MK.feedDay(ids[i]),
+        full: MK.bondFull(ids[i]),
+        grow: MK.bondCanGrow(ids[i]),
+        rank: RANK[m.key] === undefined ? 4 : RANK[m.key]
+      });
+    }
+    // 先按状态紧急度；都正常时：还能长心的排前面，已挚友的沉底
+    items.sort(function (a, b) {
+      return (a.rank - b.rank) ||
+             (a.full - b.full) ||
+             (b.grow - a.grow) ||
+             (b.bond - a.bond);
+    });
+
+    var needCare = 0;
+    for (var c = 0; c < items.length; c++) { if (items[c].rank <= 4) { needCare++; } }
+
+    var MAXCARD = 20;
+    var show = items.slice(0, MAXCARD);
+    var html = '';
+
+    for (var k = 0; k < show.length; k++) {
+      var it = show[k];
+      var cur = it.bond;
+      var hearts = '';
+      for (var hh = 0; hh < MK.maxBond; hh++) { hearts += hh < cur ? '♥' : '♡'; }
+
+      var pips = '';
+      for (var pp = 0; pp < MK.feedMax; pp++) {
+        pips += '<i class="' + (pp < it.eaten ? 'on' : '') + '"></i>';
+      }
+
+      var isFull = MK.bondFull(it.id);
+
+      /* 状态 = 立绘角上的一枚小图标，不用文字 */
+      var badge = '';
+      if (isFull) { badge = '<span class="badge full">' + IC.star + '</span>'; }
+      else if (it.mood.key === 'sick') { badge = '<span class="badge bad">' + IC.cross + '</span>'; }
+      else if (it.mood.key === 'hungry') { badge = '<span class="badge">' + IC.bowl + '</span>'; }
+      else if (it.mood.key === 'dirty') { badge = '<span class="badge">' + IC.drop + '</span>'; }
+      else if (it.mood.key === 'sleepy') { badge = '<span class="badge night">' + IC.moon + '</span>'; }
+      else if (it.mood.key === 'sad') { badge = '<span class="badge">' + IC.drop + '</span>'; }
+
+      html += '<a class="pcard' + (it.rank <= 1 ? ' urgent' : '') + '" href="care.html?id=' + it.id + '">' +
+                '<div class="artbox">' +
+                  '<img class="art" src="assets/mengke/' + it.id + '.png" alt="" loading="lazy">' +
+                  badge +
+                '</div>' +
+                '<div class="tx">' +
+                  '<div class="nm">' + it.name + '</div>' +
+                  '<div class="stat">' + IC.heart + '<span class="hearts">' + hearts + '</span>' +
+                    '<span class="num">' + it.bond + '/5</span></div>' +
+                  '<div class="stat">' + IC.bowl + '<span class="meter">' + pips + '</span>' +
+                    '<span class="num">' + it.eaten + '/5</span></div>' +
+                '</div>' +
+                '<span class="go">' + IC.arrow + '</span>' +
+              '</a>';
+    }
+
+    petsEl.innerHTML = html;
+
+    /* 汇总：把“喂养”和“亲密”两件事都报出来 */
+    if (sumEl) {
+      if (ids.length === 1) {
+        sumEl.textContent = '带在身边';
+      } else {
+        var growN = 0;
+        var fullN = 0;
+        for (var g = 0; g < items.length; g++) {
+          if (MK.bondCanGrow(items[g].id)) { growN++; }
+          if (MK.bondFull(items[g].id)) { fullN++; }
+        }
+        var bits = ['身边 ' + ids.length + ' 只'];
+        if (needCare) { bits.push(needCare + ' 只需照顾'); }
+        if (growN) { bits.push(growN + ' 可长心'); }
+        if (!needCare && !growN) { bits.push('今天都陪过了'); }
+        if (fullN) { bits.push(fullN + ' 已挚友'); }
+        sumEl.textContent = bits.join(' · ');
+      }
+    }
+    if (allBtn) { allBtn.hidden = false; }
+
+    /* 圆点 */
+    if (dotsEl) {
+      if (show.length > 1) {
+        var dots = '';
+        for (var d = 0; d < show.length; d++) { dots += '<i class="' + (d === 0 ? 'on' : '') + '"></i>'; }
+        dotsEl.innerHTML = dots;
+        dotsEl.hidden = false;
+      } else {
+        dotsEl.hidden = true;
+      }
+    }
+
+    /* 滑动到哪张，就把 current 记成哪只（下次进喂养就是它） */
+    if (!petsEl.__bound) {
+      petsEl.__bound = true;
+      var settle = 0;
+      petsEl.addEventListener('scroll', function () {
+        clearTimeout(settle);
+        settle = setTimeout(function () {
+          var w = petsEl.clientWidth + 10;
+          var i = Math.round(petsEl.scrollLeft / w);
+          var cards = petsEl.querySelectorAll('.pcard');
+          if (!cards.length) { return; }
+          i = Math.max(0, Math.min(cards.length - 1, i));
+          var onId = cards[i].getAttribute('href').replace('care.html?id=', '');
+
+          if (dotsEl && !dotsEl.hidden) {
+            var ds = dotsEl.querySelectorAll('i');
+            for (var q = 0; q < ds.length; q++) { ds[q].classList.toggle('on', q === i); }
+          }
+          if (onId && MK.home().current !== onId) { MK.setCurrent(onId); }
+        }, 120);
+      }, { passive: true });
+    }
+
+    /* 底下两个入口的副标题，跟着“最该照顾的那只”变 */
+    var top = items[0];
+    var feedSub = document.getElementById('feedSub');
+    if (feedSub) {
+      feedSub.textContent = top.rank === 5 ? (top.name + ' 状态很好') : (top.name + ' ' + top.mood.label);
+    }
+    var findSub = document.getElementById('findSub');
+    if (findSub) {
+      findSub.textContent = top.mood.key === 'sick' ? '有萌可来求药' : '有萌可找你';
+    }
+  }
+
+  /* ---------------- 带一只新萌可：统一去图鉴 ---------------- */
+  var allBtn = document.getElementById('allBtn');
+  if (allBtn) {
+    allBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      location.href = 'book.html?adopt=1';
+    });
+  }
+
+  /* ---------------- 声音 / 设置 ---------------- */
+  var voice = true;
+  try { if (localStorage.getItem('mkVoice') === '0') { voice = false; } } catch (e) { }
+
+  var sndBtn = document.getElementById('sndBtn');
+  var sndIcon = document.getElementById('sndIcon');
+
+  function paintSnd() {
+    sndBtn.classList.toggle('on', voice);
+    sndIcon.innerHTML = voice
+      ? '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8.5a4 4 0 0 1 0 7"/>'
+      : '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>';
+    document.getElementById('voiceToggle').checked = voice;
+    document.getElementById('bgmToggle').checked = MK.bgmOn() && voice;
+  }
+  paintSnd();
+  MK.bgmStart();
+
+  sndBtn.addEventListener('click', function () {
+    voice = !voice;
+    try { localStorage.setItem('mkVoice', voice ? '1' : '0'); } catch (e) { }
+    if (!voice && window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) { } }
+    if (voice) { MK.bgmStart(); } else { MK.bgmStop(); }
+    paintSnd();
+  });
+
+  document.getElementById('bgmToggle').addEventListener('change', function () {
+    if (this.checked && !voice) {
+      voice = true;
+      try { localStorage.setItem('mkVoice', '1'); } catch (e) { }
+    }
+    MK.setBgmOn(this.checked);
+    paintSnd();
+  });
+
+  var easy = true;
+  try { if (localStorage.getItem('mkEasy') === '0') { easy = false; } } catch (e) { }
+  var easyToggle = document.getElementById('easyToggle');
+  easyToggle.checked = easy;
+  easyToggle.addEventListener('change', function () {
+    try { localStorage.setItem('mkEasy', easyToggle.checked ? '1' : '0'); } catch (e) { }
+  });
+
+  document.getElementById('voiceToggle').addEventListener('change', function () {
+    voice = this.checked;
+    try { localStorage.setItem('mkVoice', voice ? '1' : '0'); } catch (e) { }
+    if (voice) { MK.bgmStart(); } else { MK.bgmStop(); }
+    paintSnd();
+  });
+
+  // 离线缓存：三档平衡控制（关闭 / 平衡 / 完整）+ 立即全量缓存
+  var cacheSeg = document.getElementById('cacheSeg');
+  var cacheSub = document.getElementById('cacheSub');
+  var cacheNow = document.getElementById('cacheNow');
+  function paintCacheMode() {
+    var m = (window.MKCache && MKCache.mode) ? MKCache.mode() : 'balanced';
+    if (cacheSeg) {
+      var bs = cacheSeg.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].classList.toggle('on', bs[i].getAttribute('data-mode') === m);
+      }
+    }
+    if (cacheSub) {
+      cacheSub.textContent = m === 'off'
+        ? '关闭：不预存，每次联网加载'
+        : m === 'full'
+          ? '完整：全部图片含大图，约 77MB（iOS 可能清缓存，仅 Wi-Fi）'
+          : '平衡：全站秒进，约 12MB（立绘用缩略图）';
+    }
+  }
+  if (cacheSeg && window.MKCache) {
+    paintCacheMode();
+    cacheSeg.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) { return; }
+      var m = b.getAttribute('data-mode');
+      MKCache.setMode(m);
+      paintCacheMode();
+    });
+  }
+  if (cacheNow && window.MKCache) {
+    cacheNow.addEventListener('click', function () { MKCache.precacheAll(); });
+  }
+
+  // 固定存档「果果」：进度自动保存与读取，无需手动新建/切换
+
+
+  var settings = document.getElementById('settings');
+  document.getElementById('setBtn').addEventListener('click', function () {
+    document.getElementById('statTxt').textContent =
+      '已收集 ' + MK.collection().length + ' / ' + roster.length + ' 只 · 星光 ' + MK.stars();
+    settings.classList.add('show');
+  });
+  document.getElementById('closeSet').addEventListener('click', function () {
+    settings.classList.remove('show');
+  });
+  settings.addEventListener('click', function (e) {
+    if (e.target === settings) { settings.classList.remove('show'); }
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    if (!window.confirm('确定清空「' + MK.saveName() + '」存档的全部进度吗？收集、星光、状态、装扮都会重置。')) { return; }
+    MK.resetSave();
+    location.reload();
+  });
+
+  window.addEventListener('pageshow', function () {
+    if (roster.length) {
+      renderMyPet(MK.home());
+      MK.syncStars();
+    }
+  });
+})();
+</script>
+</body>
+</html>
