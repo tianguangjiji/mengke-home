@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>蹦蹦乐</title>
+<style>
+  :root{--ink:#fff6fb;--muted:#d9c4e8;--line:rgba(255,255,255,.2);--gold:#ffd76e}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:radial-gradient(90% 45% at 22% 0%,#2a2058,transparent 62%),
+               radial-gradient(75% 42% at 96% 100%,#123a4d,transparent 58%),#08071a;
+    display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 14px;
+    flex:1;min-height:0;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:16px;font-weight:700}
+  .coin{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:99px;
+    font-size:13px;font-weight:700;color:#4a3000;background:linear-gradient(135deg,#ffe9a8,#ffd166)}
+  .hud{flex:none;display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .hud b{color:var(--ink)}
+
+  #board{
+    flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+    gap:10px;padding:10px;border-radius:26px;
+    background:linear-gradient(180deg,rgba(48,30,72,.9),rgba(16,10,30,.95));
+    border:2px solid rgba(255,255,255,.14);
+  }
+  .hole{
+    position:relative;border-radius:22px;overflow:hidden;cursor:pointer;
+    background:radial-gradient(70% 60% at 50% 100%,rgba(120,90,180,.45),rgba(40,26,66,.9));
+    border:2px solid rgba(255,255,255,.1);
+  }
+  .hole::after{
+    content:"";position:absolute;left:12%;right:12%;bottom:8%;height:16%;border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.45),transparent 72%);
+  }
+  .hole img{
+    position:absolute;left:50%;bottom:14%;width:74%;max-width:96px;
+    transform:translate(-50%,80%) scale(.9);opacity:0;
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1),opacity .16s;
+    filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));
+  }
+  .hole.up img{transform:translate(-50%,0) scale(1);opacity:1}
+  .hole.hit img{transform:translate(-50%,-6%) scale(1.12) rotate(8deg);opacity:.25}
+  .hole.hit{background:radial-gradient(70% 60% at 50% 100%,rgba(255,168,207,.5),rgba(60,30,70,.9))}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);
+    transform:translate(-50%,10px);z-index:80;padding:12px 22px;border-radius:18px;
+    font-size:14px;background:rgba(48,26,72,.96);border:2px solid rgba(255,255,255,.2);
+    opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  .overlay{
+    position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;
+    background:rgba(20,10,34,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;text-align:center;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+  .overlay h2{font-size:22px;margin-bottom:10px}
+  .overlay p{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:18px}
+  .btn{border:0;border-radius:20px;padding:16px 34px;cursor:pointer;font-family:inherit;
+    font-size:16px;font-weight:700;color:#3d1f4f;background:linear-gradient(135deg,#ffd6ec,#c9a8ff);
+    box-shadow:0 6px 0 rgba(0,0,0,.22)}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-whack">
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <h1>蹦蹦乐</h1>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="hud">
+    <div>抓到 <b id="n">0</b> 只</div>
+    <div>剩余 <b id="t">30</b> 秒</div>
+  </div>
+
+  <div id="board"></div>
+</div>
+
+<div class="overlay show" id="ov">
+  <div>
+    <h2 id="ovT">萌可会从洞里冒出来</h2>
+    <p id="ovP">在它缩回去之前点一下，抓得越多星光越多</p>
+    <button class="btn" id="startBtn">开始</button>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var HOLES = 9;
+  var T = MK.tier('whack');
+  var POP = [420, 380, 340][T];
+  var STAY0 = [1150, 1000, 880][T];
+  var ROUND = 30;
+  var board = document.getElementById('board');
+  var nEl = document.getElementById('n');
+  var tEl = document.getElementById('t');
+  var ov = document.getElementById('ov');
+  var ovT = document.getElementById('ovT');
+  var ovP = document.getElementById('ovP');
+  var startBtn = document.getElementById('startBtn');
+
+  var pool = ['mk001'];
+  var holes = [];
+  var caught = 0;
+  var left = ROUND;
+  var running = false;
+  var upTimer = null, tickTimer = null;
+  var active = null;
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var list = (d && d.list) || [];
+      if (list.length) { pool = list.map(function (c) { return c.id; }); }
+    })
+    .catch(function () { });
+
+  function buildBoard() {
+    board.innerHTML = '';
+    holes = [];
+    for (var i = 0; i < HOLES; i++) {
+      var h = document.createElement('div');
+      h.className = 'hole';
+      var img = new Image();
+      img.alt = '';
+      h.appendChild(img);
+      h.addEventListener('pointerdown', onTap);
+      board.appendChild(h);
+      holes.push(h);
+    }
+  }
+
+  function onTap(e) {
+    var hole = e.currentTarget;
+    if (!running || !hole.classList.contains('up') || hole.classList.contains('hit')) { return; }
+
+    hole.classList.add('hit');
+    caught++;
+    nEl.textContent = String(caught);
+    beep(700 + Math.min(600, caught * 20), 0.1);
+
+    setTimeout(function () {
+      hole.classList.remove('up', 'hit');
+    }, 180);
+
+    if (active === hole) { active = null; }
+  }
+
+  function popOne() {
+    if (!running) { return; }
+
+    var idx = Math.floor(Math.random() * HOLES);
+    var hole = holes[idx];
+    if (hole.classList.contains('up')) { return; }
+
+    var img = hole.querySelector('img');
+    var id = pool[Math.floor(Math.random() * pool.length)];
+    img.onerror = (function (src) {
+      return function () { this.onerror = null; this.src = src; };
+    })('assets/mengke/' + id + '.png');
+    img.src = 'assets/mengke/' + id + '.png';
+
+    hole.classList.add('up');
+    active = hole;
+
+    var stay = Math.max(560, STAY0 - caught * 35);
+    setTimeout(function () {
+      if (!hole.classList.contains('hit')) { hole.classList.remove('up'); }
+    }, stay);
+  }
+
+  function start() {
+    ov.classList.remove('show');
+    buildBoard();
+    caught = 0; left = ROUND;
+    nEl.textContent = '0';
+    tEl.textContent = String(ROUND);
+    running = true;
+
+    // 冒头节奏
+    upTimer = setInterval(function () { popOne(); }, POP);
+
+    tickTimer = setInterval(function () {
+      left--;
+      tEl.textContent = String(Math.max(0, left));
+      if (left <= 0) { finish(); }
+    }, 1000);
+  }
+
+  function finish() {
+    running = false;
+    MK.bump('whack');
+    clearInterval(upTimer);
+    clearInterval(tickTimer);
+
+    for (var i = 0; i < holes.length; i++) {
+      holes[i].classList.remove('up', 'hit');
+    }
+
+    var stars = Math.floor(caught / 2);
+    var bonus = caught >= 15 ? 8 : 0;
+    if (stars + bonus > 0) { MK.addStars(stars + bonus); }
+    MK.progress('star30', stars + bonus);
+
+    ovT.textContent = '抓到 ' + caught + ' 只！';
+    ovP.innerHTML = '获得 <b style="color:#ffd76e">+' + (stars + bonus) + '</b> 星光' +
+                    (bonus ? '（含满 15 只奖励 +8）' : '') + '<br>再来一局？';
+    startBtn.textContent = '再来一局';
+    ov.classList.add('show');
+  }
+
+  startBtn.addEventListener('click', function () {
+    MK.syncStars();
+    start();
+  });
+
+  function beep(freq, dur) { MK.sfx('blip', freq, dur); }
+
+  buildBoard();
+  MK.syncStars();
+})();
+</script>
+</body>
+</html>
