@@ -1,0 +1,404 @@
+﻿分组,子类,id,名称,尺寸,批次,状态,文件,备注
+ui,九宫格,panel_main,弹窗主面板,1024x1024,1,todo,assets/ui/panel_main.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,panel_soft,信息条/次级面板,512x512,1,todo,assets/ui/panel_soft.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,card_base,卡片底,512x512,1,todo,assets/ui/card_base.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,card_select,卡片选中态,512x512,1,todo,assets/ui/card_select.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,card_locked,卡片未解锁态,512x512,1,todo,assets/ui/card_locked.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,btn_primary,主按钮底,512x256,1,todo,assets/ui/btn_primary.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,btn_secondary,次按钮底,512x256,1,todo,assets/ui/btn_secondary.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,btn_danger,警示按钮底,512x256,1,todo,assets/ui/btn_danger.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,tip_bubble,对话气泡,512x384,1,todo,assets/ui/tip_bubble.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,topbar,顶部栏底,1024x256,1,todo,assets/ui/topbar.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,tabbar,底部分类栏底,1024x256,1,todo,assets/ui/tabbar.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,九宫格,toast,轻提示底,512x160,1,todo,assets/ui/toast.png,9-patch，四边 80px 不可拉伸；normal/pressed/disabled 三态
+ui,按钮,btn_primary_l,主行动按钮 L,480x160,1,todo,assets/ui/btn_primary_l.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_primary_m,主行动按钮 M,320x128,1,todo,assets/ui/btn_primary_m.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_primary_s,主行动按钮 S,200x96,1,todo,assets/ui/btn_primary_s.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_secondary_l,次按钮按钮 L,480x160,1,todo,assets/ui/btn_secondary_l.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_secondary_m,次按钮按钮 M,320x128,1,todo,assets/ui/btn_secondary_m.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_secondary_s,次按钮按钮 S,200x96,1,todo,assets/ui/btn_secondary_s.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_danger_l,警示按钮 L,480x160,1,todo,assets/ui/btn_danger_l.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_danger_m,警示按钮 M,320x128,1,todo,assets/ui/btn_danger_m.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,按钮,btn_danger_s,警示按钮 S,200x96,1,todo,assets/ui/btn_danger_s.png,底部 4~6px 实心投影；按下投影消失并下移 3px
+ui,图标·导航,ic_lobby,大厅,64x64,1,todo,assets/ui/ic_lobby.png,线性 + 填充两套
+ui,图标·导航,ic_catch,捕捉,64x64,1,todo,assets/ui/ic_catch.png,线性 + 填充两套
+ui,图标·导航,ic_care,喂养,64x64,1,todo,assets/ui/ic_care.png,线性 + 填充两套
+ui,图标·导航,ic_dress,装扮,64x64,1,todo,assets/ui/ic_dress.png,线性 + 填充两套
+ui,图标·导航,ic_book,图鉴,64x64,1,todo,assets/ui/ic_book.png,线性 + 填充两套
+ui,图标·导航,ic_starhouse,星光屋,64x64,1,todo,assets/ui/ic_starhouse.png,线性 + 填充两套
+ui,图标·导航,ic_setting,设置,64x64,1,todo,assets/ui/ic_setting.png,线性 + 填充两套
+ui,图标·导航,ic_back,返回,64x64,1,todo,assets/ui/ic_back.png,线性 + 填充两套
+ui,图标·玩法,ic_search,放大镜,64x64,1,todo,assets/ui/ic_search.png,线性 + 填充两套
+ui,图标·玩法,ic_cake,蛋糕,64x64,1,todo,assets/ui/ic_cake.png,线性 + 填充两套
+ui,图标·玩法,ic_hat,帽子,64x64,1,todo,assets/ui/ic_hat.png,线性 + 填充两套
+ui,图标·玩法,ic_camera,相机,64x64,1,todo,assets/ui/ic_camera.png,线性 + 填充两套
+ui,图标·玩法,ic_puzzle,拼图,64x64,1,todo,assets/ui/ic_puzzle.png,线性 + 填充两套
+ui,图标·玩法,ic_basket,篮子,64x64,1,todo,assets/ui/ic_basket.png,线性 + 填充两套
+ui,图标·玩法,ic_star,星星,64x64,1,todo,assets/ui/ic_star.png,线性 + 填充两套
+ui,图标·玩法,ic_note,音符,64x64,1,todo,assets/ui/ic_note.png,线性 + 填充两套
+ui,图标·玩法,ic_number,数字,64x64,1,todo,assets/ui/ic_number.png,线性 + 填充两套
+ui,图标·玩法,ic_hammer,锤子,64x64,1,todo,assets/ui/ic_hammer.png,线性 + 填充两套
+ui,图标·玩法,ic_card,卡片,64x64,1,todo,assets/ui/ic_card.png,线性 + 填充两套
+ui,图标·玩法,ic_dice,骰子,64x64,1,todo,assets/ui/ic_dice.png,线性 + 填充两套
+ui,图标·状态,ic_heart_full,爱心满,64x64,1,todo,assets/ui/ic_heart_full.png,线性 + 填充两套
+ui,图标·状态,ic_heart_empty,爱心空,64x64,1,todo,assets/ui/ic_heart_empty.png,线性 + 填充两套
+ui,图标·状态,ic_full,饱食,64x64,1,todo,assets/ui/ic_full.png,线性 + 填充两套
+ui,图标·状态,ic_mood,心情,64x64,1,todo,assets/ui/ic_mood.png,线性 + 填充两套
+ui,图标·状态,ic_energy,精力,64x64,1,todo,assets/ui/ic_energy.png,线性 + 填充两套
+ui,图标·状态,ic_sick,生病,64x64,1,todo,assets/ui/ic_sick.png,线性 + 填充两套
+ui,图标·状态,ic_clock,时钟,64x64,1,todo,assets/ui/ic_clock.png,线性 + 填充两套
+ui,图标·状态,ic_lock,锁,64x64,1,todo,assets/ui/ic_lock.png,线性 + 填充两套
+ui,图标·状态,ic_check,勾,64x64,1,todo,assets/ui/ic_check.png,线性 + 填充两套
+ui,图标·状态,ic_exclaim,感叹,64x64,1,todo,assets/ui/ic_exclaim.png,线性 + 填充两套
+ui,图标·状态,ic_question,问号,64x64,1,todo,assets/ui/ic_question.png,线性 + 填充两套
+ui,图标·状态,ic_hourglass,沙漏,64x64,1,todo,assets/ui/ic_hourglass.png,线性 + 填充两套
+ui,图标·状态,ic_fire,火焰,64x64,1,todo,assets/ui/ic_fire.png,线性 + 填充两套
+ui,图标·操作,ic_plus,加,64x64,1,todo,assets/ui/ic_plus.png,线性 + 填充两套
+ui,图标·操作,ic_minus,减,64x64,1,todo,assets/ui/ic_minus.png,线性 + 填充两套
+ui,图标·操作,ic_close,关闭,64x64,1,todo,assets/ui/ic_close.png,线性 + 填充两套
+ui,图标·操作,ic_arrow_left,左箭头,64x64,1,todo,assets/ui/ic_arrow_left.png,线性 + 填充两套
+ui,图标·操作,ic_arrow_right,右箭头,64x64,1,todo,assets/ui/ic_arrow_right.png,线性 + 填充两套
+ui,图标·操作,ic_arrow_up,上箭头,64x64,1,todo,assets/ui/ic_arrow_up.png,线性 + 填充两套
+ui,图标·操作,ic_arrow_down,下箭头,64x64,1,todo,assets/ui/ic_arrow_down.png,线性 + 填充两套
+ui,图标·操作,ic_refresh,刷新,64x64,1,todo,assets/ui/ic_refresh.png,线性 + 填充两套
+ui,图标·操作,ic_volume_on,音量开,64x64,1,todo,assets/ui/ic_volume_on.png,线性 + 填充两套
+ui,图标·操作,ic_volume_off,音量关,64x64,1,todo,assets/ui/ic_volume_off.png,线性 + 填充两套
+ui,图标·操作,ic_share,分享,64x64,1,todo,assets/ui/ic_share.png,线性 + 填充两套
+ui,图标·操作,ic_save,保存,64x64,1,todo,assets/ui/ic_save.png,线性 + 填充两套
+ui,图标·操作,ic_download,下载,64x64,1,todo,assets/ui/ic_download.png,线性 + 填充两套
+ui,图标·操作,ic_edit,编辑,64x64,1,todo,assets/ui/ic_edit.png,线性 + 填充两套
+ui,图标·操作,ic_trash,删除,64x64,1,todo,assets/ui/ic_trash.png,线性 + 填充两套
+ui,图标·操作,ic_search_op,搜索,64x64,1,todo,assets/ui/ic_search_op.png,线性 + 填充两套
+ui,图标·操作,ic_filter,筛选,64x64,1,todo,assets/ui/ic_filter.png,线性 + 填充两套
+ui,图标·操作,ic_sort,排序,64x64,1,todo,assets/ui/ic_sort.png,线性 + 填充两套
+ui,数值徽章,coin_star,星光币,256x256,1,todo,assets/ui/coin_star.png,3/4 视角
+ui,数值徽章,coin_star_small,小号星光币,128x128,1,todo,assets/ui/coin_star_small.png,
+ui,数值徽章,heart_full,爱心满,128x128,1,todo,assets/ui/heart_full.png,
+ui,数值徽章,heart_empty,爱心空,128x128,1,todo,assets/ui/heart_empty.png,
+ui,数值徽章,badge_new,新角标,256x128,1,todo,assets/ui/badge_new.png,
+ui,数值徽章,badge_rare,稀有徽章,256x256,1,todo,assets/ui/badge_rare.png,
+ui,数值徽章,badge_epic,史诗徽章,256x256,1,todo,assets/ui/badge_epic.png,
+ui,数值徽章,medal_1,成就铜,256x256,1,todo,assets/ui/medal_1.png,
+ui,数值徽章,medal_2,成就银,256x256,1,todo,assets/ui/medal_2.png,
+ui,数值徽章,medal_3,成就金,256x256,1,todo,assets/ui/medal_3.png,
+ui,数值徽章,ribbon_corner,丝带角标,256x256,1,todo,assets/ui/ribbon_corner.png,
+ui,数值徽章,progress_track,进度条底,512x64,1,todo,assets/ui/progress_track.png,
+ui,数值徽章,progress_fill,进度条填充,512x64,1,todo,assets/ui/progress_fill.png,
+ui,空状态,empty_book,图鉴空,512x512,1,todo,assets/ui/empty_book.png,
+ui,空状态,empty_shop,商店空,512x512,1,todo,assets/ui/empty_shop.png,
+ui,空状态,empty_photo,无合影,512x512,1,todo,assets/ui/empty_photo.png,
+ui,空状态,empty_net,断网/加载失败,512x512,1,todo,assets/ui/empty_net.png,
+ui,加载,loading_1,加载星光 1,256x256,1,todo,assets/ui/loading_1.png,三帧循环
+ui,加载,loading_2,加载星光 2,256x256,1,todo,assets/ui/loading_2.png,三帧循环
+ui,加载,loading_3,加载星光 3,256x256,1,todo,assets/ui/loading_3.png,三帧循环
+ui,引导,hand_tap,点击手,256x256,1,todo,assets/ui/hand_tap.png,
+ui,引导,hand_drag,拖拽手,256x256,1,todo,assets/ui/hand_drag.png,
+ui,引导,hand_drop,松开手,256x256,1,todo,assets/ui/hand_drop.png,
+ui,引导,ring_pulse,点击涟漪,512x512,1,todo,assets/ui/ring_pulse.png,
+ui,引导,arrow_down,指示箭头下,128x128,1,todo,assets/ui/arrow_down.png,
+ui,引导,arrow_right,指示箭头右,128x128,1,todo,assets/ui/arrow_right.png,
+food,食物,cake,奶油蛋糕,256x256,1,done,assets/food/cake.png,可选 cake-eaten.png 咬痕版
+food,食物,candy,水果糖,256x256,1,done,assets/food/candy.png,可选 candy-eaten.png 咬痕版
+food,食物,ice,冰淇淋,256x256,1,done,assets/food/ice.png,可选 ice-eaten.png 咬痕版
+food,食物,cookie,曲奇,256x256,1,done,assets/food/cookie.png,可选 cookie-eaten.png 咬痕版
+food,食物,berry,莓果,256x256,1,done,assets/food/berry.png,可选 berry-eaten.png 咬痕版
+food,食物,pudding,布丁,256x256,1,done,assets/food/pudding.png,可选 pudding-eaten.png 咬痕版
+food,食物,donut,甜甜圈,256x256,1,done,assets/food/donut.png,可选 donut-eaten.png 咬痕版
+food,食物,lolli,棒棒糖,256x256,1,done,assets/food/lolli.png,可选 lolli-eaten.png 咬痕版
+food,食物,jelly,果冻,256x256,1,done,assets/food/jelly.png,可选 jelly-eaten.png 咬痕版
+food,食物,roll,蛋糕卷,256x256,1,done,assets/food/roll.png,可选 roll-eaten.png 咬痕版
+food,食物,macaron,马卡龙,256x256,1,todo,assets/food/macaron.png,可选 macaron-eaten.png 咬痕版
+food,食物,cupcake,纸杯蛋糕,256x256,1,todo,assets/food/cupcake.png,可选 cupcake-eaten.png 咬痕版
+food,食物,choco,巧克力,256x256,1,todo,assets/food/choco.png,可选 choco-eaten.png 咬痕版
+food,食物,pie,小派,256x256,1,todo,assets/food/pie.png,可选 pie-eaten.png 咬痕版
+food,食物,tart,水果挞,256x256,1,todo,assets/food/tart.png,可选 tart-eaten.png 咬痕版
+food,食物,toast,吐司,256x256,1,todo,assets/food/toast.png,可选 toast-eaten.png 咬痕版
+food,食物,pretzel,蝴蝶脆饼,256x256,2,todo,assets/food/pretzel.png,可选 pretzel-eaten.png 咬痕版
+food,食物,honey,蜂蜜罐,256x256,2,todo,assets/food/honey.png,可选 honey-eaten.png 咬痕版
+food,食物,milk,牛奶瓶,256x256,2,todo,assets/food/milk.png,可选 milk-eaten.png 咬痕版
+food,食物,juice,果汁杯,256x256,2,todo,assets/food/juice.png,可选 juice-eaten.png 咬痕版
+food,食物,riceball,小饭团,256x256,2,todo,assets/food/riceball.png,可选 riceball-eaten.png 咬痕版
+food,食物,noodle,面条碗,256x256,2,todo,assets/food/noodle.png,可选 noodle-eaten.png 咬痕版
+food,食物,egg,荷包蛋,256x256,2,todo,assets/food/egg.png,可选 egg-eaten.png 咬痕版
+food,食物,starfruit,星星果,256x256,2,todo,assets/food/starfruit.png,可选 starfruit-eaten.png 咬痕版
+food,食物,cane,拐杖糖,256x256,2,todo,assets/food/cane.png,可选 cane-eaten.png 咬痕版
+food,食物,waffle,华夫饼,256x256,2,todo,assets/food/waffle.png,可选 waffle-eaten.png 咬痕版
+food,食物,pancake,松饼塔,256x256,2,todo,assets/food/pancake.png,可选 pancake-eaten.png 咬痕版
+food,食物,popcorn,爆米花,256x256,2,todo,assets/food/popcorn.png,可选 popcorn-eaten.png 咬痕版
+food,食物,marshmallow,棉花糖串,256x256,2,todo,assets/food/marshmallow.png,可选 marshmallow-eaten.png 咬痕版
+food,食物,bubbletea,珍珠奶茶,256x256,2,todo,assets/food/bubbletea.png,可选 bubbletea-eaten.png 咬痕版
+food,食物,smoothie,冰沙,256x256,3,todo,assets/food/smoothie.png,可选 smoothie-eaten.png 咬痕版
+food,食物,croissant,可颂,256x256,3,todo,assets/food/croissant.png,可选 croissant-eaten.png 咬痕版
+food,食物,mousse,慕斯杯,256x256,3,todo,assets/food/mousse.png,可选 mousse-eaten.png 咬痕版
+food,食物,sundae,圣代,256x256,3,todo,assets/food/sundae.png,可选 sundae-eaten.png 咬痕版
+food,食物,cheesecake,芝士蛋糕,256x256,3,todo,assets/food/cheesecake.png,可选 cheesecake-eaten.png 咬痕版
+food,食物,cinnamon,肉桂卷,256x256,3,todo,assets/food/cinnamon.png,可选 cinnamon-eaten.png 咬痕版
+food,食物,candyjar,糖果罐,256x256,3,todo,assets/food/candyjar.png,可选 candyjar-eaten.png 咬痕版
+food,食物,watermelon,西瓜块,256x256,3,todo,assets/food/watermelon.png,可选 watermelon-eaten.png 咬痕版
+food,食物,strawberry,草莓,256x256,3,todo,assets/food/strawberry.png,可选 strawberry-eaten.png 咬痕版
+food,食物,grape,葡萄串,256x256,3,todo,assets/food/grape.png,可选 grape-eaten.png 咬痕版
+deco,头饰,crown,小皇冠,256x148,1,done,assets/deco/hat/crown.png,
+deco,头饰,flower,花环,256x148,1,done,assets/deco/hat/flower.png,
+deco,头饰,starclip,星星发卡,256x148,1,done,assets/deco/hat/starclip.png,
+deco,头饰,bunny,兔耳,256x148,1,done,assets/deco/hat/bunny.png,
+deco,头饰,cat,猫耳,256x148,1,done,assets/deco/hat/cat.png,
+deco,头饰,strawhat,草莓帽,256x148,1,done,assets/deco/hat/strawhat.png,
+deco,头饰,ribbon,大蝴蝶结,256x148,1,todo,assets/deco/hat/ribbon.png,
+deco,头饰,mushroom,蘑菇帽,256x148,1,todo,assets/deco/hat/mushroom.png,
+deco,头饰,magic,魔法尖帽,256x148,3,todo,assets/deco/hat/magic.png,
+deco,头饰,halo,天使光环,256x148,3,todo,assets/deco/hat/halo.png,
+deco,头饰,beanie,毛线帽,256x148,3,todo,assets/deco/hat/beanie.png,
+deco,头饰,bear,熊耳,256x148,3,todo,assets/deco/hat/bear.png,
+deco,头饰,sunflower,向日葵,256x148,3,todo,assets/deco/hat/sunflower.png,
+deco,头饰,tiara,宝石冠,256x148,3,todo,assets/deco/hat/tiara.png,
+deco,头饰,leaf,叶子帽,256x148,3,todo,assets/deco/hat/leaf.png,
+deco,头饰,cloud,云朵帽,256x148,3,todo,assets/deco/hat/cloud.png,
+deco,眼镜,round,圆框,256x108,2,done,assets/deco/glass/round.png,
+deco,眼镜,heart,心形,256x108,2,done,assets/deco/glass/heart.png,
+deco,眼镜,star,星星,256x108,2,done,assets/deco/glass/star.png,
+deco,眼镜,sun,太阳镜,256x108,2,done,assets/deco/glass/sun.png,
+deco,眼镜,mono,单片镜,256x108,2,done,assets/deco/glass/mono.png,
+deco,眼镜,flower,花朵框,256x108,3,todo,assets/deco/glass/flower.png,
+deco,眼镜,cateye,猫眼,256x108,3,todo,assets/deco/glass/cateye.png,
+deco,眼镜,sleep,眼罩,256x108,3,todo,assets/deco/glass/sleep.png,
+deco,眼镜,goggles,泳镜,256x108,3,todo,assets/deco/glass/goggles.png,
+deco,眼镜,vr,小屏幕镜,256x108,3,todo,assets/deco/glass/vr.png,
+deco,颈饰,bow,蝴蝶结,256x120,2,done,assets/deco/scarf/bow.png,
+deco,颈饰,scarf,围巾,256x120,2,done,assets/deco/scarf/scarf.png,
+deco,颈饰,tie,领结,256x120,2,done,assets/deco/scarf/tie.png,
+deco,颈饰,pearl,珍珠链,256x120,2,done,assets/deco/scarf/pearl.png,
+deco,颈饰,cape,小斗篷,256x120,2,done,assets/deco/scarf/cape.png,
+deco,颈饰,bell,铃铛圈,256x120,2,todo,assets/deco/scarf/bell.png,
+deco,颈饰,flowerring,花项圈,256x120,3,todo,assets/deco/scarf/flowerring.png,
+deco,颈饰,starchain,星星链,256x120,3,todo,assets/deco/scarf/starchain.png,
+deco,颈饰,bandana,三角巾,256x120,3,todo,assets/deco/scarf/bandana.png,
+deco,颈饰,pendant,心形坠,256x120,3,todo,assets/deco/scarf/pendant.png,
+deco,颈饰,ribbontail,长飘带,256x120,3,todo,assets/deco/scarf/ribbontail.png,
+deco,颈饰,medal,奖牌,256x120,3,todo,assets/deco/scarf/medal.png,
+deco,手持,wand,星星棒,192x192,4,todo,assets/deco/hand/wand.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,balloon,气球,192x192,4,todo,assets/deco/hand/balloon.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,biglolli,大糖果,192x192,4,todo,assets/deco/hand/biglolli.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,flowerpot,小花盆,192x192,4,todo,assets/deco/hand/flowerpot.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,umbrella,小伞,192x192,4,todo,assets/deco/hand/umbrella.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,plush,玩偶,192x192,4,todo,assets/deco/hand/plush.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,book,小书,192x192,4,todo,assets/deco/hand/book.png,需先在 mkcore.js 增加 hand 槽位
+deco,手持,lantern,小灯笼,192x192,4,todo,assets/deco/hand/lantern.png,需先在 mkcore.js 增加 hand 槽位
+deco,立绘背景,star,星光,512x512,2,todo,assets/deco/bg/star.png,
+deco,立绘背景,rainbow,彩虹,512x512,2,todo,assets/deco/bg/rainbow.png,
+deco,立绘背景,moon,月夜,512x512,2,todo,assets/deco/bg/moon.png,
+deco,立绘背景,bubble,泡泡,512x512,2,todo,assets/deco/bg/bubble.png,
+deco,立绘背景,sakura,樱花,512x512,2,todo,assets/deco/bg/sakura.png,
+deco,立绘背景,stripe,糖果条纹,512x512,2,todo,assets/deco/bg/stripe.png,
+deco,立绘背景,cloud,云朵,512x512,3,todo,assets/deco/bg/cloud.png,
+deco,立绘背景,forest,森林微光,512x512,3,todo,assets/deco/bg/forest.png,
+deco,立绘背景,heartrain,爱心雨,512x512,3,todo,assets/deco/bg/heartrain.png,
+deco,立绘背景,aurora,极光,512x512,3,todo,assets/deco/bg/aurora.png,
+deco,立绘背景,undersea,水下,512x512,3,todo,assets/deco/bg/undersea.png,
+deco,立绘背景,firework,烟花,512x512,3,todo,assets/deco/bg/firework.png,
+stage,房间场景,starry,星空夜,1080x1440,1,todo,assets/stage/starry.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,sakura,樱花庭院,1080x1440,1,todo,assets/stage/sakura.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,sweet,甜点屋,1080x1440,1,todo,assets/stage/sweet.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,undersea,海底世界,1080x1440,2,todo,assets/stage/undersea.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,gala,星光舞台,1080x1440,2,todo,assets/stage/gala.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,cloud,云端小岛,1080x1440,2,todo,assets/stage/cloud.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,candy,糖果工厂,1080x1440,3,todo,assets/stage/candy.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,forest,萤火森林,1080x1440,3,todo,assets/stage/forest.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,bedroom,小卧室,1080x1440,3,todo,assets/stage/bedroom.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,garden,秘密花园,1080x1440,3,todo,assets/stage/garden.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,snow,雪夜小屋,1080x1440,3,todo,assets/stage/snow.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+stage,房间场景,space,外太空,1080x1440,3,todo,assets/stage/space.png,中央下方留 60%×45% 空白站区，整体压暗 15~25%
+deco,摆件,bed,小床,256x256,4,todo,assets/deco/room/bed.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,rug,圆地毯,256x256,4,todo,assets/deco/room/rug.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,sofa,豆袋沙发,256x256,4,todo,assets/deco/room/sofa.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,table,小圆桌,256x256,4,todo,assets/deco/room/table.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,toybox,玩具箱,256x256,4,todo,assets/deco/room/toybox.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,mirror,圆镜,256x256,4,todo,assets/deco/room/mirror.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,lamp,星星灯,256x256,4,todo,assets/deco/room/lamp.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,shelf,小书架,256x256,4,todo,assets/deco/room/shelf.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,plant,盆栽,256x256,4,todo,assets/deco/room/plant.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,window,窗框,256x256,4,todo,assets/deco/room/window.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,poster,墙上海报,256x256,4,todo,assets/deco/room/poster.png,建议 512；需先在代码增加 room 槽位
+deco,摆件,garland,彩旗串,256x256,4,todo,assets/deco/room/garland.png,建议 512；需先在代码增加 room 槽位
+fx,序列帧,fx_sparkle,星光闪烁,3072x512,3,todo,assets/fx/fx_sparkle.png,横向条带：6 帧 × 512
+fx,序列帧,fx_heartpop,爱心爆散,3072x512,3,todo,assets/fx/fx_heartpop.png,横向条带：6 帧 × 512
+fx,序列帧,fx_confetti,全收集撒花,4096x512,3,todo,assets/fx/fx_confetti.png,横向条带：8 帧 × 512
+fx,序列帧,fx_dust,落地小烟,2560x512,3,todo,assets/fx/fx_dust.png,横向条带：5 帧 × 512
+fx,序列帧,fx_magic,召唤法阵,4096x512,3,todo,assets/fx/fx_magic.png,横向条带：8 帧 × 512
+fx,序列帧,fx_bubble,泡泡破,2560x512,3,todo,assets/fx/fx_bubble.png,横向条带：5 帧 × 512
+fx,序列帧,fx_crumbs,咀嚼碎屑,3072x512,3,todo,assets/fx/fx_crumbs.png,横向条带：6 帧 × 512
+fx,序列帧,fx_sick,生病符号,2048x512,3,todo,assets/fx/fx_sick.png,横向条带：4 帧 × 512
+fx,序列帧,fx_levelup,升级光柱,4096x512,3,todo,assets/fx/fx_levelup.png,横向条带：8 帧 × 512
+fx,序列帧,fx_scan,捕捉扫描圈,3072x512,3,todo,assets/fx/fx_scan.png,横向条带：6 帧 × 512
+fx,序列帧,fx_starfall,星星雨,4096x512,3,todo,assets/fx/fx_starfall.png,横向条带：8 帧 × 512
+fx,序列帧,fx_poof,点击消失烟团,3072x512,3,todo,assets/fx/fx_poof.png,横向条带：6 帧 × 512
+fx,序列帧,fx_ring,涟漪扩散,2560x512,3,todo,assets/fx/fx_ring.png,横向条带：5 帧 × 512
+fx,序列帧,fx_heal,治愈光点,3072x512,3,todo,assets/fx/fx_heal.png,横向条带：6 帧 × 512
+fx,环境循环,loop_star,背景漂浮星点,512x512,3,todo,assets/fx/loop_star.png,单张平铺，CSS animation
+fx,环境循环,loop_sakura,樱花飘落,512x512,3,todo,assets/fx/loop_sakura.png,单张平铺，CSS animation
+fx,环境循环,loop_bubble,气泡上浮,512x512,3,todo,assets/fx/loop_bubble.png,单张平铺，CSS animation
+fx,环境循环,loop_glow,柔光斑,512x512,3,todo,assets/fx/loop_glow.png,单张平铺，CSS animation
+fx,环境循环,loop_cloud,云横移,512x512,3,todo,assets/fx/loop_cloud.png,单张平铺，CSS animation
+audio,音频·bgm,bgm_lobby,大厅 BGM,—,4,todo,assets/audio/bgm_lobby.ogg,OGG 优先 + MP3 兜底，≤120KB，-18LUFS
+audio,音频·bgm,bgm_minigame,小游戏 BGM,—,4,todo,assets/audio/bgm_minigame.ogg,OGG 优先 + MP3 兜底，≤120KB，-18LUFS
+audio,音频·bgm,bgm_care,喂养 BGM,—,4,todo,assets/audio/bgm_care.ogg,OGG 优先 + MP3 兜底，≤120KB，-18LUFS
+audio,音频·bgm,bgm_night,夜间 BGM,—,4,todo,assets/audio/bgm_night.ogg,OGG 优先 + MP3 兜底，≤120KB，-18LUFS
+audio,音频·ui,ui_click,点击,—,4,todo,assets/audio/ui_click.ogg,≤120KB
+audio,音频·ui,ui_back,返回,—,4,todo,assets/audio/ui_back.ogg,≤120KB
+audio,音频·ui,ui_open,开启,—,4,todo,assets/audio/ui_open.ogg,≤120KB
+audio,音频·ui,ui_close,关闭,—,4,todo,assets/audio/ui_close.ogg,≤120KB
+audio,音频·ui,ui_error,报错,—,4,todo,assets/audio/ui_error.ogg,≤120KB
+audio,音频·ui,ui_success,成功,—,4,todo,assets/audio/ui_success.ogg,≤120KB
+audio,音频·ui,ui_flip,翻牌,—,4,todo,assets/audio/ui_flip.ogg,≤120KB
+audio,音频·ui,ui_drag,拖起,—,4,todo,assets/audio/ui_drag.ogg,≤120KB
+audio,音频·ui,ui_drop,放下,—,4,todo,assets/audio/ui_drop.ogg,≤120KB
+audio,音频·ui,ui_toast,轻提示,—,4,todo,assets/audio/ui_toast.ogg,≤120KB
+audio,音频·play,sfx_eat,吃东西,—,4,todo,assets/audio/sfx_eat.ogg,≤120KB
+audio,音频·play,sfx_full,吃饱,—,4,todo,assets/audio/sfx_full.ogg,≤120KB
+audio,音频·play,sfx_match_ok,配对成功,—,4,todo,assets/audio/sfx_match_ok.ogg,≤120KB
+audio,音频·play,sfx_match_bad,配对失败,—,4,todo,assets/audio/sfx_match_bad.ogg,≤120KB
+audio,音频·play,sfx_sort_ok,分篮正确,—,4,todo,assets/audio/sfx_sort_ok.ogg,≤120KB
+audio,音频·play,sfx_sort_bad,分篮错误,—,4,todo,assets/audio/sfx_sort_bad.ogg,≤120KB
+audio,音频·play,sfx_shutter,快门,—,4,todo,assets/audio/sfx_shutter.ogg,≤120KB
+audio,音频·play,sfx_catch,接住,—,4,todo,assets/audio/sfx_catch.ogg,≤120KB
+audio,音频·play,sfx_bubble,泡泡破,—,4,todo,assets/audio/sfx_bubble.ogg,≤120KB
+audio,音频·play,sfx_knock,敲击,—,4,todo,assets/audio/sfx_knock.ogg,≤120KB
+audio,音频·play,sfx_note_1,音阶1,—,4,todo,assets/audio/sfx_note_1.ogg,≤120KB
+audio,音频·play,sfx_note_2,音阶2,—,4,todo,assets/audio/sfx_note_2.ogg,≤120KB
+audio,音频·emo,emo_happy,开心,—,4,todo,assets/audio/emo_happy.ogg,≤120KB
+audio,音频·emo,emo_sleepy,困,—,4,todo,assets/audio/emo_sleepy.ogg,≤120KB
+audio,音频·emo,emo_hungry,饿,—,4,todo,assets/audio/emo_hungry.ogg,≤120KB
+audio,音频·emo,emo_sick,生病,—,4,todo,assets/audio/emo_sick.ogg,≤120KB
+audio,音频·emo,emo_heal,治愈,—,4,todo,assets/audio/emo_heal.ogg,≤120KB
+audio,音频·emo,emo_surprise,惊喜,—,4,todo,assets/audio/emo_surprise.ogg,≤120KB
+audio,音频·emo,emo_new,新收集,—,4,todo,assets/audio/emo_new.ogg,≤120KB
+audio,音频·emo,emo_levelup,升级,—,4,todo,assets/audio/emo_levelup.ogg,≤120KB
+audio,音频·emo,emo_call,呼唤,—,4,todo,assets/audio/emo_call.ogg,≤120KB
+audio,音频·emo,emo_reward,奖励结算,—,4,todo,assets/audio/emo_reward.ogg,≤120KB
+char,角色,mk001,爱心萌可,800x800,0,done,assets/mengke/mk001.png,实际 800×800，文档目标 1024×1024
+char,角色,mk002,正正萌可,800x800,0,done,assets/mengke/mk002.png,实际 800×800，文档目标 1024×1024
+char,角色,mk003,勇气萌可,800x800,0,done,assets/mengke/mk003.png,实际 800×800，文档目标 1024×1024
+char,角色,mk004,盼盼萌可,800x800,0,done,assets/mengke/mk004.png,实际 800×800，文档目标 1024×1024
+char,角色,mk005,唱唱萌可,800x800,0,done,assets/mengke/mk005.png,实际 800×800，文档目标 1024×1024
+char,角色,mk006,幸福萌可,800x800,0,done,assets/mengke/mk006.png,实际 800×800，文档目标 1024×1024
+char,角色,mk007,淘气萌可,800x800,0,done,assets/mengke/mk007.png,实际 800×800，文档目标 1024×1024
+char,角色,mk008,娇娇萌可,800x800,0,done,assets/mengke/mk008.png,实际 800×800，文档目标 1024×1024
+char,角色,mk009,害羞萌可,800x800,0,done,assets/mengke/mk009.png,实际 800×800，文档目标 1024×1024
+char,角色,mk010,赛赛萌可,800x800,0,done,assets/mengke/mk010.png,实际 800×800，文档目标 1024×1024
+char,角色,mk011,迷糊萌可,800x800,0,done,assets/mengke/mk011.png,实际 800×800，文档目标 1024×1024
+char,角色,mk012,幻幻萌可,800x800,0,done,assets/mengke/mk012.png,实际 800×800，文档目标 1024×1024
+char,角色,mk013,泪泪萌可,800x800,0,done,assets/mengke/mk013.png,实际 800×800，文档目标 1024×1024
+char,角色,mk014,厌厌萌可,800x800,0,done,assets/mengke/mk014.png,实际 800×800，文档目标 1024×1024
+char,角色,mk015,仿仿萌可,800x800,0,done,assets/mengke/mk015.png,实际 800×800，文档目标 1024×1024
+char,角色,mk016,美美萌可,800x800,0,done,assets/mengke/mk016.png,实际 800×800，文档目标 1024×1024
+char,角色,mk017,怕怕萌可,800x800,0,done,assets/mengke/mk017.png,实际 800×800，文档目标 1024×1024
+char,角色,mk018,妒妒萌可,800x800,0,done,assets/mengke/mk018.png,实际 800×800，文档目标 1024×1024
+char,角色,mk019,乖乖萌可,800x800,0,done,assets/mengke/mk019.png,实际 800×800，文档目标 1024×1024
+char,角色,mk020,八卦萌可,800x800,0,done,assets/mengke/mk020.png,实际 800×800，文档目标 1024×1024
+char,角色,mk021,贪贪萌可,800x800,0,done,assets/mengke/mk021.png,实际 800×800，文档目标 1024×1024
+char,角色,mk022,怒怒萌可,800x800,0,done,assets/mengke/mk022.png,实际 800×800，文档目标 1024×1024
+char,角色,mk023,否否萌可,800x800,0,done,assets/mengke/mk023.png,实际 800×800，文档目标 1024×1024
+char,角色,mk024,恋恋萌可,800x800,0,done,assets/mengke/mk024.png,实际 800×800，文档目标 1024×1024
+char,角色,mk025,闹闹萌可,800x800,0,done,assets/mengke/mk025.png,实际 800×800，文档目标 1024×1024
+char,角色,mk026,冷冷萌可,800x800,0,done,assets/mengke/mk026.png,实际 800×800，文档目标 1024×1024
+char,角色,mk027,画画萌可,800x800,0,done,assets/mengke/mk027.png,实际 800×800，文档目标 1024×1024
+char,角色,mk028,重重萌可,800x800,0,done,assets/mengke/mk028.png,实际 800×800，文档目标 1024×1024
+char,角色,mk029,倒倒萌可,800x800,0,done,assets/mengke/mk029.png,实际 800×800，文档目标 1024×1024
+char,角色,mk030,速速萌可,800x800,0,done,assets/mengke/mk030.png,实际 800×800，文档目标 1024×1024
+char,角色,mk031,宝宝萌可,800x800,0,done,assets/mengke/mk031.png,实际 800×800，文档目标 1024×1024
+char,角色,mk032,睡睡萌可,800x800,0,done,assets/mengke/mk032.png,实际 800×800，文档目标 1024×1024
+char,角色,mk033,黏黏萌可,800x800,0,done,assets/mengke/mk033.png,实际 800×800，文档目标 1024×1024
+char,角色,mk034,好奇萌可,800x800,0,done,assets/mengke/mk034.png,实际 800×800，文档目标 1024×1024
+char,角色,mk035,玩具萌可,800x800,0,done,assets/mengke/mk035.png,实际 800×800，文档目标 1024×1024
+char,角色,mk036,变身萌可,800x800,0,done,assets/mengke/mk036.png,实际 800×800，文档目标 1024×1024
+char,角色,mk037,花花萌可,800x800,0,done,assets/mengke/mk037.png,实际 800×800，文档目标 1024×1024
+char,角色,mk038,玩玩萌可,800x800,0,done,assets/mengke/mk038.png,实际 800×800，文档目标 1024×1024
+char,角色,mk039,乐乐萌可,800x800,0,done,assets/mengke/mk039.png,实际 800×800，文档目标 1024×1024
+char,角色,mk040,叹气萌可,800x800,0,done,assets/mengke/mk040.png,实际 800×800，文档目标 1024×1024
+char,角色,mk041,聪明萌可,800x800,0,done,assets/mengke/mk041.png,实际 800×800，文档目标 1024×1024
+char,角色,mk042,冰冰萌可,800x800,0,done,assets/mengke/mk042.png,实际 800×800，文档目标 1024×1024
+char,角色,mk043,电电萌可,800x800,0,done,assets/mengke/mk043.png,实际 800×800，文档目标 1024×1024
+char,角色,mk044,孤独萌可,800x800,0,done,assets/mengke/mk044.png,实际 800×800，文档目标 1024×1024
+char,角色,mk045,妖妖萌可,800x800,0,done,assets/mengke/mk045.png,实际 800×800，文档目标 1024×1024
+char,角色,mk046,笑笑萌可,800x800,0,done,assets/mengke/mk046.png,实际 800×800，文档目标 1024×1024
+char,角色,mk047,信信萌可,800x800,0,done,assets/mengke/mk047.png,实际 800×800，文档目标 1024×1024
+char,角色,mk048,赞赞萌可,800x800,0,done,assets/mengke/mk048.png,实际 800×800，文档目标 1024×1024
+char,角色,mk049,嘻嘻萌可,800x800,0,done,assets/mengke/mk049.png,实际 800×800，文档目标 1024×1024
+char,角色,mk050,弱弱萌可,800x800,0,done,assets/mengke/mk050.png,实际 800×800，文档目标 1024×1024
+char,角色,mk051,愿望萌可,800x800,0,done,assets/mengke/mk051.png,实际 800×800，文档目标 1024×1024
+char,角色,mk052,安慰萌可,800x800,0,done,assets/mengke/mk052.png,实际 800×800，文档目标 1024×1024
+char,角色,mk053,躲躲萌可,800x800,0,done,assets/mengke/mk053.png,实际 800×800，文档目标 1024×1024
+char,角色,mk054,净净萌可,800x800,0,done,assets/mengke/mk054.png,实际 800×800，文档目标 1024×1024
+char,角色,mk055,美味萌可,800x800,0,done,assets/mengke/mk055.png,实际 800×800，文档目标 1024×1024
+char,角色,mk056,暖暖萌可,800x800,0,done,assets/mengke/mk056.png,实际 800×800，文档目标 1024×1024
+char,角色,mk057,笔记萌可,800x800,0,done,assets/mengke/mk057.png,实际 800×800，文档目标 1024×1024
+char,角色,mk058,公主萌可,800x800,0,done,assets/mengke/mk058.png,实际 800×800，文档目标 1024×1024
+char,角色,mk059,双双萌可,800x800,0,done,assets/mengke/mk059.png,实际 800×800，文档目标 1024×1024
+char,角色,mk060,分享萌可,800x800,0,done,assets/mengke/mk060.png,实际 800×800，文档目标 1024×1024
+char,角色,mk061,雕刻萌可,800x800,0,done,assets/mengke/mk061.png,实际 800×800，文档目标 1024×1024
+char,角色,mk062,芭蕾萌可,800x800,0,done,assets/mengke/mk062.png,实际 800×800，文档目标 1024×1024
+char,角色,mk063,神奇萌可,800x800,0,done,assets/mengke/mk063.png,实际 800×800，文档目标 1024×1024
+char,角色,mk064,奉献萌可,800x800,0,done,assets/mengke/mk064.png,实际 800×800，文档目标 1024×1024
+char,角色,mk065,热情萌可,800x800,0,done,assets/mengke/mk065.png,实际 800×800，文档目标 1024×1024
+char,角色,mk066,诚实萌可,800x800,0,done,assets/mengke/mk066.png,实际 800×800，文档目标 1024×1024
+char,角色,mk067,好好萌可,800x800,0,done,assets/mengke/mk067.png,实际 800×800，文档目标 1024×1024
+char,角色,mk068,快快萌可,800x800,0,done,assets/mengke/mk068.png,实际 800×800，文档目标 1024×1024
+char,角色,mk069,吞吞萌可,800x800,0,done,assets/mengke/mk069.png,实际 800×800，文档目标 1024×1024
+char,角色,mk070,灭火萌可,800x800,0,done,assets/mengke/mk070.png,实际 800×800，文档目标 1024×1024
+char,角色,mk071,医生萌可,800x800,0,done,assets/mengke/mk071.png,实际 800×800，文档目标 1024×1024
+char,角色,mk072,加油萌可,800x800,0,done,assets/mengke/mk072.png,实际 800×800，文档目标 1024×1024
+char,角色,mk073,修理萌可,800x800,0,done,assets/mengke/mk073.png,实际 800×800，文档目标 1024×1024
+char,角色,mk074,发明萌可,800x800,0,done,assets/mengke/mk074.png,实际 800×800，文档目标 1024×1024
+char,角色,mk075,时尚萌可,800x800,0,done,assets/mengke/mk075.png,实际 800×800，文档目标 1024×1024
+char,角色,mk076,警察萌可,800x800,0,done,assets/mengke/mk076.png,实际 800×800，文档目标 1024×1024
+char,角色,mk077,人鱼萌可,800x800,0,done,assets/mengke/mk077.png,实际 800×800，文档目标 1024×1024
+char,角色,mk078,派对萌可,800x800,0,done,assets/mengke/mk078.png,实际 800×800，文档目标 1024×1024
+char,角色,mk079,美发萌可,800x800,0,done,assets/mengke/mk079.png,实际 800×800，文档目标 1024×1024
+char,角色,mk080,气气萌可,800x800,0,done,assets/mengke/mk080.png,实际 800×800，文档目标 1024×1024
+char,角色,mk081,歌声萌可,800x800,0,done,assets/mengke/mk081.png,实际 800×800，文档目标 1024×1024
+char,角色,mk082,滑冰萌可,800x800,0,done,assets/mengke/mk082.png,实际 800×800，文档目标 1024×1024
+char,角色,mk083,幸运萌可,800x800,0,done,assets/mengke/mk083.png,实际 800×800，文档目标 1024×1024
+char,角色,shan,闪闪萌可,800x800,0,done,assets/mengke/shan.png,实际 800×800，文档目标 1024×1024
+char,角色,mian,绵绵萌可,800x800,0,done,assets/mengke/mian.png,实际 800×800，文档目标 1024×1024
+char,角色,ruan,软软萌可,800x800,0,done,assets/mengke/ruan.png,实际 800×800，文档目标 1024×1024
+char,角色,mk084,酥皮萌可,800x800,0,done,assets/mengke/mk084.png,实际 800×800，文档目标 1024×1024
+char,角色,mk085,夹心萌可,800x800,0,done,assets/mengke/mk085.png,实际 800×800，文档目标 1024×1024
+char,角色,mk086,泡泡萌可,800x800,0,done,assets/mengke/mk086.png,实际 800×800，文档目标 1024×1024
+char,角色,mk087,圈圈萌可,800x800,0,done,assets/mengke/mk087.png,实际 800×800，文档目标 1024×1024
+char,角色,mk088,华夫萌可,800x800,0,done,assets/mengke/mk088.png,实际 800×800，文档目标 1024×1024
+char,角色,mk089,棒棒糖萌可,800x800,0,done,assets/mengke/mk089.png,实际 800×800，文档目标 1024×1024
+char,角色,mk090,马卡龙萌可,800x800,0,done,assets/mengke/mk090.png,实际 800×800，文档目标 1024×1024
+char,角色,mk091,松饼萌可,800x800,0,done,assets/mengke/mk091.png,实际 800×800，文档目标 1024×1024
+char,角色,mk092,蛋糕弟弟萌可,800x800,0,done,assets/mengke/mk092.png,实际 800×800，文档目标 1024×1024
+char,角色,mk093,蛋糕妹妹萌可,800x800,0,done,assets/mengke/mk093.png,实际 800×800，文档目标 1024×1024
+char,角色,mk094,布丁萌可,800x800,0,done,assets/mengke/mk094.png,实际 800×800，文档目标 1024×1024
+char,角色,mk095,糖果萌可,800x800,0,done,assets/mengke/mk095.png,实际 800×800，文档目标 1024×1024
+char,角色,mk096,甜圈萌可,800x800,0,done,assets/mengke/mk096.png,实际 800×800，文档目标 1024×1024
+char,角色,mk097,优酪乳萌可,800x800,0,done,assets/mengke/mk097.png,实际 800×800，文档目标 1024×1024
+char,角色,mk098,冰花萌可,800x800,0,done,assets/mengke/mk098.png,实际 800×800，文档目标 1024×1024
+char,角色,mk099,软糖萌可,800x800,0,done,assets/mengke/mk099.png,实际 800×800，文档目标 1024×1024
+char,角色,mk100,巧克萌可,800x800,0,done,assets/mengke/mk100.png,实际 800×800，文档目标 1024×1024
+char,角色,mk101,甜甜萌可,800x800,0,done,assets/mengke/mk101.png,实际 800×800，文档目标 1024×1024
+char,角色,mk102,酸酸萌可,800x800,0,done,assets/mengke/mk102.png,实际 800×800，文档目标 1024×1024
+char,角色,xing,星光萌可,800x800,0,done,assets/mengke/xing.png,实际 800×800，文档目标 1024×1024
+char,角色,mk103,月光萌可,800x800,0,done,assets/mengke/mk103.png,实际 800×800，文档目标 1024×1024
+char,角色,mk104,银光萌可,800x800,0,done,assets/mengke/mk104.png,实际 800×800，文档目标 1024×1024
+char,角色,mk105,极光萌可,800x800,0,done,assets/mengke/mk105.png,实际 800×800，文档目标 1024×1024
+char,角色,mk106,王子萌可,800x800,0,done,assets/mengke/mk106.png,实际 800×800，文档目标 1024×1024
+char,角色,mk107,兔兔萌可,800x800,0,done,assets/mengke/mk107.png,实际 800×800，文档目标 1024×1024
+char,角色,mk108,光明萌可,800x800,0,done,assets/mengke/mk108.png,实际 800×800，文档目标 1024×1024
+char,角色,mk109,叮咚萌可,800x800,0,done,assets/mengke/mk109.png,实际 800×800，文档目标 1024×1024
+char,角色,mk110,流浪萌可,800x800,0,done,assets/mengke/mk110.png,实际 800×800，文档目标 1024×1024
+char,角色,mk111,动动萌可,800x800,0,done,assets/mengke/mk111.png,实际 800×800，文档目标 1024×1024
+char,角色,mk112,贴贴萌可,800x800,0,done,assets/mengke/mk112.png,实际 800×800，文档目标 1024×1024
+char,角色,mk113,熊熊萌可,800x800,0,done,assets/mengke/mk113.png,实际 800×800，文档目标 1024×1024
+char,角色,mk114,缤缤萌可,800x800,0,done,assets/mengke/mk114.png,实际 800×800，文档目标 1024×1024
+char,角色,mk115,纷纷萌可,800x800,0,done,assets/mengke/mk115.png,实际 800×800，文档目标 1024×1024
+char,角色,mk116,绵羊萌可,800x800,0,done,assets/mengke/mk116.png,实际 800×800，文档目标 1024×1024
+char,角色,mk117,透明萌可,800x800,0,done,assets/mengke/mk117.png,实际 800×800，文档目标 1024×1024
+char,角色,mk118,共共萌可,800x800,0,done,assets/mengke/mk118.png,实际 800×800，文档目标 1024×1024
+char,角色,mk119,跳舞萌可,800x800,0,done,assets/mengke/mk119.png,实际 800×800，文档目标 1024×1024
+char,角色,mk120,狐狐萌可,800x800,0,done,assets/mengke/mk120.png,实际 800×800，文档目标 1024×1024
+char,角色,mk121,歌谣萌可,800x800,0,done,assets/mengke/mk121.png,实际 800×800，文档目标 1024×1024
+char,角色,mk122,悄悄萌可,800x800,0,done,assets/mengke/mk122.png,实际 800×800，文档目标 1024×1024
+char,角色,mk123,亲亲萌可,800x800,0,done,assets/mengke/mk123.png,实际 800×800，文档目标 1024×1024
+char,角色,mk124,星星萌可,800x800,0,done,assets/mengke/mk124.png,实际 800×800，文档目标 1024×1024
