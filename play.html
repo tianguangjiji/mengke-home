@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>小游戏 · 星光屋</title>
+<style>
+  :root{--ink:#f6f5ff;--muted:#a9a4cc;--line:rgba(255,255,255,.12);--gold:#ffd166;--cyan:#6ff2ff}
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:radial-gradient(100% 50% at 20% 0%,#2a2058,transparent 60%),
+               radial-gradient(80% 45% at 95% 100%,#0d3a52,transparent 55%),#08071a;
+    padding:0 0 calc(env(safe-area-inset-bottom,0px) + 20px);
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 18px calc(env(safe-area-inset-bottom,0px) + 12px);
+    height:100%;display:flex;flex-direction:column}
+
+  .top{flex:none;display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 0 8px}
+  .top h1{flex:1;font-size:17px;font-weight:600}
+  .coin{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:99px;
+    font-size:13px;font-weight:700;color:#2a2000;background:linear-gradient(135deg,#ffe9a8,#ffd166);
+  }
+
+  .sub{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0 16px}
+
+  .list{display:grid;gap:12px;flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    align-content:start;padding-bottom:4px;scrollbar-width:none}
+  .list::-webkit-scrollbar{display:none}
+  .game{
+    position:relative;display:flex;align-items:center;gap:14px;padding:16px;border-radius:22px;
+    text-decoration:none;color:inherit;overflow:hidden;
+    background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.07);
+    transition:transform .15s ease,background .2s;
+  }
+  .game:active{transform:scale(.98);background:rgba(255,255,255,.1)}
+  .game::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle,var(--c,rgba(111,242,255,.5)),transparent 68%);opacity:.55;
+  }
+  .game .ico{
+    flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);
+  }
+  .game .ico svg{width:26px;height:26px;stroke:var(--c,var(--cyan));fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .game .tx{flex:1;min-width:0}
+  .game .tx b{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+  .game .tx span{display:block;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .game .pay{
+    flex:none;font-size:11.5px;font-weight:600;color:var(--gold);
+    padding:5px 10px;border-radius:99px;background:rgba(255,209,102,.12);
+    border:1px solid rgba(255,209,102,.25);
+  }
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-play">
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <h1>星光屋</h1>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <p class="sub">玩小游戏赚星光，再去喂萌可、买药、装扮和换房间。</p>
+
+  <div class="list">
+    <a class="game" href="memory.html" style="--c:#9d86ff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="10" height="14" rx="2"/><path d="M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+      </div>
+      <div class="tx">
+        <b>记忆配对</b>
+        <span>翻开两张一样的萌可 · 有计时与最好成绩</span>
+      </div>
+      <div class="pay">+3/对</div>
+    </a>
+
+    <a class="game" href="sort.html" style="--c:#7cf2c8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5L3 10z"/><path d="M8 10 12 4l4 6"/></svg>
+      </div>
+      <div class="tx">
+        <b>颜色分篮</b>
+        <span>按类别送萌可回家 · 局数越多轮次越多</span>
+      </div>
+      <div class="pay">+2/只</div>
+    </a>
+
+    <a class="game" href="photo.html" style="--c:#ffb3d1">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.3-2h6.8l1.3 2h2.8A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg>
+      </div>
+      <div class="tx">
+        <b>和萌可合影</b>
+        <span>把萌可放进真实房间 · 拍完自动存相册，可随时换萌可</span>
+      </div>
+      <div class="pay">+3/次</div>
+    </a>
+
+    <a class="game" href="catch.html" style="--c:#ffd166">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg>
+      </div>
+      <div class="tx">
+        <b>接星星</b>
+        <span>左右移动篮子 · 30 秒，接满 16 个有额外奖励</span>
+      </div>
+      <div class="pay">+1/3个</div>
+    </a>
+
+    <a class="game" href="hide.html" style="--c:#8fd7ff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/><path d="M8.5 9.5h.01M13.5 9.5h.01M9 14c1.6 1.2 4.4 1.2 6 0"/></svg>
+      </div>
+      <div class="tx">
+        <b>躲猫猫</b>
+        <span>房间里藏着 4 只萌可 · 找齐换下一局</span>
+      </div>
+      <div class="pay">+2/只</div>
+    </a>
+
+    <a class="game" href="tone.html" style="--c:#c39bff">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+      </div>
+      <div class="tx">
+        <b>跟我弹</b>
+        <span>听一遍音阶再按顺序弹回 · 越弹越长</span>
+      </div>
+      <div class="pay">+4/轮</div>
+    </a>
+
+    <a class="game" href="count.html" style="--c:#7cf2c8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><path d="M6 4v16M11 4v16"/><path d="M15 7h5M15 12h5M15 17h5"/></svg>
+      </div>
+      <div class="tx">
+        <b>数一数</b>
+        <span>数清有几只萌可 · 5 题一轮</span>
+      </div>
+      <div class="pay">+2/题</div>
+    </a>
+    <a class="game" href="whack.html" style="--c:#ff9bc8">
+      <div class="ico">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M12 8V4M9.5 4h5"/><path d="M9 14h.01M15 14h.01"/><path d="M10 17c1.2.9 2.8.9 4 0"/></svg>
+      </div>
+      <div class="tx">
+        <b>蹦蹦乐</b>
+        <span>萌可从洞里冒出来，缩回去之前点住它</span>
+      </div>
+      <div class="pay">+1/2只</div>
+    </a>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+  MK.syncStars();
+})();
+</script>
+</body>
+</html>
