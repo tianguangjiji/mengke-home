@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>萌可配对</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#a9a4cc; --line:rgba(255,255,255,.12);
+    --cyan:#6ff2ff; --violet:#9d86ff; --pink:#ff9bc8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{height:100%}
+  body{height:100vh;height:100dvh}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(100% 60% at 20% 0%,#2a2058 0%,transparent 62%),
+      radial-gradient(90% 55% at 92% 100%,#0e3c56 0%,transparent 58%),
+      #08071a;
+    overflow:hidden;touch-action:none;
+    -webkit-user-select:none;user-select:none;
+    display:flex;flex-direction:column;
+  }
+
+  .top{
+    display:flex;align-items:center;gap:12px;flex:none;
+    padding:calc(env(safe-area-inset-top, 0px) + 14px) 16px 8px;
+  }
+  .back{
+    flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;
+    color:var(--ink);text-decoration:none;font-size:18px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+  .ttl{flex:1;font-size:16px;font-weight:600}
+  .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cnt b{color:var(--cyan);font-size:15px}
+
+  .board{
+    flex:1;display:grid;grid-template-columns:repeat(3,1fr);
+    gap:12px;padding:10px 16px 0;min-height:0;align-content:center;
+  }
+
+  .card{
+    position:relative;aspect-ratio:3/4;border-radius:18px;cursor:pointer;
+    perspective:900px;
+  }
+  .inner{
+    position:absolute;inset:0;border-radius:18px;
+    transition:transform .42s cubic-bezier(.3,1.2,.4,1);
+    transform-style:preserve-3d;
+  }
+  .card.flip .inner{transform:rotateY(180deg)}
+
+  .face{
+    position:absolute;inset:0;border-radius:18px;
+    display:grid;place-items:center;overflow:hidden;
+    -webkit-backface-visibility:hidden;backface-visibility:hidden;
+    border:1px solid var(--line);
+  }
+  /* 背面（未翻开） */
+  .back-face{
+    background:
+      radial-gradient(circle at 30% 25%,rgba(157,134,255,.55),transparent 60%),
+      linear-gradient(160deg,#2b2356,#141130);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 24px rgba(0,0,0,.35);
+  }
+  .back-face::after{
+    content:"";width:38%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.85),rgba(111,242,255,.5) 45%,transparent 70%);
+    box-shadow:0 0 24px rgba(111,242,255,.5);
+    animation:breathe 2.6s ease-in-out infinite;
+  }
+  /* 正面（翻开） */
+  .front-face{
+    transform:rotateY(180deg);
+    background:radial-gradient(circle at 50% 60%,rgba(111,242,255,.14),transparent 70%),#171432;
+  }
+  .front-face img{width:100%;height:100%;object-fit:contain;padding:6px}
+
+  .card.matched .front-face{
+    border-color:rgba(111,242,255,.65);
+    box-shadow:0 0 0 2px rgba(111,242,255,.35),0 0 30px rgba(111,242,255,.35);
+    animation:matchPop .5s cubic-bezier(.2,1.4,.4,1);
+  }
+  .card.matched{pointer-events:none}
+  @keyframes matchPop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+  @keyframes breathe{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
+
+  .hint{
+    flex:none;text-align:center;font-size:13.5px;color:var(--muted);
+    padding:10px 16px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  }
+
+  /* 通关 */
+  #done{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+    background:rgba(6,5,18,.78);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+  }
+  #done.show{opacity:1;visibility:visible}
+  .done-box{
+    width:100%;max-width:300px;padding:26px 22px;border-radius:24px;text-align:center;
+    background:linear-gradient(165deg,#241f4d,#100e23);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+    transform:translateY(12px) scale(.96);transition:transform .3s cubic-bezier(.2,1.2,.4,1);
+  }
+  #done.show .done-box{transform:none}
+  .done-box h2{font-size:22px;margin-bottom:8px}
+  .done-box p{font-size:13.5px;color:var(--muted);margin-bottom:20px;line-height:1.7}
+  .btn{
+    display:block;width:100%;border:0;border-radius:16px;padding:14px;
+    font-family:inherit;font-size:15px;font-weight:600;color:#0b0720;cursor:pointer;
+    background:linear-gradient(135deg,#c0afff,#6ff2ff);
+    box-shadow:0 12px 30px rgba(111,242,255,.26);
+  }
+  .btn:active{transform:scale(.98)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-memory">
+
+<div class="top">
+  <a class="back" href="index.html" aria-label="返回大厅">←</a>
+  <div class="ttl">萌可配对</div>
+  <div class="cnt">配对 <b id="pairs">0</b> / <span id="total">3</span></div>
+</div>
+
+<div class="board" id="board"></div>
+
+<div class="hint" id="hint">翻开两张一样的萌可，就配对成功</div>
+
+<div id="done">
+  <div class="done-box">
+    <h2>全部配对成功！</h2>
+    <p id="doneStat">用时 — · — 步</p>
+    <p>你把每一只萌可都记住了，<br>真厉害～</p>
+    <button class="btn" id="againBtn">再玩一次</button>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var PAIRS = MK.pairs();     // 难度随累计局数递增：3 → 4 → 5 对
+  var board = document.getElementById('board');
+  var pairsEl = document.getElementById('pairs');
+  var hint = document.getElementById('hint');
+  var doneEl = document.getElementById('done');
+
+  document.getElementById('total').textContent = String(PAIRS);
+
+  var roster = [];
+  var owned = [];
+  try {
+    owned = MK.get('mkCollection', []);
+  } catch (e) { owned = []; }
+
+  var flipped = [];
+  var matched = 0;
+  var t0 = 0;
+  var steps = 0;
+  var deckIds = [];
+  var lock = false;
+
+  /* ---------------- 音效 ---------------- */
+  var actx = null;
+  function ac() {
+    if (!actx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) { actx = new AC(); }
+    }
+    if (actx && actx.state === 'suspended') { actx.resume(); }
+    return actx;
+  }
+  function tone(freq, dur, vol) { MK.sfx('blip', freq, dur); }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------------- 数据 ---------------- */
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      roster = d.list;
+      start();
+    })
+    .catch(function () {
+      board.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#a9a4cc;font-size:13px">数据加载失败，请通过本地服务器打开</p>';
+    });
+
+  function pickIds() {
+    var pool = [];
+    for (var i = 0; i < roster.length; i++) {
+      if (owned.indexOf(roster[i].id) !== -1) { pool.push(roster[i].id); }
+    }
+    // 已收集不足时，用名录补齐（保证总能玩）
+    if (pool.length < PAIRS) {
+      pool = [];
+      for (var k = 0; k < roster.length; k++) { pool.push(roster[k].id); }
+    }
+    shuffle(pool);
+    return pool.slice(0, PAIRS);
+  }
+
+  function start() {
+    PAIRS = MK.pairs();
+    t0 = Date.now();
+    steps = 0;
+    document.getElementById('total').textContent = String(PAIRS);
+    // 4 对以上改 4 列，避免 5 对（10 张）在小屏上溢出
+    board.style.gridTemplateColumns = 'repeat(' + (PAIRS >= 4 ? 4 : 3) + ',1fr)';
+    flipped = [];
+    matched = 0;
+    lock = false;
+    pairsEl.textContent = '0';
+    doneEl.classList.remove('show');
+    board.innerHTML = '';
+
+    var ids = pickIds();
+    deckIds = ids;
+    var deck = [];
+    ids.forEach(function (id) { deck.push(id); deck.push(id); });
+    shuffle(deck);
+
+    deck.forEach(function (id) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('data-id', id);
+
+      var inner = document.createElement('div');
+      inner.className = 'inner';
+
+      var backF = document.createElement('div');
+      backF.className = 'face back-face';
+
+      var frontF = document.createElement('div');
+      frontF.className = 'face front-face';
+      var img = new Image();
+      img.alt = '';
+      img.onerror = function () {
+        img.onerror = null;
+        img.src = 'assets/mengke/' + id + '.png';
+      };
+      img.src = 'assets/mengke/' + id + '.png';
+      frontF.appendChild(img);
+
+      inner.appendChild(backF);
+      inner.appendChild(frontF);
+      card.appendChild(inner);
+
+      card.addEventListener('click', function () { tap(card, id); });
+      board.appendChild(card);
+    });
+  }
+
+  function tap(card, id) {
+    if (lock || card.classList.contains('flip')) { return; }
+    ac();
+
+    card.classList.add('flip');
+    steps++;
+    tone(660, 0.12, 0.07);
+    flipped.push({ el: card, id: id });
+
+    if (flipped.length === 2) {
+      var a = flipped[0], b = flipped[1];
+
+      if (a.id === b.id) {
+        matched++;
+        pairsEl.textContent = String(matched);
+        MK.addStars(3);
+        a.el.classList.add('matched');
+        b.el.classList.add('matched');
+        flipped = [];
+        tone(880, 0.16, 0.1);
+        setTimeout(function () { tone(1320, 0.24, 0.09); }, 110);
+
+        if (matched === PAIRS) { finish(); }
+      } else {
+        lock = true;
+        hint.textContent = '不一样哦，再试试～';
+        setTimeout(function () {
+          a.el.classList.remove('flip');
+          b.el.classList.remove('flip');
+          flipped = [];
+          lock = false;
+          hint.textContent = '翻开两张一样的萌可，就配对成功';
+          tone(300, 0.14, 0.06);
+        }, [900, 820, 720][MK.tier('memory')]);
+      }
+    }
+  }
+
+  function finish() {
+    var secs = ((Date.now() - t0) / 1000).toFixed(1);
+    var best = 0;
+    try { best = parseFloat(MK.get('mkMemBest', 0)) || 0; } catch (e) { best = 0; }
+    var isBest = !best || parseFloat(secs) < best;
+    if (isBest) { try { MK.set('mkMemBest', secs); } catch (e) { } }
+    document.getElementById('doneStat').textContent =
+      '用时 ' + secs + ' 秒 · ' + steps + ' 步' + (isBest ? ' · 新纪录！' : '（最好 ' + best + ' 秒）');
+
+    MK.addStars(15);
+    if (deckIds.length) { MK.addBond(deckIds[0], 1); }
+    MK.progress('memory1', 1);
+    MK.progress('memory3', 1);
+    MK.bump('memory');
+    setTimeout(function () {
+      doneEl.classList.add('show');
+      [660, 880, 1100, 1320].forEach(function (f, i) {
+        setTimeout(function () { tone(f, 0.3, 0.1); }, i * 100);
+      });
+    }, 420);
+  }
+
+  document.getElementById('againBtn').addEventListener('click', start);
+})();
+</script>
+</body>
+</html>
