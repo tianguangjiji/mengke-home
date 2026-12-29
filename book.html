@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#23102e">
+<title>萌可图鉴</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#9a95be; --line:rgba(255,255,255,.1);
+    --cyan:#6ff2ff; --violet:#9d86ff; --gold:#ffd166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  html,body{min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(90% 45% at 15% 0%,#221a4d 0%,transparent 60%),
+      radial-gradient(70% 40% at 95% 100%,#0d3a52 0%,transparent 55%),
+      #08071a;
+    padding:0 0 40px;
+    -webkit-user-select:none;user-select:none;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* ---------- 顶栏 ---------- */
+  .top{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;gap:12px;
+    padding:calc(env(safe-area-inset-top, 0px) + 14px) 16px 12px;
+    background:rgba(8,7,26,.82);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .back{
+    flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;
+    color:var(--ink);text-decoration:none;
+    background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+  .back svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .ttl{font-size:17px;font-weight:600;letter-spacing:-.01em;flex:1}
+  .cnt{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cnt b{color:var(--cyan);font-size:16px;font-weight:600}
+
+  .prog{height:5px;background:rgba(255,255,255,.08)}
+  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan));
+    transition:width .6s cubic-bezier(.2,1,.3,1)}
+
+  /* ---------- 工具条 ---------- */
+  .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 6px}
+  .chip{
+    padding:7px 14px;border-radius:99px;font-family:inherit;font-size:13px;cursor:pointer;
+    color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);
+    transition:all .18s;
+  }
+  .chip.on{color:#0b0720;background:linear-gradient(135deg,#c0afff,var(--cyan));border-color:transparent;font-weight:600}
+  .search{
+    flex:1;min-width:130px;padding:8px 14px;border-radius:99px;font-family:inherit;font-size:13px;
+    color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);outline:none;
+  }
+  .search::placeholder{color:rgba(154,149,190,.7)}
+  .search:focus{border-color:rgba(111,242,255,.5)}
+
+  /* ---------- 列表 ---------- */
+  .ch{margin-top:22px}
+  .ch h2{
+    font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--muted);
+    display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-left:2px;
+  }
+  .ch h2 em{font-style:normal;font-size:11px;letter-spacing:0;color:rgba(154,149,190,.6);font-weight:400}
+
+  /* 大卡片：一屏 2 列，平板 3~4 列 */
+  .rows{
+    list-style:none;margin:0;padding:0;
+    display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .row{
+    position:relative;display:flex;flex-direction:column;align-items:stretch;
+    padding:10px 10px 12px;border-radius:22px;cursor:pointer;overflow:hidden;
+    background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));
+    border:1px solid rgba(255,255,255,.13);
+    transition:transform .16s cubic-bezier(.34,1.56,.64,1),border-color .2s,background .2s;
+  }
+  .row:hover{background:rgba(255,255,255,.09)}
+  .row:active{transform:scale(.955)}
+  .row.collected{
+    background:linear-gradient(180deg,rgba(111,242,255,.16),rgba(157,134,255,.08));
+    border-color:rgba(111,242,255,.42);
+  }
+  .row.r-epic{border-color:rgba(214,168,255,.5)}
+  .row.r-rare{border-color:rgba(255,209,102,.48)}
+
+  /* 1:1 正方形，与图片本身同比例；flex:none 防止被行高压缩 */
+  .th{
+    width:100%;flex:none;aspect-ratio:1/1;
+    border-radius:16px;overflow:hidden;position:relative;
+    background:radial-gradient(circle at 50% 62%,rgba(157,134,255,.16),rgba(0,0,0,.14));
+    border:1px solid rgba(255,255,255,.07);
+  }
+  /* 绝对定位铺满 + contain：整张图完整显示，不裁、不变形。
+     正方形图配正方形框，contain 正好铺满，不会留白。 */
+  .th img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:contain;object-position:50% 50%;
+    filter:drop-shadow(0 6px 12px rgba(0,0,0,.35));
+  }
+  .th.locked{background:repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 7px,transparent 7px 14px)}
+  .th.locked::after{
+    content:"?";position:absolute;inset:0;display:grid;place-items:center;
+    font-size:44px;font-weight:800;color:rgba(255,255,255,.18);
+  }
+  .row.collected .th{
+    border-color:rgba(111,242,255,.3);
+    background:radial-gradient(circle at 50% 62%,rgba(111,242,255,.22),transparent 72%);
+  }
+
+  .info{flex:1;min-width:0;text-align:center;margin-top:9px}
+  .nm{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row:not(.collected) .nm{color:var(--muted)}
+  .meta{display:none}          /* 卡片只留名字，详情里才看分类与备注 */
+
+  .tag{
+    position:absolute;top:8px;left:8px;
+    font-size:9px;padding:3px 8px;border-radius:99px;letter-spacing:.02em;
+    color:rgba(154,149,190,.9);background:rgba(20,16,40,.72);border:1px solid var(--line);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .tag.on{color:#062a33;background:linear-gradient(135deg,#b6ffe9,var(--cyan));border-color:transparent;font-weight:700}
+  .tag.epic{color:#1d0f33;background:linear-gradient(135deg,#e6c8ff,#b07cff);border-color:transparent}
+  .tag.rare{color:#241c00;background:linear-gradient(135deg,#ffe8a3,#ffd166);border-color:transparent}
+  .tag.common{color:#1b2338;background:linear-gradient(135deg,#e6ecff,#a8b6d6);border-color:transparent}
+
+  @media (min-width:560px){ .rows{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (min-width:860px){ .rows{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (min-width:1100px){ .rows{grid-template-columns:repeat(5,minmax(0,1fr))} }
+
+  /* ---------- 详情卡 ---------- */
+  .overlay{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;
+    background:rgba(6,5,18,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    opacity:0;visibility:hidden;transition:opacity .26s ease,visibility .26s ease;
+  }
+  .overlay.show{opacity:1;visibility:visible}
+  .dcard{
+    position:relative;width:100%;max-width:360px;max-height:88vh;overflow:auto;
+    padding:22px 20px 20px;border-radius:24px;text-align:center;
+    background:linear-gradient(165deg,#241f4d 0%,#151130 55%,#100e23 100%);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);
+    transform:translateY(16px) scale(.97);transition:transform .3s cubic-bezier(.2,1.1,.4,1);
+  }
+  .overlay.show .dcard{transform:translateY(0) scale(1)}
+  .dclose{
+    position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:10px;cursor:pointer;
+    display:grid;place-items:center;color:var(--muted);
+    background:rgba(255,255,255,.07);border:1px solid var(--line);
+  }
+  .dclose svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+  .achs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px}
+  .ach{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.14)}
+  .ach.on{color:#062a33;background:linear-gradient(135deg,#b6ffe9,#6ff2ff);border:1px solid transparent;font-weight:600}
+  .chdone{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;font-style:normal;color:#062a33;background:linear-gradient(135deg,#b6ffe9,#6ff2ff)}
+  .sorttag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10px;font-style:normal;color:var(--muted);background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.18)}
+  /* 详情里看整只萌可：.png 已裁掉透明留白；按容器高度居中，不溢出压住名字 */
+  .dart{position:relative;height:clamp(196px,24vh,228px);display:grid;place-items:center;margin-bottom:4px}
+  /* 固定像素上限：grid 里 max-height:100% 不生效，会把图片撑大压住名字 */
+  .dart img{max-width:100%;max-height:clamp(196px,24vh,228px);width:auto;height:auto;
+    object-fit:contain;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+  .dname{font-size:21px;letter-spacing:-.01em}
+  .dsub{font-size:12px;color:var(--muted);margin-top:5px}
+  .dbond{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:9px 12px;border-radius:12px;
+    background:linear-gradient(90deg,rgba(255,120,170,.16),rgba(255,120,170,.04));
+    border:1px solid rgba(255,140,180,.28);text-align:left}
+  .dbond .dh{flex:none;font-size:14px;letter-spacing:1px;color:#ff8fb8}
+  .dbond .dt{font-size:11.5px;color:#e6cfe0;line-height:1.5}
+  .ddesc{font-size:13.5px;line-height:1.75;color:#cfcae6;margin:14px 0 8px;text-align:left}
+  .dab{
+    font-size:12.5px;line-height:1.7;color:#9fe9f5;text-align:left;
+    margin:0 0 16px;padding-left:10px;
+    border-left:2px solid rgba(111,242,255,.45);
+  }
+  .dinfo{display:grid;gap:1px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);text-align:left}
+  .dinfo>div{display:flex;justify-content:space-between;align-items:center;gap:12px;
+    padding:10px 14px;background:rgba(10,8,24,.6)}
+  .dinfo dt{font-size:12px;color:var(--muted);flex:none}
+  .dinfo dd{font-size:12.5px;text-align:right}
+  .badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px}
+  .badge.ok{color:#052b33;background:linear-gradient(135deg,#b6ffe9,#6ff2ff)}
+
+  .dfeed{
+    display:block;margin-top:14px;padding:13px;border-radius:14px;text-align:center;
+    font-size:14px;font-weight:600;text-decoration:none;color:#4a1330;
+    background:linear-gradient(135deg,#ffd7ea,#ff9bc8);
+    box-shadow:0 10px 26px rgba(255,150,190,.3);
+    transition:transform .15s ease;
+  }
+  .dfeed:active{transform:scale(.98)}
+  .dacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .dacts a{margin-top:0}
+  .dacts .dfeed.alt{
+    color:#0b0720;background:linear-gradient(135deg,#c0afff,#6ff2ff);
+    box-shadow:0 10px 26px rgba(111,242,255,.24);
+  }
+
+  /* ---------- 轻提示 ---------- */
+  .fab{
+    position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:30;
+    display:inline-flex;align-items:center;gap:5px;padding:13px 18px;border-radius:99px;
+    font-size:13px;font-weight:600;color:#0b0720;text-decoration:none;
+    background:linear-gradient(135deg,#ffe9a8,#ffd166);box-shadow:0 12px 26px rgba(0,0,0,.4);
+  }
+  .fab b{font-weight:700}
+  .fab:active{transform:scale(.96)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom, 0px) + 34px);z-index:60;
+    transform:translate(-50%,10px);
+    padding:11px 20px;border-radius:14px;font-size:13.5px;white-space:nowrap;
+    color:var(--ink);background:rgba(26,22,54,.95);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 14px 34px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;
+    pointer-events:none;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  .games{display:flex;gap:10px;margin-top:22px}
+  .games a{
+    flex:1;text-align:center;padding:13px 6px;border-radius:14px;text-decoration:none;
+    font-size:13px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);
+    transition:transform .15s ease,background .2s;
+  }
+  .games a:active{transform:scale(.97);background:rgba(111,242,255,.12)}
+
+  .empty{text-align:center;color:var(--muted);font-size:13px;padding:60px 20px}
+  .note{max-width:720px;margin:26px auto 0;padding:0 16px;font-size:11.5px;color:rgba(154,149,190,.7);line-height:1.8}
+
+  /* ---------- 照顾按钮（卡片上直接显示状态） ---------- */
+  .carebtn{
+    display:block;width:100%;margin-top:9px;padding:6px 4px;border-radius:99px;
+    font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;
+    color:rgba(255,255,255,.78);background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.14);
+    transition:transform .15s ease,box-shadow .2s ease;
+  }
+  .carebtn:active{transform:scale(.94)}
+  .carebtn.in{color:#062a33;background:linear-gradient(135deg,#8ff0c9,#6ff2ff);border-color:transparent}
+  .carebtn.warn{color:#3a1b00;background:linear-gradient(135deg,#ffd9a0,#ff9f68);border-color:transparent}
+  .carebtn.bad{color:#3a0b12;background:linear-gradient(135deg,#ffc2cd,#ff8fa0);border-color:transparent}
+  .carebtn.claim{color:#3a2600;background:linear-gradient(135deg,#ffe9a8,#ffc247);border-color:transparent}
+  .carebtn.locked{opacity:.42;cursor:default}
+  body.adopt-mode .carebtn.claim{animation:claimPulse 1.3s ease-in-out infinite}
+  @keyframes claimPulse{
+    0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.6)}
+    50%{box-shadow:0 0 0 7px rgba(255,209,102,0)}
+  }
+
+  .slotbar{
+    display:flex;align-items:center;gap:8px;margin:0 2px 10px;padding:8px 12px;
+    border-radius:14px;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3);
+    font-size:12px;color:#ffe1a0;
+  }
+  .slotbar b{font-size:14px;font-variant-numeric:tabular-nums}
+  .slotbar i{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+  .slotbar i em{display:block;height:100%;background:linear-gradient(90deg,#ffd166,#ff9bc8)}
+
+  /* ---------- 身边满位：送回图鉴一只 ---------- */
+  .swap{
+    position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px;
+    background:rgba(6,5,18,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  }
+  .swap.show{display:grid}
+  .swapbox{
+    width:100%;max-width:360px;padding:18px;border-radius:26px;text-align:center;
+    background:linear-gradient(165deg,#2a2152,#14102a);border:1px solid rgba(255,255,255,.16);
+    box-shadow:0 30px 70px rgba(0,0,0,.6);
+  }
+  .swaptitle{font-size:16px;font-weight:800}
+  .swaptitle em{font-style:normal;color:var(--gold);font-size:20px}
+  .swaphint{font-size:11.5px;color:var(--muted);margin:3px 0 12px}
+  .swapnew{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
+  .swapnew img{width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
+  .swapnew .arr{font-size:22px;color:var(--gold)}
+  .swapnew .qm{width:66px;height:66px;border-radius:18px;display:grid;place-items:center;
+    font-size:30px;font-weight:800;color:rgba(255,255,255,.28);
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.04) 0 7px,transparent 7px 14px);
+    border:1px dashed rgba(255,255,255,.2)}
+  .swapgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .swapgrid .opt{
+    cursor:pointer;border-radius:14px;padding:4px;border:2px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06);transition:transform .15s ease,border-color .2s;
+  }
+  .swapgrid .opt:active{transform:scale(.92)}
+  .swapgrid .opt:hover{border-color:rgba(255,155,200,.7)}
+  .swapgrid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;display:block}
+  .swapgrid span{display:block;font-size:8.5px;color:var(--muted);margin-top:3px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .swapclose{
+    display:block;width:100%;margin-top:14px;padding:10px;border:0;border-radius:14px;
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
+    background:rgba(255,255,255,.08);cursor:pointer;
+  }
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-book">
+
+<div class="top">
+  <a class="back" href="index.html" aria-label="返回游戏">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </a>
+  <div class="ttl">萌可图鉴</div>
+  <div class="cnt"><b id="c">0</b> / <span id="t">0</span></div>
+</div>
+<div class="prog"><i id="bar"></i></div>
+
+<div class="wrap">
+  <div class="tools">
+    <button class="chip on" data-f="all">全部</button>
+    <button class="chip" data-f="own">已收集</button>
+    <button class="chip" data-f="miss">未发现</button>
+    <button class="chip" id="sortBtn" data-sort="new" title="切换排序方式">↓ 最新在前</button>
+    <input class="search" id="q" placeholder="搜索名字或编号" autocomplete="off">
+
+  </div>
+  <div class="slotbar" id="slotBar">
+    <b id="slotNum">0/5</b>
+    <i><em id="slotFill" style="width:0"></em></i>
+    <span>带在身边</span>
+  </div>
+  <main id="list"></main>
+  <div class="achs" id="achs"></div>
+</div>
+
+<div class="games">
+  <a href="memory.html">记忆配对</a>
+  <a href="sort.html">颜色分篮</a>
+  <a href="photo.html">和萌可合影</a>
+  <a href="dress.html" data-x="1">去装扮</a>
+</div>
+
+<p class="note" id="note"></p>
+
+<a class="fab" id="summonBtn">召唤 <b>★40</b></a>
+<div class="toast" id="toast">还未收集，继续努力～</div>
+
+<!-- 萌可详情 -->
+<div class="overlay" id="detail">
+  <div class="dcard">
+    <button class="dclose" id="dClose" aria-label="关闭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="dart" id="dArtBox"><img id="dArt" alt=""><div id="dDeco"></div></div>
+    <div class="dname" id="dName">—</div>
+    <div class="dsub" id="dSub">—</div>
+    <p class="ddesc" id="dDesc">—</p>
+    <p class="dab" id="dAb" hidden></p>
+  <div class="dbond" id="dBond" hidden>
+    <span class="dh" id="dBondHearts"></span>
+    <span class="dt" id="dBondTxt"></span>
+  </div>
+    <div class="dinfo">
+      <div><dt>出场集数</dt><dd id="dEp">—</dd></div>
+      <div><dt>收集状态</dt><dd id="dOwn">—</dd></div>
+    </div>
+    <div class="dacts">
+      <a class="dfeed" id="dFeed" href="#">去陪它</a>
+      <a class="dfeed alt" id="dPhoto" href="photo.html">和它合影</a>
+    </div>
+  </div>
+</div>
+
+<!-- 身边位置满了：送回图鉴一只才能带新的 -->
+<div class="swap" id="swap">
+  <div class="swapbox">
+    <div class="swaptitle">身边满啦 <em>5/5</em></div>
+    <div class="swaphint">点一只送回图鉴 →</div>
+    <div class="swapnew" id="swapNew"></div>
+    <div class="swapgrid" id="swapGrid"></div>
+    <button class="swapclose" id="swapClose">先不要</button>
+  </div>
+</div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var STORE_KEY = 'mkCollection';
+  var owned = [];
+  try {
+    var saved = MK.get('mkCollection', []);
+    if (Object.prototype.toString.call(saved) === '[object Array]') owned = saved;
+  } catch (e) { owned = []; }
+
+  function isOwned(id) { return owned.indexOf(id) !== -1; }
+
+  // 召唤 / 捕捉可能在别的页面或本页刚写入，渲染前重读一次，避免用到旧快照
+  function refreshOwned() {
+    try {
+      var saved = MK.get('mkCollection', []);
+      if (Object.prototype.toString.call(saved) === '[object Array]') { owned = saved; }
+    } catch (e) { }
+  }
+
+  // 分类 → 稀有度（与游戏内一致）
+  function rarityOf(cat) {
+    if (cat === '传奇') { return { text: '史诗', cls: 'epic' }; }
+    if (cat === '皇室') { return { text: '稀有', cls: 'rare' }; }
+    return { text: '普通', cls: 'common' };
+  }
+
+  var data = null;
+  var filter = 'all';
+  var keyword = '';
+  var sortMode = 'new';        // new=捕捉时间最新在前 / chapter=按篇章
+
+  var listEl = document.getElementById('list');
+
+  // 图片缺图时统一回退到缩略图（error 不冒泡，用捕获阶段监听一次即可）
+  listEl.addEventListener('error', function (e) {
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && img.getAttribute('data-fb')) {
+      img.src = img.getAttribute('data-fb');
+      img.removeAttribute('data-fb');
+    }
+  }, true);
+
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      data = d;
+      document.getElementById('t').textContent = String(d.list.length);
+      MK.checkAchievements(d.list);   // 只在载入后结算一次，别放进 render
+      render();
+
+      // 支持 book.html?id=mk007 直接打开该萌可的详情
+      var m = /[?&]id=([^&]+)/.exec(location.search);
+      if (m) {
+        var target = decodeURIComponent(m[1]);
+        setTimeout(function () { openDetail(target); }, 320);
+      }
+    })
+    .catch(function (e) {
+      listEl.innerHTML = '<p class="empty">名录加载失败：' + e.message + '<br>请通过本地服务器打开。</p>';
+    });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f]'), function (b) {
+    b.addEventListener('click', function () {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip[data-f]'), function (x) {
+        x.classList.remove('on');
+      });
+      b.classList.add('on');
+      filter = b.getAttribute('data-f');
+      render();
+    });
+  });
+
+  var sortBtn = document.getElementById('sortBtn');
+  try { if (localStorage.getItem('mkBookSort') === 'chapter') { sortMode = 'chapter'; } } catch (e) { }
+  function syncSortBtn() {
+    sortBtn.textContent = sortMode === 'new' ? '↓ 最新在前' : '☰ 按篇章';
+  }
+  syncSortBtn();
+  sortBtn.addEventListener('click', function () {
+    sortMode = sortMode === 'new' ? 'chapter' : 'new';
+    try { localStorage.setItem('mkBookSort', sortMode); } catch (e) { }
+    syncSortBtn();
+    render();
+  });
+
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    keyword = q.value.trim().toLowerCase();
+    render();
+  });
+
+  function render() {
+    if (!data) return;
+    refreshOwned();
+
+    var list = data.list;
+    var total = list.length;
+    var ownCount = list.filter(function (c) { return isOwned(c.id); }).length;
+
+    document.getElementById('c').textContent = String(ownCount);
+    var noteEl = document.getElementById('note');
+    if (noteEl) { noteEl.textContent = '已收集 ' + ownCount + ' 只 · 星光 ' + MK.stars(); }
+    document.getElementById('bar').style.width = Math.round(ownCount / total * 100) + '%';
+
+    var residents = MK.home().residents;
+    var maxSlot = MK.maxResidents;
+    document.getElementById('slotNum').textContent = residents.length + '/' + maxSlot;
+    document.getElementById('slotFill').style.width =
+      Math.round(residents.length / maxSlot * 100) + '%';
+
+    // 过滤
+    var shown = list.filter(function (c) {
+      var has = isOwned(c.id);
+      if (filter === 'own' && !has) return false;
+      if (filter === 'miss' && has) return false;
+      if (keyword) {
+        var hay = (c.name + ' ' + c.id + ' ' + c.chapter + ' ' + c.category).toLowerCase();
+        if (hay.indexOf(keyword) === -1) return false;
+      }
+      return true;
+    });
+
+    /* 捕捉顺序：优先用真实时间戳；老存档没有时间戳时退回收集数组的先后。
+       owned 是 append-only 的，数组顺序本身就等于捕捉先后。 */
+    var caught = {};
+    try { caught = MK.caughtMap() || {}; } catch (e) { }
+    var timeline = [];
+    for (var oi = 0; oi < owned.length; oi++) {
+      timeline.push({ id: owned[oi], t: caught[owned[oi]] || 0, i: oi });
+    }
+    var allTimed = timeline.length > 0 && timeline.every(function (x) { return x.t > 0; });
+    if (allTimed) { timeline.sort(function (a, b) { return a.t - b.t || a.i - b.i; }); }
+
+    var catchRank = {};
+    for (var ri = 0; ri < timeline.length; ri++) { catchRank[timeline[ri].id] = ri; }
+
+    function byCatch(a, b) {
+      var ia = catchRank[a.id], ib = catchRank[b.id];
+      var ha = ia === undefined ? 0 : 1, hb = ib === undefined ? 0 : 1;
+      if (ha !== hb) { return hb - ha; }        // 已收集在前
+      if (ha) { return ib - ia; }               // 越晚捕捉越靠前
+      return a.id < b.id ? -1 : 1;              // 未收集按编号
+    }
+
+    function rowHtml(c) {
+      var has = isOwned(c.id);
+      var rar = rarityOf(c.category);
+      var s = '<li class="row' + (has ? ' collected' : '') + ' r-' + rar.cls + '" ' +
+              'data-id="' + c.id + '" title="' + c.name + ' · ' + c.category + '">';
+      s += '<div class="th' + (has ? '' : ' locked') + '">';
+      if (has) {
+        // 卡片用撑满画布的头像特写；缺图时才回退到全身立绘
+        s += '<img src="assets/mengke/' + c.id + '.png" alt="' + c.name + '" ' +
+             'loading="lazy" decoding="async" ' +
+             'data-fb="assets/mengke/' + c.id + '.png">';
+      }
+      s += '</div>';
+      s += '<div class="info"><div class="nm">' + c.name + '</div>';
+      s += '<div class="meta">' + c.category + ' · ' + rar.text;
+      if (c.note) { s += ' · ' + c.note; }
+      s += '</div></div>';
+      s += '<div class="tag ' + (has ? 'on' : rar.cls) + '">' + (has ? '✓' : '?') + '</div>';
+
+      var inCare = has && residents.indexOf(c.id) !== -1;
+      if (!has) {
+        s += '<button class="carebtn locked" disabled>? 未发现</button>';
+      } else if (inCare) {
+        var m = MK.moodOf(c.id);
+        var tone = m.tone === 'bad' ? 'bad' : (m.tone === 'warn' ? 'warn' : 'in');
+        s += '<button class="carebtn ' + tone + '" data-act="care" data-id="' + c.id + '">' +
+             '✓ ' + m.label + '</button>';
+      } else {
+        s += '<button class="carebtn claim" data-act="claim" data-id="' + c.id + '">+ 带在身边</button>';
+      }
+      return s + '</li>';
+    }
+
+    var html = '';
+
+    if (sortMode === 'new') {
+      // 默认：不按篇章拆散，全部按捕捉时间倒序，最新抓到的一眼在最上面
+      var flat = shown.slice().sort(byCatch);
+      html += '<section class="ch"><h2>最近捕捉 <em>' + ownCount + ' 只</em>' +
+              '<span class="sorttag">最新在前</span></h2><ul class="rows">';
+      for (var fi = 0; fi < flat.length; fi++) { html += rowHtml(flat[fi]); }
+      html += '</ul></section>';
+    } else {
+      var groups = {};
+      shown.forEach(function (c) {
+        if (!groups[c.chapter]) groups[c.chapter] = [];
+        groups[c.chapter].push(c);
+      });
+
+      var chapters = data.chapters.slice();
+      chapters.sort(function (x, y) {
+        var mx = -1, my = -1;
+        (groups[x] || []).forEach(function (c) {
+          var v = catchRank[c.id];
+          if (v !== undefined && v > mx) { mx = v; }
+        });
+        (groups[y] || []).forEach(function (c) {
+          var v = catchRank[c.id];
+          if (v !== undefined && v > my) { my = v; }
+        });
+        return my - mx;
+      });
+
+      chapters.forEach(function (ch) {
+        var arr = groups[ch];
+        if (!arr || !arr.length) return;
+        arr.sort(byCatch);
+
+        var fullCh = data.list.filter(function (x) { return x.chapter === ch; });
+        var allGot = fullCh.length > 0 && fullCh.every(function (x) { return isOwned(x.id); });
+        html += '<section class="ch"><h2>' + ch + ' <em>' + arr.length + ' 只</em>' +
+                (allGot ? '<span class="chdone">已集齐 +150</span>' : '') + '</h2><ul class="rows">';
+        for (var ci2 = 0; ci2 < arr.length; ci2++) { html += rowHtml(arr[ci2]); }
+        html += '</ul></section>';
+      });
+    }
+
+    if (!html) { html = '<p class="empty">没有匹配的萌可</p>'; }
+    listEl.innerHTML = html;
+
+    document.getElementById('note').textContent =
+      '共 ' + total + ' 只，已收集 ' + ownCount + ' 只。全部角色均可在游戏中捕捉，重复捕捉不会重复计数。';
+
+    renderAchievements();
+  }
+
+  /* ---------------- 成就 ---------------- */
+  function renderAchievements() {
+    var box = document.getElementById('achs');
+    if (!box) { return; }
+
+    var list = MK.achievements || [];
+    var html = '';
+
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      var on = MK.achDone(a.id);
+      html += '<span class="ach' + (on ? ' on' : '') + '">' +
+                (on ? '✓ ' : '') + a.name + ' · ' + a.reward +
+              '</span>';
+    }
+
+    // 篇章集齐：5 个篇章 × 150
+    var chapters = (data && data.chapters) || [];
+    var doneCh = 0;
+    for (var k = 0; k < chapters.length; k++) {
+      if (MK.achDone('ch_' + chapters[k])) { doneCh++; }
+    }
+    html += '<span class="ach' + (doneCh >= chapters.length && chapters.length ? ' on' : '') + '">' +
+              '篇章集齐 ' + doneCh + ' / ' + chapters.length + ' · 各 150' +
+            '</span>';
+
+    box.innerHTML = html;
+  }
+
+  /* ---------------- 详情卡 ---------------- */
+  var detail = document.getElementById('detail');
+
+  // 技能描述
+  var ABIL = {};
+  fetch('data/abilities.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      for (var k in d) {
+        if (k.charAt(0) !== '_') { ABIL[k] = d[k]; }
+      }
+    })
+    .catch(function () { });
+
+  /* ---------------- 轻提示 ---------------- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  function descOf(c) {
+    if (c.category === '皇室') { return '皇室萌可，能陪乐美一起变身成对应属性的公主。'; }
+    if (c.category === '传奇') { return '传说中的萌可，极少现身，遇见它据说会有好运。'; }
+    return '来自「' + c.chapter + '」的' + c.category + '萌可，掌管一种小小的情绪。';
+  }
+
+  var SERIES_NAME = {
+    1: '《奇妙萌可》第一季',
+    2: '《奇妙萌可》第二季',
+    3: '《奇妙萌可之闪亮宝石》',
+    4: '《奇妙萌可之魔法钥匙》',
+    5: '《奇妙萌可之魔法甜心》',
+    6: '《奇妙萌可之闪耀流星》'
+  };
+
+  function epOf(c) {
+    var s = SERIES_NAME[c.season] || '';
+    if (c.ep) { return s + ' · 第 ' + c.ep + ' 集'; }
+    if (c.recurring) { return s + ' · 常驻登场'; }
+    return '剧集表未标注';
+  }
+
+  function openDetail(id) {
+    if (!data) return;
+    MK.sfx('pop');
+    var c = null;
+    for (var i = 0; i < data.list.length; i++) {
+      if (data.list[i].id === id) { c = data.list[i]; break; }
+    }
+    if (!c) return;
+
+    // 未收集 → 只给提示，不展示详情
+    if (!isOwned(c.id)) {
+      toast('「' + c.name + '」还未收集，继续努力～');
+      return;
+    }
+
+    var rar = rarityOf(c.category);
+
+    document.getElementById('dArt').src = 'assets/mengke/' + c.id + '.png';
+    var dDeco = document.getElementById('dDeco');
+    if (dDeco) { MK.paintDeco(dDeco, c.id); }
+    document.getElementById('dName').textContent = c.name;
+    document.getElementById('dSub').textContent =
+      c.chapter + ' · ' + c.category + ' · ' + rar.text + ' · ' + c.id;
+    document.getElementById('dDesc').textContent =
+      descOf(c) + (c.note ? '（' + c.note + '）' : '');
+    document.getElementById('dEp').textContent = epOf(c);
+
+    var abEl = document.getElementById('dAb');
+    var ab = ABIL[c.id];
+    if (ab) {
+      abEl.textContent = '能力：' + ab;
+      abEl.hidden = false;
+    } else {
+      abEl.hidden = true;
+    }
+
+    var feeds = 0;
+    try { var fr = MK.get('mkFeed', {}); feeds = fr[c.id] || 0; } catch (e2) { }
+    document.getElementById('dOwn').innerHTML = '<span class="badge ok">已收集</span>' + (feeds ? ' · 已喂 ' + feeds + ' 次' : '');
+    var feedBtn = document.getElementById('dFeed');
+    feedBtn.href = 'care.html?id=' + c.id;
+    feedBtn.setAttribute('data-id', c.id);
+    feedBtn.textContent = MK.isResident(c.id) ? '去陪它' : '+ 带在身边';
+    document.getElementById('dPhoto').href = 'photo.html?id=' + encodeURIComponent(c.id);
+
+    // 亲密度：喂食 / 合影 / 再次相遇 / 配对 都会升温，每天最多 +1 心
+    var bd = MK.bond(c.id);
+    var hMax = MK.maxBond;
+    var hearts = '';
+    for (var hi = 0; hi < hMax; hi++) { hearts += hi < bd.h ? '♥' : '♡'; }
+    var bondEl = document.getElementById('dBond');
+    bondEl.hidden = false;
+    document.getElementById('dBondHearts').textContent = hearts;
+    var tips = [];
+    if (bd.fed) { tips.push('喂过 ' + bd.fed + ' 次'); }
+    if (bd.shot) { tips.push('合过 ' + bd.shot + ' 张影'); }
+    if (bd.h >= 3) { tips.push('余光提示增强'); }
+    if (bd.h >= hMax) { tips.push('每天可呼唤一次'); }
+    document.getElementById('dBondTxt').textContent =
+      tips.length ? tips.join(' · ') : '多陪陪它，亲密度会上升';
+
+    detail.classList.add('show');
+  }
+
+  function closeDetail() { detail.classList.remove('show'); }
+
+  /* 召唤：40 星光换一只未收集的（货币出口） */
+  document.getElementById('summonBtn').addEventListener('click', function () {
+    if (!data) { return; }
+
+    var locked = data.list.filter(function (c) { return !isOwned(c.id); });
+    if (!locked.length) { toast('全部萌可都收集啦'); return; }
+
+    if (!MK.spend(40)) {
+      toast('星光不够，还差 ' + (40 - MK.stars()) + ' 星光');
+      return;
+    }
+
+    var pick = locked[Math.floor(Math.random() * locked.length)];
+    MK.add(pick.id);
+    MK.syncStars();
+    render();
+    openDetail(pick.id);
+    beepOk();
+    toast('召唤到「' + pick.name + '」· -40 星光');
+    MK.checkAchievements(data.list);
+  });
+
+  function beepOk() {
+    if (!MK.soundOn()) { return; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return; }
+      var ctx = new AC();
+      [660, 880, 1100].forEach(function (f, i) {
+        var t = ctx.currentTime + i * 0.08;
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.09, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+        o.connect(g).connect(ctx.destination);
+        o.start(t); o.stop(t + 0.32);
+      });
+    } catch (e) { }
+  }
+
+  document.getElementById('dClose').addEventListener('click', closeDetail);
+  detail.addEventListener('click', function (e) {
+    if (e.target === detail) { closeDetail(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) { closeDetail(); }
+  });
+
+  /* ---------------- 带在身边：带走 / 满位替换 ---------------- */
+  var swapPanel = document.getElementById('swap');
+  var swapGrid = document.getElementById('swapGrid');
+  var pendingId = '';
+
+  function nameOf(id) {
+    if (!data) { return id; }
+    for (var i = 0; i < data.list.length; i++) {
+      if (data.list[i].id === id) { return data.list[i].name; }
+    }
+    return id;
+  }
+
+  function goCare(id) {
+    setTimeout(function () { location.href = 'care.html?id=' + id; }, 850);
+  }
+
+  function tryClaim(id) {
+    if (!id) { return; }
+    var r = MK.adopt(id);
+
+    if (r.ok) {
+      MK.reward('friend');
+      render();
+      goCare(id);
+      return;
+    }
+    if (r.reason === 'full') { openSwap(id, r.residents); return; }
+    toast('先在捕捉里找到它～');
+  }
+
+  function openSwap(newId, residents) {
+    pendingId = newId;
+
+    document.getElementById('swapNew').innerHTML =
+      '<img src="assets/mengke/' + newId + '.png" alt="">' +
+      '<span class="arr">⇄</span>' +
+      '<span class="qm">?</span>';
+
+    var html = '';
+    for (var i = 0; i < residents.length; i++) {
+      var rid = residents[i];
+      html += '<div class="opt" data-old="' + rid + '">' +
+                '<img src="assets/mengke/' + rid + '.png" alt="">' +
+                '<span>' + nameOf(rid) + '</span>' +
+              '</div>';
+    }
+    swapGrid.innerHTML = html;
+    swapPanel.classList.add('show');
+  }
+
+  function closeSwap() {
+    swapPanel.classList.remove('show');
+    pendingId = '';
+  }
+
+  swapGrid.addEventListener('click', function (e) {
+    var opt = e.target && e.target.closest ? e.target.closest('.opt') : null;
+    if (!opt || !pendingId) { return; }
+    var old = opt.getAttribute('data-old');
+    var fresh = pendingId;
+    if (MK.replaceResident(old, fresh)) {
+      closeSwap();
+      toast(nameOf(old) + ' 回图鉴啦');
+      MK.reward('friend');
+      render();
+      goCare(fresh);
+    }
+  });
+
+  document.getElementById('swapClose').addEventListener('click', closeSwap);
+  swapPanel.addEventListener('click', function (e) {
+    if (e.target === swapPanel) { closeSwap(); }
+  });
+
+  document.getElementById('dFeed').addEventListener('click', function (e) {
+    e.preventDefault();
+    closeDetail();
+    tryClaim(this.getAttribute('data-id') || '');
+  });
+
+  listEl.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.carebtn') : null;
+    if (btn) {
+      e.stopPropagation();
+      var act = btn.getAttribute('data-act');
+      var id = btn.getAttribute('data-id');
+      if (act === 'care') { location.href = 'care.html?id=' + id; return; }
+      if (act === 'claim') { tryClaim(id); return; }
+      return;
+    }
+    var li = e.target && e.target.closest ? e.target.closest('.row') : null;
+    if (li) { openDetail(li.getAttribute('data-id')); }
+  });
+
+  /* 从首页「+ 带一只」进来：只看已收集，高亮可带走的 */
+  if (/[?&]adopt=1/.test(location.search)) {
+    document.body.classList.add('adopt-mode');
+    var ownChip = document.querySelector('.chip[data-f="own"]');
+    if (ownChip) {
+      Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (x) {
+        x.classList.remove('on');
+      });
+      ownChip.classList.add('on');
+      filter = 'own';
+      render();
+      setTimeout(function () {
+        var first = listEl.querySelector('.carebtn.claim');
+        if (first && first.scrollIntoView) {
+          first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }, 900);
+    }
+  }
+})();
+</script>
+</body>
+</html>
