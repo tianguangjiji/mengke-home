@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#23102e">
+<title>给萌可装扮</title>
+<style>
+  :root{
+    --ink:#f6f5ff; --muted:#a9a4cc; --line:rgba(255,255,255,.12);
+    --cyan:#6ff2ff; --violet:#9d86ff; --pink:#ff9bc8; --gold:#ffd166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);height:100vh;height:100dvh;overflow:hidden;-webkit-user-select:none;user-select:none;
+    background:
+      radial-gradient(90% 45% at 22% 0%,#2a2058 0%,transparent 62%),
+      radial-gradient(75% 42% at 96% 100%,#123a4d 0%,transparent 58%),
+      #08071a;display:flex;flex-direction:column;
+  }
+  .wrap{width:100%;max-width:520px;margin:0 auto;padding:0 16px;
+    flex:1;min-height:0;display:flex;flex-direction:column}
+
+  .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 12px) 0 8px;flex:none}
+  .top h1{flex:1;font-size:15.5px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .coin{
+    flex:none;display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:99px;
+    font-size:12.5px;font-weight:700;color:#2a2000;font-variant-numeric:tabular-nums;
+    background:linear-gradient(135deg,#ffe9a8,#ffd166);
+  }
+  .switcher{
+    flex:none;width:28px;height:28px;border-radius:9px;cursor:pointer;padding:0;
+    display:grid;place-items:center;font-size:14px;font-family:inherit;
+    color:var(--muted);background:rgba(255,255,255,.06);border:1px solid var(--line);
+  }
+
+  .room{
+    position:relative;flex:1;min-height:0;border-radius:24px;overflow:hidden;margin-bottom:8px;
+    display:grid;place-items:center;
+    background:
+      radial-gradient(60% 45% at 50% 78%,rgba(157,134,255,.22),transparent 70%),
+      linear-gradient(180deg,rgba(38,31,78,.85),rgba(12,10,30,.9));
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px rgba(0,0,0,.35);
+  }
+  .petbox{position:relative;display:inline-flex;max-height:100%}
+  .petbox img{
+    max-height:min(28vh,210px);max-width:62vw;object-fit:contain;
+    filter:drop-shadow(0 18px 34px rgba(0,0,0,.5));
+    animation:float 3.6s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+  .hearts{
+    position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    font-size:13px;letter-spacing:2px;color:var(--pink);
+  }
+  .hearts i{font-style:normal;opacity:.3}
+  .hearts i.on{opacity:1}
+
+  /* 分栏：五个标签等分一行，不横向滚动 */
+  .tabs{
+    flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+    padding:2px 0 6px;
+  }
+  .tab{
+    padding:8px 2px;border-radius:13px;cursor:pointer;font-family:inherit;font-size:12px;
+    color:var(--muted);background:rgba(255,255,255,.05);border:1px solid var(--line);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    padding-left:2px !important;padding-right:2px !important;font-size:12px !important;
+  }
+  .tab.on{color:#0b0720;font-weight:600;background:linear-gradient(135deg,#c0afff,#6ff2ff);border-color:transparent}
+  .tab.locked{opacity:.5}
+
+  /* 商品：与喂养页同一套网格节奏，两行铺满一屏，不滚动 */
+  .grid{
+    flex:none;display:grid;gap:7px;
+    grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 4px);
+    touch-action:none;
+  }
+  .item{
+    position:relative;border-radius:16px;padding:6px 3px 6px;cursor:grab;font-family:inherit;
+    height:clamp(70px,9.4vh,84px);min-height:0 !important;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;color:var(--ink);
+    background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.07));
+    border:2px solid rgba(255,255,255,.22);
+    box-shadow:0 4px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.22);
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s,border-color .2s;
+    touch-action:none;
+  }
+  .item.draging{opacity:.28}
+  #room.hot::after{
+    content:"";position:absolute;inset:8px;border-radius:20px;pointer-events:none;z-index:4;
+    border:3px dashed rgba(255,214,120,.9);box-shadow:inset 0 0 34px rgba(255,214,120,.28);
+  }
+  #dghost{
+    position:fixed;left:0;top:0;z-index:95;pointer-events:none;
+    width:64px;height:64px;display:grid;place-items:center;border-radius:20px;
+    background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 10px 24px rgba(0,0,0,.45);
+    will-change:transform;
+    transform:translate3d(-999px,-999px,0) translate(-50%,-50%) scale(1.08);
+  }
+  #dghost svg{width:36px;height:36px}
+  #dghost .swatch{width:32px;height:28px;border-radius:9px}
+  .item:active{transform:translateY(2px) scale(.98);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .item.on{border-color:#ff9bc8;background:linear-gradient(180deg,rgba(255,190,220,.42),rgba(255,150,200,.18));box-shadow:0 0 0 2px rgba(255,155,200,.32),0 4px 0 rgba(0,0,0,.2)}
+  .item.dim{opacity:.45}
+  .item .ic{flex:none;height:34px;display:grid;place-items:center;margin-bottom:2px}
+  .item .ic svg{width:36px;height:auto;max-height:34px}
+  .item .ic .swatch{width:30px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.28)}
+  .item .nm{width:100%;font-size:9.5px;font-weight:700;color:#fff2f9;line-height:1.2;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item .pr{font-size:8.5px;font-weight:700;color:#ffd76e;margin-top:1px}
+  .item .pr.free{color:#7cf2c8}
+
+  /* 萌可快捷切换条（与喂养页同一套） */
+  .petstrip{
+    flex:none;display:flex;align-items:center;gap:8px;
+    overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+    padding:0 4px 8px;touch-action:pan-x;
+  }
+  .petstrip::-webkit-scrollbar{display:none}
+  .petstrip .ps{
+    position:relative;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;
+    cursor:pointer;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);
+    transition:transform .2s cubic-bezier(.34,1.56,.64,1),border-color .2s,box-shadow .2s;
+  }
+  .petstrip .ps img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  .petstrip .ps:active{transform:scale(.94)}
+  .petstrip .ps.on{
+    border-color:#ff9bc8;transform:translateY(-2px) scale(1.08);
+    box-shadow:0 6px 16px rgba(255,155,200,.4);
+  }
+  .petstrip .ps.on::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.55);
+  }
+  .petstrip .ps .dot{
+    position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;
+    border:2px solid #1a1233;
+  }
+  .petstrip .ps .dot.hungry{background:#ffd166}
+  .petstrip .ps .dot.ok{background:#7cf2c8}
+  .petstrip .ps .dot.bad{background:#ff8fa0}
+
+  /* 心形只代表亲密度，加个标签避免和饱腹混淆 */
+  #hearts::before{
+    content:"亲密度";font-size:9px;font-style:normal;letter-spacing:0;
+    opacity:.72;margin-right:5px;
+  }
+
+  .petbox.swapIn{animation:swapIn .36s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes swapIn{
+    0%{opacity:0;transform:translateY(10px) scale(.9)}
+    100%{opacity:1;transform:none}
+  }
+
+  /* 台词气泡：与喂养页一致的顶部位置 */
+  .bubble{
+    position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:3;
+    max-width:84%;padding:8px 14px;border-radius:16px;font-size:12.5px;line-height:1.4;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+    text-align:center;
+  }
+
+  /* 首次指引：贴在房间底部，与喂养页一致 */
+  .guide{
+    position:absolute;left:50%;z-index:6;pointer-events:none;
+    bottom:38px;
+    padding:8px 14px;border-radius:15px;font-size:12.5px;font-weight:800;color:#5b2b5e;
+    background:linear-gradient(180deg,#ffe4f2,#ffc2e0);
+    box-shadow:0 8px 22px rgba(120,50,90,.42);
+    animation:guideBob 1.5s ease-in-out infinite;
+  }
+  @keyframes guideBob{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,-3px)}
+  }
+  .guide::after{
+    content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);
+    border-left:9px solid transparent;border-right:9px solid transparent;
+    border-top:12px solid #ffc2e0;
+  }
+  @keyframes guideBounce{
+    0%,100%{transform:translate(-50%,0)}
+    50%{transform:translate(-50%,-11px)}
+  }
+  .tip{flex:none;text-align:center;font-size:11.5px;color:var(--muted);padding:0 0 6px;min-height:16px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);
+    transform:translate(-50%,10px);z-index:85;padding:11px 20px;border-radius:14px;
+    font-size:13px;white-space:nowrap;background:rgba(26,22,54,.96);
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 36px rgba(0,0,0,.5);
+    opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;
+  }
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+</style>
+<link rel="stylesheet" href="js/cute.css?v=3">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="萌可之家">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png?v2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png?v2">
+</head>
+<body class="mk-dress">
+
+<div class="wrap">
+  <div class="top">
+    <a class="back" href="index.html" aria-label="返回大厅">←</a>
+    <button class="switcher" id="prevPet" aria-label="上一只">‹</button>
+    <h1 id="petName" title="点一下换萌可">给萌可装扮</h1>
+    <button class="switcher" id="nextPet" aria-label="下一只">›</button>
+    <div class="coin"><span>★</span><span data-stars>0</span></div>
+  </div>
+
+  <div class="room" id="room">
+    <div class="bubble" id="bubble">给我挑一件吧～</div>
+    <div class="petbox" id="petbox">
+      <img id="petArt" alt="">
+      <div id="petDeco"></div>
+    </div>
+    <div class="hearts" id="hearts"></div>
+    <div class="guide" id="guide">点一下或拖到萌可身上</div>
+  </div>
+
+  <div class="petstrip" id="petstrip"></div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+  <div class="tip" id="tip"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/mkcore.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var roster = [], byId = {}, current = null;
+  var slot = 'hat';
+
+  var TABS = [{ key: 'stage', need: 0, name: '场景' }].concat(MK.slots);
+
+  var room = document.getElementById('room');
+  var petArt = document.getElementById('petArt');
+  var petDeco = document.getElementById('petDeco');
+  var heartsEl = document.getElementById('hearts');
+  var strip = document.getElementById('petstrip');
+  var tabsEl = document.getElementById('tabs');
+  var gridEl = document.getElementById('grid');
+  var tipEl = document.getElementById('tip');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = 0;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1600);
+  }
+
+  /* ---------------- 载入 ---------------- */
+  fetch('data/mengke.json', { cache: 'no-store' })
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      roster = (d && d.list) || [];
+      for (var i = 0; i < roster.length; i++) { byId[roster[i].id] = roster[i]; }
+      boot();
+    })
+    .catch(function () { toast('数据加载失败'); });
+
+  function boot() {
+    var h = MK.home();
+
+    if (!h.residents.length) {
+      MK.add('mk001');
+      MK.addResident('mk001');
+      h = MK.home();
+    }
+
+    var q = (location.search.match(/[?&]id=([^&]+)/) || [])[1];
+    if (q) {
+      q = decodeURIComponent(q);
+      if (byId[q] && MK.has(q)) { MK.addResident(q); MK.setCurrent(q); h = MK.home(); }
+    }
+
+    current = h.current || h.residents[0];
+    if (!byId[current]) { current = h.residents[0]; }
+
+    MK.stageStyle();
+    room.className = 'room ' + MK.stageCss();
+
+    renderPet();
+    renderTabs();
+    renderItems();
+    MK.syncStars();
+
+    try {
+      if (localStorage.getItem('mkDressGuide') === '1') {
+        var g0 = document.getElementById('guide');
+        if (g0) { g0.style.display = 'none'; }
+      }
+    } catch (e) { }
+  }
+
+  /* ---------------- 萌可 ---------------- */
+  function renderPet() {
+    if (!current) { return; }
+
+    var info = byId[current] || { name: '萌可' };
+    document.getElementById('petName').textContent = info.name;
+
+    petArt.onerror = function () { petArt.style.visibility = 'hidden'; };
+    petArt.onload = function () { petArt.style.visibility = ''; };
+    petArt.src = 'assets/mengke/' + current + '.png';
+    MK.paintDeco(petDeco, current);
+
+    var h = MK.bondHearts(current);
+    var html = '';
+    for (var i = 0; i < MK.maxBond; i++) {
+      html += '<i class="' + (i < h ? 'on' : '') + '">♥</i>';
+    }
+    heartsEl.innerHTML = html;
+
+    var many = MK.home().residents.length > 1;
+    document.getElementById('prevPet').style.display = many ? '' : 'none';
+    document.getElementById('nextPet').style.display = many ? '' : 'none';
+
+    renderStrip();
+  }
+
+  /* ---------------- 萌可快捷切换条 ---------------- */
+  function renderStrip() {
+    var ids = MK.home().residents.slice();
+    if (!ids.length) { strip.innerHTML = ''; return; }
+
+    var html = '';
+    for (var i = 0; i < ids.length; i++) {
+      var m = MK.moodOf(ids[i]);
+      var dot = m.key === 'happy' ? 'ok' : (m.key === 'hungry' ? 'hungry' : 'bad');
+      html += '<div class="ps' + (ids[i] === current ? ' on' : '') + '" data-id="' + ids[i] + '">' +
+                '<img src="assets/mengke/' + ids[i] + '.png" alt="" loading="lazy">' +
+                '<span class="dot ' + dot + '"></span>' +
+              '</div>';
+    }
+    strip.innerHTML = html;
+
+    var els = strip.querySelectorAll('.ps');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('click', function () {
+        switchTo(this.getAttribute('data-id'));
+      });
+    }
+  }
+
+  function switchTo(id) {
+    if (!id || id === current || !byId[id]) { return; }
+
+    current = id;
+    MK.addResident(id);
+    MK.setCurrent(id);
+
+    var box = document.getElementById('petbox');
+    if (box) {
+      box.classList.remove('swapIn');
+      void box.offsetWidth;
+      box.classList.add('swapIn');
+    }
+
+    renderPet();
+    renderTabs();
+    renderItems();
+    beep(720, 0.08);
+
+    var on = strip.querySelector('.ps.on');
+    if (on && on.scrollIntoView) {
+      try { on.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) { }
+    }
+  }
+
+  /* ---------------- 分栏 ---------------- */
+  function renderTabs() {
+    var h = MK.bondHearts(current);
+    var html = '';
+
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      var locked = t.need > h;
+      html += '<button class="tab' + (t.key === slot ? ' on' : '') + (locked ? ' locked' : '') +
+              '" data-slot="' + t.key + '">' + t.name + '</button>';
+    }
+    tabsEl.innerHTML = html;
+
+    var btns = tabsEl.querySelectorAll('.tab');
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].addEventListener('click', function () {
+        slot = this.getAttribute('data-slot');
+        renderTabs();
+        renderItems();
+      });
+    }
+  }
+
+  /* ---------------- 物品 ---------------- */
+  function renderItems() {
+    if (slot === 'stage') { renderStages(); return; }
+
+    var h = MK.bondHearts(current);
+    var slotDef = null;
+    for (var i = 0; i < MK.slots.length; i++) {
+      if (MK.slots[i].key === slot) { slotDef = MK.slots[i]; }
+    }
+    if (!slotDef) { return; }
+
+    var unlocked = slotDef.need <= h;
+    var look = MK.look(current);
+    var arr = MK.items[slot] || [''];
+    var html = '';
+
+    for (var j = 0; j < arr.length; j++) {
+      var owned = MK.hasItem(slot, j);
+      var price = MK.itemPrice(slot, j);
+      var pr, cls = '';
+
+      if (!unlocked) { pr = '需 ' + slotDef.need + ' 心'; cls = ' dim'; }
+      else if (!owned) { pr = price ? ('★ ' + price) : '免费'; }
+      else { pr = '已拥有'; }
+
+      var icon;
+      if (slot === 'bg') {
+        var bgCls = j > 0 ? ('mkbg-' + j) : '';
+        icon = '<div class="swatch ' + bgCls + '" style="' + (j === 0 ? 'background:rgba(255,255,255,.06)' : '') + '"></div>';
+      } else if (arr[j]) {
+        icon = arr[j];
+      } else {
+        icon = '<span style="font-size:15px;color:rgba(255,255,255,.35)">╳</span>';
+      }
+
+      html += '<div class="item' + (look[slot] === j ? ' on' : '') + cls + '" data-item="' + j + '">' +
+                '<div class="ic">' + icon + '</div>' +
+                '<div class="nm">' + (j === 0 ? '不戴' : (slot === 'bg' ? MK.bgName[j] : ('样式 ' + j))) + '</div>' +
+                '<div class="pr' + (owned ? ' free' : '') + '">' + pr + '</div>' +
+              '</div>';
+    }
+
+    gridEl.innerHTML = html;
+    var bNow = MK.bondHearts(current);
+    var nxSlot = MK.nextUnlock(current);
+    if (unlocked) {
+      tipEl.textContent = '亲密度 ' + bNow + '/' + MK.maxBond +
+        (nxSlot ? (' · 再 ' + (nxSlot.need - bNow) + ' 天解锁「' + nxSlot.name + '」')
+                : ' · 装扮已全部解锁');
+    } else {
+      tipEl.textContent = '还差 ' + (slotDef.need - bNow) + ' 心解锁「' + slotDef.name +
+        '」· 喂食 / 拍照 / 配对都能长心';
+    }
+
+    var els = gridEl.querySelectorAll('.item');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('click', function () { wear(parseInt(this.getAttribute('data-item'), 10) || 0); });
+    }
+  }
+
+  function renderStages() {
+    var curStage = MK.stageCur();
+    var got = MK.collection().length;
+    var html = '';
+
+    for (var i = 0; i < MK.stages.length; i++) {
+      var st = MK.stages[i];
+      var owned = MK.stageOwned(st.id);
+      var short = st.need && got < st.need;
+      var pr = owned ? '使用中/已拥有' : (short ? ('需 ' + st.need + ' 只') : (st.cost ? ('★ ' + st.cost) : '免费'));
+
+      html += '<div class="item' + (curStage === st.id ? ' on' : '') + (short ? ' dim' : '') +
+              '" data-stage="' + st.id + '">' +
+                '<div class="ic"><div class="swatch mkstage-' + st.id + '"></div></div>' +
+                '<div class="nm">' + st.name + '</div>' +
+                '<div class="pr' + (owned ? ' free' : '') + '">' + pr + '</div>' +
+              '</div>';
+    }
+
+    gridEl.innerHTML = html;
+    tipEl.textContent = '点一下换房间，背景会跟着变';
+
+    var els = gridEl.querySelectorAll('.item');
+    for (var k = 0; k < els.length; k++) {
+      els[k].addEventListener('click', function () {
+        var id = this.getAttribute('data-stage');
+        var r = MK.buyStage(id);
+        if (!r.ok) {
+          var stx = null;
+          for (var si = 0; si < MK.stages.length; si++) {
+            if (MK.stages[si].id === id) { stx = MK.stages[si]; }
+          }
+          var got = MK.collection().length;
+
+          if (stx && stx.need && got < stx.need) {
+            MK.helpPanel({
+              ico: '<span class="mk-help-num">' + (stx.need - got) + '</span>',
+              title: '还要再收集 ' + (stx.need - got) + ' 只萌可',
+              sub: '收集够了这个场景才会开放',
+              href: 'find.html',
+              label: '去捕捉萌可'
+            });
+          } else if (stx && stx.cost > MK.stars()) {
+            MK.helpPanel({
+              type: 'stars',
+              need: stx.cost - MK.stars(),
+              title: '星光不够啦',
+              sub: '去星光屋玩一局，就能布置这个房间',
+              href: 'play.html',
+              label: '去星光屋'
+            });
+          } else {
+            toast(r.msg);
+          }
+          return;
+        }
+
+        MK.syncStars();
+        room.className = 'room ' + MK.stageCss();
+        renderItems();
+        toast(r.cost ? ('布置好了 · -' + r.cost + ' 星光') : '布置好了');
+        MK.sfx('coin');
+      });
+    }
+  }
+
+  /* ---------------- 穿戴 ---------------- */
+  function wear(idx) {
+    var slotDef = null;
+    for (var i = 0; i < MK.slots.length; i++) {
+      if (MK.slots[i].key === slot) { slotDef = MK.slots[i]; }
+    }
+    if (!slotDef) { return; }
+
+    if (MK.bondHearts(current) < slotDef.need) {
+      MK.helpPanel({
+        type: 'hearts',
+        need: slotDef.need,
+        title: '还要 ' + slotDef.need + ' 颗爱心',
+        sub: '喂它吃东西、陪它玩、和它拍照，爱心就会长出来'
+      });
+      return;
+    }
+
+    var bought = false;
+
+    if (!MK.hasItem(slot, idx)) {
+      var r = MK.buyItem(slot, idx);
+      if (!r.ok) {
+        MK.helpPanel({
+          type: 'stars',
+          need: r.cost - MK.stars(),
+          title: '星光不够啦',
+          sub: '去星光屋玩一局，就能把它买下来',
+          href: 'play.html',
+          label: '去星光屋'
+        });
+        return;
+      }
+      bought = true;
+      MK.syncStars();
+      toast(r.cost ? ('买好了 · -' + r.cost + ' 星光') : '换好了');
+      MK.sfx('coin');
+    }
+
+    MK.setLook(current, slot, idx);
+    var gd = document.getElementById('guide');
+    if (gd) { gd.style.display = 'none'; }
+    try { localStorage.setItem('mkDressGuide', '1'); } catch (e) { }
+    renderPet();
+    renderItems();
+    MK.sfx('sparkle');
+
+    if (bought) { MK.reward('unlock'); }
+  }
+
+  /* ---------------- 工具 ---------------- */
+  function beep(freq, dur) { MK.sfx('blip', freq, dur); }
+
+  function pickList() {
+    var ids = MK.home().residents;
+    var out = [];
+    for (var i = 0; i < ids.length; i++) {
+      var info = byId[ids[i]] || {};
+      out.push({ id: ids[i], name: info.name || ids[i] });
+    }
+    return out;
+  }
+
+  function shift(dir) {
+    var list = MK.home().residents;
+    if (list.length < 2) { return; }
+    var i = list.indexOf(current);
+    i = (i + dir + list.length) % list.length;
+    switchTo(list[i]);
+  }
+
+  document.getElementById('petName').addEventListener('click', function () {
+    MK.petPicker(pickList(), function (id) { switchTo(id); });
+  });
+
+  document.getElementById('prevPet').addEventListener('click', function () { shift(-1); });
+  document.getElementById('nextPet').addEventListener('click', function () { shift(1); });
+
+  /* ---------------- 拖拽换装 ----------------
+     按住商品即接管手势（列表不会跟着滚），移动超过 5px 才生成幽灵；
+     拖到房间松手 = 换上，原地松手仍走原来的点击逻辑。 */
+  var dPress = null, dGhost = null, dX = 0, dY = 0, dRaf = 0;
+  var roomEl = document.getElementById('room');
+
+  function dPaint() {
+    dRaf = 0;
+    if (!dGhost) { return; }
+    dGhost.style.transform =
+      'translate3d(' + dX + 'px,' + dY + 'px,0) translate(-50%,-50%) scale(1.08)';
+  }
+
+  function dMove(x, y) {
+    dX = x;
+    dY = y;
+    if (!dRaf) { dRaf = requestAnimationFrame(dPaint); }
+  }
+
+  function overRoom(x, y) {
+    var r = roomEl.getBoundingClientRect();
+    return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+
+  function dEnd() {
+    if (dRaf) { cancelAnimationFrame(dRaf); dRaf = 0; }
+    if (dGhost && dGhost.parentNode) { dGhost.parentNode.removeChild(dGhost); }
+    if (dPress && dPress.el) { dPress.el.classList.remove('draging'); }
+    dGhost = null;
+    dPress = null;
+    roomEl.classList.remove('hot');
+  }
+
+  gridEl.addEventListener('pointerdown', function (e) {
+    if (dPress) { return; }
+    var el = e.target;
+    while (el && el !== gridEl && !(el.classList && el.classList.contains('item'))) { el = el.parentNode; }
+    if (!el || el === gridEl || !el.hasAttribute('data-item')) { return; }
+
+    // 不调用 preventDefault，保留原有点击换装；滚动由 touch-action 挡住
+    dPress = {
+      x: e.clientX,
+      y: e.clientY,
+      idx: parseInt(el.getAttribute('data-item'), 10) || 0,
+      el: el
+    };
+    if (el.setPointerCapture) { try { el.setPointerCapture(e.pointerId); } catch (err) { } }
+  });
+
+  window.addEventListener('pointermove', function (e) {
+    if (!dPress) { return; }
+    e.preventDefault();
+
+    if (!dGhost) {
+      if (Math.abs(e.clientX - dPress.x) < 5 && Math.abs(e.clientY - dPress.y) < 5) { return; }
+      dGhost = document.createElement('div');
+      dGhost.id = 'dghost';
+      var ic = dPress.el.querySelector('.ic');
+      dGhost.innerHTML = ic ? ic.innerHTML : '';
+      dX = dPress.x;
+      dY = dPress.y;
+      document.body.appendChild(dGhost);
+      dPress.el.classList.add('draging');
+    }
+
+    dMove(e.clientX, e.clientY);
+    roomEl.classList.toggle('hot', overRoom(e.clientX, e.clientY));
+  }, { passive: false });
+
+  window.addEventListener('pointerup', function (e) {
+    if (!dPress) { return; }
+    var dragged = !!dGhost;
+    var onRoom = dragged && overRoom(e.clientX, e.clientY);
+    var idx = dPress.idx;
+
+    dEnd();
+
+    if (onRoom) { wear(idx); }
+  });
+
+  window.addEventListener('pointercancel', dEnd);
+
+  window.addEventListener('pageshow', function () {
+    if (roster.length) { renderPet(); MK.syncStars(); }
+  });
+})();
+</script>
+</body>
+</html>
